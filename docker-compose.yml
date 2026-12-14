@@ -1,0 +1,118 @@
+# =====================================================================================================
+# OrgSpace — Docker DEVELOPMENT
+#
+#   cp .env.example .env      # isi POSTGRES_PASSWORD dan JWT_SECRET
+#   docker compose up -d --build
+#
+#   Backend (Swagger) : http://localhost:8080/swagger-ui.html
+#   Portal web        : http://localhost:3000
+#   Hosting           : http://localhost:3001/{slug}
+#   PostgreSQL        : localhost:5432 (untuk DBeaver/pgAdmin)
+#
+# App Android (build debug) tetap memanggil http://localhost:8080/api/; sambungkan HP dengan:
+#   adb reverse tcp:8080 tcp:8080 && adb reverse tcp:3001 tcp:3001
+#
+# Portal web & Hosting memakai hot reload: kode di laptop langsung terpakai. Backend perlu dibangun ulang setelah
+# kode Java berubah:  docker compose up -d --build backend
+# Panduan lengkap: README.md bagian "Menjalankan dengan Docker".
+# =====================================================================================================
+name: orgspace-dev
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-templateapp}
+      POSTGRES_USER: ${POSTGRES_USER:-templateapp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di file .env (salin dari .env.example)}
+      TZ: Asia/Jakarta
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # PostgreSQL 18 menyimpan data di /var/lib/postgresql/18/docker; yang dipasang folder induknya.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./OrgSpace-Apps/backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-templateapp}
+      DB_USERNAME: ${POSTGRES_USER:-templateapp}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Isi JWT_SECRET di file .env (minimal 32 karakter, mis. openssl rand -base64 48)}
+      GOOGLE_WEB_CLIENT_ID: ${GOOGLE_WEB_CLIENT_ID:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      GITHUB_REDIRECT_URI: http://localhost:${BACKEND_PORT:-8080}/api/auth/github/callback
+      # Link website terbit = {SITES_HOSTING_URL}/{slug}; dibuka dari browser laptop / HP (adb reverse).
+      SITES_HOSTING_URL: http://localhost:${HOSTING_PORT:-3001}
+      SITES_DOMAIN: localhost:${BACKEND_PORT:-8080}
+      # Nilai besar agar uji publish tidak mentok "Batas maksimal 5 website".
+      SITES_MAX_PER_ORG: 20
+      SITES_MAX_PER_PERSONAL: 20
+      APP_SEED_DEMOTEMPLATES: ${SEED_DEMO_TEMPLATES:-false}
+      TZ: Asia/Jakarta
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    volumes:
+      # ZIP template, logo, foto, aset website: tetap ada walau container dibuat ulang.
+      - backend-data:/app/data
+      - backend-uploads:/app/uploads
+
+  website:
+    build:
+      context: ./OrgSpace-Website
+      target: dev
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      # Dipanggil dari server Next.js (bukan browser), jadi memakai nama service Docker.
+      ORGSPACE_API_URL: http://backend:8080/api
+      # Perlu agar hot reload terdeteksi saat kode ada di Windows/macOS (volume dari laptop).
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "${WEBSITE_PORT:-3000}:3000"
+    volumes:
+      - ./OrgSpace-Website:/app
+      # node_modules & .next tetap milik container, tidak menimpa/ditimpa folder laptop.
+      - /app/node_modules
+      - /app/.next
+
+  hosting:
+    build:
+      context: ./OrgSpace-Hosting
+      target: dev
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      # Server Hosting → backend lewat jaringan Docker.
+      BACKEND_API_URL: http://backend:8080
+      # Browser (Portal Pengurus) → backend lewat port yang dibuka di laptop.
+      NEXT_PUBLIC_BACKEND_URL: http://localhost:${BACKEND_PORT:-8080}
+      NEXT_PUBLIC_PORTAL_URL: http://localhost:${WEBSITE_PORT:-3000}
+      NEXT_PUBLIC_HOSTING_DOMAIN: localhost:${HOSTING_PORT:-3001}
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "${HOSTING_PORT:-3001}:3001"
+    volumes:
+      - ./OrgSpace-Hosting:/app
+      - /app/node_modules
+      - /app/.next
+
+volumes:
+  pgdata:
+  backend-data:
+  backend-uploads:

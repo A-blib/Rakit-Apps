@@ -4,3 +4,6 @@
 /.vscode/
 # salinan lokal AGENTS.md untuk Claude Code
 CLAUDE.md
+
+# Environment Docker di root (berisi rahasia). Contohnya: .env.example
+/.env

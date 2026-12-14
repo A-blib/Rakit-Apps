@@ -1,0 +1,119 @@
+# =====================================================================================================
+# OrgSpace — Docker PRODUCTION (VPS)
+#
+#   cp .env.example .env      # isi bagian WAJIB + PRODUCTION
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Yang terbuka ke internet hanya Caddy (port 80 & 443, HTTPS otomatis Let's Encrypt):
+#   https://{API_DOMAIN}       → backend      (app Android, Portal Pengurus)
+#   https://{PORTAL_DOMAIN}    → website      (landing, /docs, dashboard admin)
+#   https://{HOSTING_DOMAIN}   → hosting      (website organisasi /{slug})
+#   domain kustom organisasi   → hosting      (HTTPS dibuat saat dibuka pertama kali, hanya jika domain aktif)
+# PostgreSQL, backend, website, dan hosting hanya bisa dijangkau dari dalam jaringan Docker.
+#
+# App Android (build release) harus memanggil https://{API_DOMAIN}/api/ (OrgSpace-Apps/android/app/build.gradle.kts).
+# Mengubah domain di .env butuh build ulang Hosting karena NEXT_PUBLIC_* ditanam saat build (`--build`).
+# =====================================================================================================
+name: orgspace-prod
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-templateapp}
+      POSTGRES_USER: ${POSTGRES_USER:-templateapp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di file .env}
+      TZ: Asia/Jakarta
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./OrgSpace-Apps/backend
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-templateapp}
+      DB_USERNAME: ${POSTGRES_USER:-templateapp}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Isi JWT_SECRET di file .env (minimal 32 karakter)}
+      GOOGLE_WEB_CLIENT_ID: ${GOOGLE_WEB_CLIENT_ID:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      GITHUB_REDIRECT_URI: https://${API_DOMAIN:?Isi API_DOMAIN di file .env}/api/auth/github/callback
+      SITES_HOSTING_URL: https://${HOSTING_DOMAIN:?Isi HOSTING_DOMAIN di file .env}
+      SITES_DOMAIN: ${HOSTING_DOMAIN}
+      SITES_URL_SCHEME: https
+      SITES_PUBLIC_IP: ${SITES_PUBLIC_IP:?Isi SITES_PUBLIC_IP (IP publik VPS) di file .env}
+      SITES_CUSTOM_TARGET: ${SITES_CUSTOM_TARGET:?Isi SITES_CUSTOM_TARGET di file .env}
+      HOSTING_SHARED_KEY: ${HOSTING_SHARED_KEY:-}
+      PORTAL_ANDROID_DOWNLOAD_URL: ${PORTAL_ANDROID_DOWNLOAD_URL:-}
+      TZ: Asia/Jakarta
+    volumes:
+      - backend-data:/app/data
+      - backend-uploads:/app/uploads
+
+  website:
+    build:
+      context: ./OrgSpace-Website
+      target: prod
+      args:
+        ORGSPACE_API_URL: http://backend:8080/api
+    restart: always
+    depends_on:
+      - backend
+    environment:
+      ORGSPACE_API_URL: http://backend:8080/api
+
+  hosting:
+    build:
+      context: ./OrgSpace-Hosting
+      target: prod
+      args:
+        BACKEND_API_URL: http://backend:8080
+        NEXT_PUBLIC_BACKEND_URL: https://${API_DOMAIN}
+        NEXT_PUBLIC_PORTAL_URL: https://${PORTAL_DOMAIN:?Isi PORTAL_DOMAIN di file .env}
+        NEXT_PUBLIC_HOSTING_DOMAIN: ${HOSTING_DOMAIN}
+    restart: always
+    depends_on:
+      - backend
+    environment:
+      BACKEND_API_URL: http://backend:8080
+      HOSTING_SHARED_KEY: ${HOSTING_SHARED_KEY:-}
+
+  caddy:
+    image: caddy:2-alpine
+    restart: always
+    depends_on:
+      - backend
+      - website
+      - hosting
+    environment:
+      API_DOMAIN: ${API_DOMAIN}
+      PORTAL_DOMAIN: ${PORTAL_DOMAIN}
+      HOSTING_DOMAIN: ${HOSTING_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?Isi ACME_EMAIL di file .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  pgdata:
+  backend-data:
+  backend-uploads:
+  caddy-data:
+  caddy-config:

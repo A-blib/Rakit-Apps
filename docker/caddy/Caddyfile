@@ -1,0 +1,57 @@
+# Caddyfile untuk docker-compose.prod.yml: satu VPS menjalankan backend, portal web, dan hosting dalam Docker.
+# Nilai {$...} dibaca dari environment container caddy (diisi dari .env root lewat docker-compose.prod.yml).
+# (Caddyfile lama untuk VPS khusus API + Vercel tetap di OrgSpace-Apps/docs/deploy/Caddyfile.)
+
+{
+	email {$ACME_EMAIL}
+	# HTTPS untuk domain kustom organisasi dibuat saat domain itu pertama kali dibuka, tetapi hanya jika backend
+	# menjawab 200 (domain terdaftar, aktif, dan website-nya online). Mencegah orang lain menghabiskan kuota sertifikat.
+	on_demand_tls {
+		ask http://backend:8080/internal/caddy/ask
+	}
+}
+
+(keamanan) {
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}
+
+# ---------- Backend API ----------
+{$API_DOMAIN} {
+	import keamanan
+	encode zstd gzip
+	# /sites/* = jalur lama penyaji website langsung dari backend (tanpa sandbox Hosting); /internal/* hanya untuk
+	# pemanggilan dari dalam jaringan Docker (mis. ask di atas). Keduanya ditutup dari internet.
+	@tertutup path /sites /sites/* /internal/*
+	respond @tertutup 404
+	reverse_proxy backend:8080
+}
+
+# ---------- Portal web (OrgSpace-Website) ----------
+{$PORTAL_DOMAIN}, www.{$PORTAL_DOMAIN} {
+	import keamanan
+	encode zstd gzip
+	reverse_proxy website:3000
+}
+
+# ---------- Hosting website organisasi (OrgSpace-Hosting) ----------
+# www. ikut dilayani: middleware Hosting memeriksa domain kustom lewat https://www.{HOSTING_DOMAIN}/api/public/...
+{$HOSTING_DOMAIN}, www.{$HOSTING_DOMAIN} {
+	import keamanan
+	encode zstd gzip
+	reverse_proxy hosting:3001
+}
+
+# ---------- Domain kustom milik organisasi ----------
+# Semua domain lain yang mengarah ke VPS diteruskan ke Hosting; middleware Hosting mencocokkan domain → /{slug}.
+https:// {
+	tls {
+		on_demand
+	}
+	import keamanan
+	encode zstd gzip
+	reverse_proxy hosting:3001
+}
