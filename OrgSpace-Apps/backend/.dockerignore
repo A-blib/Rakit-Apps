@@ -1,0 +1,9 @@
+# Yang tidak perlu dikirim ke Docker saat build backend (mempercepat build, dan rahasia tidak ikut masuk image).
+target/
+uploads/
+data/
+.env
+*.env
+.vscode/
+.idea/
+tools/
