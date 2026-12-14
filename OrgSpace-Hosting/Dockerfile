@@ -34,7 +34,16 @@ RUN npm run build
 # ---------- Production ----------
 FROM node:22-alpine AS prod
 WORKDIR /app
-ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+# next.config.ts juga memeriksa variabel ini saat `next start`, jadi nilainya ikut disimpan di image akhir.
+ARG BACKEND_API_URL
+ARG NEXT_PUBLIC_BACKEND_URL
+ARG NEXT_PUBLIC_PORTAL_URL
+ARG NEXT_PUBLIC_HOSTING_DOMAIN
+ENV BACKEND_API_URL=${BACKEND_API_URL} \
+    NEXT_PUBLIC_BACKEND_URL=${NEXT_PUBLIC_BACKEND_URL} \
+    NEXT_PUBLIC_PORTAL_URL=${NEXT_PUBLIC_PORTAL_URL} \
+    NEXT_PUBLIC_HOSTING_DOMAIN=${NEXT_PUBLIC_HOSTING_DOMAIN} \
+    NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
 COPY --from=build --chown=node:node /app ./
 USER node
 EXPOSE 3001
