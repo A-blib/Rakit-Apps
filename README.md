@@ -119,10 +119,38 @@ adb reverse tcp:3001 tcp:3001    # link website terbit → hosting di container
 
 Jalankan app dari Android Studio seperti biasa. Perintah `adb reverse` perlu diulang setiap kali HP dicabut.
 
+**Tidak punya HP Android (mis. pakai iPhone)? Pakai emulator.** App OrgSpace adalah app Android native, jadi tidak
+bisa dipasang di iPhone.
+
+1. Android Studio → **Device Manager** → **Create Virtual Device** → pilih HP (mis. Pixel) → system image Android 13+
+   (pilih yang **dengan Google Play** jika ingin mencoba login Google).
+2. Jika SDK Manager belum punya *Android Emulator* / *System Image*, centang lalu unduh.
+3. Nyalakan emulator, jalankan dua perintah `adb reverse` di atas, lalu **Run**. Tidak ada kode yang perlu diubah.
+
+Syarat emulator: virtualisasi (VT-x/AMD-V) aktif di BIOS (Windows: aktifkan juga *Windows Hypervisor Platform*), dan
+RAM sebaiknya 16 GB karena Docker dan emulator jalan bersamaan.
+
+iPhone tetap bisa dipakai mengecek tampilan **website** jika tersambung ke Wi-Fi yang sama dengan laptop:
+`http://IP-LAPTOP:3000` (portal web) dan `http://IP-LAPTOP:3001/{slug}` (website organisasi). Portal Pengurus
+(`/{slug}/admin`) belum bisa dari iPhone karena browser memanggil backend di `localhost:8080`.
+
 Build **release** memanggil alamat server di `OrgSpace-Apps/android/app/build.gradle.kts` (`API_BASE_URL` blok `release`).
 Setelah production memakai Docker + Caddy, ganti nilainya menjadi `https://{API_DOMAIN}/api/`.
 
 ### 5. Kerja sehari-hari
+
+Ringkasan alur tim dari nol:
+
+1. Pasang **Docker**, **Android Studio** (jika mengerjakan app), dan **VS Code**. Node.js, JDK, dan PostgreSQL tidak perlu.
+2. Clone repo, `cp .env.example .env`, isi `POSTGRES_PASSWORD` dan `JWT_SECRET`.
+3. `docker compose up -d --build`
+4. Buka `OrgSpace-Apps/backend`, `OrgSpace-Website`, atau `OrgSpace-Hosting` di VS Code; `OrgSpace-Apps/android` di
+   Android Studio.
+5. Colok HP / nyalakan emulator → `adb reverse tcp:8080 tcp:8080` dan `adb reverse tcp:3001 tcp:3001` → **Run**.
+
+VS Code hanya untuk **mengedit** kode backend; yang menjalankannya tetap Docker. Jangan klik Run/Debug backend di VS
+Code saat container backend hidup (sama-sama memakai port 8080). Untuk debug dengan breakpoint, matikan dulu
+container-nya: `docker compose stop backend`.
 
 | Mau apa | Perintah |
 |---|---|
