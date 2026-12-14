@@ -40,7 +40,7 @@ Node.js, JDK, dan PostgreSQL **tidak perlu** dipasang untuk menjalankan project 
 ```bash
 git clone https://github.com/A-blib/Rakit-Apps.git OrgSpace   # Windows: di folder pendek tanpa spasi, mis. C:\dev
 cd OrgSpace
-git checkout main            # selama file Docker belum masuk main: git checkout docker/setup
+git checkout main
 ```
 
 Cek: file `docker-compose.yml` dan `.env.example` ada di root.
