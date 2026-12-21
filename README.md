@@ -76,7 +76,7 @@ Buka `.env`, lalu isi minimal dua nilai ini (tanpa tanda kutip):
 | `JWT_SECRET` | Minimal 32 karakter acak. Linux/macOS/Git Bash: `openssl rand -base64 48` |
 
 Opsional: `GOOGLE_WEB_CLIENT_ID`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (untuk login Google/GitHub; minta ke Aris lewat
-chat pribadi), dan `SEED_DEMO_TEMPLATES=true` (isi data demo provider). Kalau salah satu nilai wajib lupa diisi, Docker
+chat pribadi), dan `SEED_DEMO_TEMPLATES` (bawaan `true`: isi data demo provider dan 26 template di galeri). Kalau salah satu nilai wajib lupa diisi, Docker
 langsung berhenti dengan pesan variabel mana yang kosong.
 
 > File `.env` berisi rahasia dan **tidak di-commit** (sudah di `.gitignore`). File `.env` lama di
@@ -99,7 +99,7 @@ Build pertama butuh beberapa menit (mengunduh image Java, Node, PostgreSQL, dan 
 
 Saat pertama menyala, backend menjalankan migrasi Flyway dan seeder dev: 10 user dummy (`dummy1..10@templateapp.test`,
 password ada di [`OrgSpace-Apps/README.md`](OrgSpace-Apps/README.md)), 3 organisasi contoh, dan, jika
-`SEED_DEMO_TEMPLATES=true`, akun `demo-provider@templateapp.test` / `password123`.
+`SEED_DEMO_TEMPLATES=true`, akun `demo-provider@templateapp.test` / `password123` beserta 26 template tayang di galeri.
 
 Menjadikan akun admin dashboard portal web:
 

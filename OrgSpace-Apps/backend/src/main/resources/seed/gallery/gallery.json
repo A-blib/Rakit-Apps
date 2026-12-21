@@ -1,0 +1,5435 @@
+{
+ "templates": [
+  {
+   "id": "d0a42d4a-a983-448b-ac65-9e5cc4bb988e",
+   "name": "Creative Crew",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     },
+     {
+      "file": "collab.html",
+      "name": "Collab"
+     },
+     {
+      "file": "crew.html",
+      "name": "Crew"
+     },
+     {
+      "file": "gear.html",
+      "name": "Gear"
+     },
+     {
+      "file": "karya.html",
+      "name": "Karya"
+     },
+     {
+      "file": "works.html",
+      "name": "Works"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "text",
+      "label": "Teks 3",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 11,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 120,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Teks 4",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 120,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 32,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 73,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "ukm",
+   "keywords": [
+    "organisasi",
+    "ukm",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html",
+     "collab.html",
+     "crew.html",
+     "gear.html",
+     "karya.html",
+     "works.html"
+    ],
+    "libraries": [],
+    "responsive": true,
+    "totalBytes": 442961,
+    "cssVariables": [
+     {
+      "name": "--primary",
+      "value": "#ffd400"
+     },
+     {
+      "name": "--radius",
+      "value": "14px"
+     },
+     {
+      "name": "--bg",
+      "value": "#121212"
+     },
+     {
+      "name": "--bg-2",
+      "value": "#181818"
+     },
+     {
+      "name": "--surface",
+      "value": "#1e1e1e"
+     },
+     {
+      "name": "--surface-2",
+      "value": "#262626"
+     },
+     {
+      "name": "--line",
+      "value": "#2e2e2e"
+     },
+     {
+      "name": "--text",
+      "value": "#f4f4f0"
+     },
+     {
+      "name": "--muted",
+      "value": "#a3a39c"
+     },
+     {
+      "name": "--on-primary",
+      "value": "#121212"
+     },
+     {
+      "name": "--ok",
+      "value": "#3ddc84"
+     },
+     {
+      "name": "--warn",
+      "value": "#ffb020"
+     },
+     {
+      "name": "--bad",
+      "value": "#ff5468"
+     },
+     {
+      "name": "--shadow",
+      "value": "0 20px 50px -20px rgba(0, 0, 0, .7)"
+     },
+     {
+      "name": "--wrap",
+      "value": "1200px"
+     },
+     {
+      "name": "--font",
+      "value": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+     },
+     {
+      "name": "--mono",
+      "value": "ui-monospace, \"SF Mono\", \"Cascadia Mono\", Menlo, Consolas, monospace"
+     }
+    ],
+    "dynamicModules": [
+     "karya",
+     "divisi",
+     "auth",
+     "statistik",
+     "layanan",
+     "kolaborasi",
+     "kru",
+     "oprec",
+     "alat"
+    ]
+   },
+   "created_at": "2026-12-21T14:51:40.559381+07:00",
+   "updated_at": "2026-12-21T14:51:42.999033+07:00",
+   "description": "Template Creative Crew siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 332793,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 333575,
+   "published_at": "2026-12-21T14:51:42.999033+07:00",
+   "thumbnail_url": "/api/templates/d0a42d4a-a983-448b-ac65-9e5cc4bb988e/thumbnail?v=1797839502718",
+   "warning_count": 1,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "creative-crew.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "6439f3c7-0b47-4fe0-a640-3c76dc36cfc6",
+   "name": "Pramuka Tunas Rimba",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     },
+     {
+      "file": "agenda.html",
+      "name": "Agenda"
+     },
+     {
+      "file": "gabung.html",
+      "name": "Gabung"
+     },
+     {
+      "file": "galeri.html",
+      "name": "Galeri"
+     },
+     {
+      "file": "kegiatan.html",
+      "name": "Kegiatan"
+     },
+     {
+      "file": "latihan.html",
+      "name": "Latihan"
+     },
+     {
+      "file": "prestasi.html",
+      "name": "Prestasi"
+     },
+     {
+      "file": "profil.html",
+      "name": "Profil"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 38,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 64,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 73,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "pramuka",
+   "keywords": [
+    "organisasi",
+    "pramuka",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html",
+     "agenda.html",
+     "gabung.html",
+     "galeri.html",
+     "kegiatan.html",
+     "latihan.html",
+     "prestasi.html",
+     "profil.html"
+    ],
+    "libraries": [],
+    "responsive": true,
+    "totalBytes": 1239116,
+    "cssVariables": [
+     {
+      "name": "--primary",
+      "value": "#2f6b3f"
+     },
+     {
+      "name": "--radius",
+      "value": "16px"
+     },
+     {
+      "name": "--forest",
+      "value": "#1f3d2b"
+     },
+     {
+      "name": "--forest-2",
+      "value": "#16301f"
+     },
+     {
+      "name": "--moss",
+      "value": "#7fb37f"
+     },
+     {
+      "name": "--cream",
+      "value": "#f6f1e4"
+     },
+     {
+      "name": "--paper",
+      "value": "#fffdf7"
+     },
+     {
+      "name": "--khaki",
+      "value": "#c4a870"
+     },
+     {
+      "name": "--brown",
+      "value": "#6b4f2a"
+     },
+     {
+      "name": "--fire",
+      "value": "#e8772e"
+     },
+     {
+      "name": "--gold",
+      "value": "#e9b64d"
+     },
+     {
+      "name": "--text",
+      "value": "#1d2a21"
+     },
+     {
+      "name": "--muted",
+      "value": "#5e6b61"
+     },
+     {
+      "name": "--line",
+      "value": "#e4dccb"
+     },
+     {
+      "name": "--red",
+      "value": "#c82828"
+     },
+     {
+      "name": "--ok",
+      "value": "#2f8f4e"
+     },
+     {
+      "name": "--on-primary",
+      "value": "#fff"
+     },
+     {
+      "name": "--shadow",
+      "value": "0 18px 40px -22px rgba(22, 48, 31, .45)"
+     },
+     {
+      "name": "--wrap",
+      "value": "1180px"
+     },
+     {
+      "name": "--font",
+      "value": "\"Jakarta\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+     },
+     {
+      "name": "--mono",
+      "value": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+     }
+    ],
+    "dynamicModules": [
+     "kegiatan",
+     "agenda",
+     "prestasi",
+     "auth",
+     "statistik",
+     "pendaftaran",
+     "galeri",
+     "jadwal",
+     "pembina"
+    ]
+   },
+   "created_at": "2026-12-21T14:51:44.924567+07:00",
+   "updated_at": "2026-12-21T14:51:47.313012+07:00",
+   "description": "Template Pramuka Tunas Rimba siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 823807,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 821457,
+   "published_at": "2026-12-21T14:51:47.313012+07:00",
+   "thumbnail_url": "/api/templates/6439f3c7-0b47-4fe0-a640-3c76dc36cfc6/thumbnail?v=1797839506974",
+   "warning_count": 1,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "pramuka-tunas-rimba.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 3
+  },
+  {
+   "id": "7e981adc-d861-4aca-8917-682a4975d210",
+   "name": "Organisasi Modern",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 23,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 24,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 31,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "osis_mpk",
+   "keywords": [
+    "organisasi",
+    "osis",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": true,
+    "totalBytes": 11197,
+    "cssVariables": [
+     {
+      "name": "--primary",
+      "value": "#2563eb"
+     },
+     {
+      "name": "--primary-hover",
+      "value": "#1d4ed8"
+     },
+     {
+      "name": "--secondary",
+      "value": "#0f172a"
+     },
+     {
+      "name": "--accent",
+      "value": "#8b5cf6"
+     },
+     {
+      "name": "--bg-main",
+      "value": "#ffffff"
+     },
+     {
+      "name": "--bg-alt",
+      "value": "#f8fafc"
+     },
+     {
+      "name": "--text-dark",
+      "value": "#0f172a"
+     },
+     {
+      "name": "--text-muted",
+      "value": "#64748b"
+     },
+     {
+      "name": "--border-color",
+      "value": "#e2e8f0"
+     },
+     {
+      "name": "--radius-lg",
+      "value": "16px"
+     },
+     {
+      "name": "--radius-md",
+      "value": "10px"
+     }
+    ],
+    "dynamicModules": [
+     "berita",
+     "prestasi",
+     "pendaftaran",
+     "auth"
+    ]
+   },
+   "created_at": "2026-12-21T14:51:49.160047+07:00",
+   "updated_at": "2026-12-21T14:51:51.266168+07:00",
+   "description": "Template Organisasi Modern siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 4542,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 4543,
+   "published_at": "2026-12-21T14:51:51.266168+07:00",
+   "thumbnail_url": null,
+   "warning_count": 1,
+   "thumbnail_view": null,
+   "package_version": 1,
+   "source_file_name": "template-organisasi-portal.zip",
+   "thumbnail_source": null,
+   "marking_field_count": 3
+  },
+  {
+   "id": "b5d5914a-808f-410a-a293-2d5fd4fb9f27",
+   "name": "Web Dinamis Organisasi",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 21,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "himpunan",
+   "keywords": [
+    "organisasi",
+    "himpunan",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 2865,
+    "cssVariables": [
+     {
+      "name": "--primary",
+      "value": "#2563eb"
+     },
+     {
+      "name": "--radius",
+      "value": "8px"
+     }
+    ],
+    "dynamicModules": [
+     "berita",
+     "pendaftaran"
+    ]
+   },
+   "created_at": "2026-12-21T14:51:53.290031+07:00",
+   "updated_at": "2026-12-21T14:51:55.383906+07:00",
+   "description": "Template Web Dinamis Organisasi siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 1759,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 2343,
+   "published_at": "2026-12-21T14:51:55.383906+07:00",
+   "thumbnail_url": null,
+   "warning_count": 2,
+   "thumbnail_view": null,
+   "package_version": 1,
+   "source_file_name": "web-dinamis-organisasi.zip",
+   "thumbnail_source": null,
+   "marking_field_count": 3
+  },
+  {
+   "id": "ae10f7ec-fdf9-4a69-beb4-094a5e37acab",
+   "name": "Sinergi BEM",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     },
+     {
+      "file": "tentang.html",
+      "name": "Tentang"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 40,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 41,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 76,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "bem_dema_dpm",
+   "keywords": [
+    "organisasi",
+    "bem",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html",
+     "tentang.html"
+    ],
+    "libraries": [],
+    "responsive": true,
+    "totalBytes": 249233,
+    "cssVariables": [
+     {
+      "name": "--primary",
+      "value": "#2563eb"
+     },
+     {
+      "name": "--accent",
+      "value": "#f59e0b"
+     },
+     {
+      "name": "--radius",
+      "value": "16px"
+     },
+     {
+      "name": "--bg",
+      "value": "#f8fafc"
+     },
+     {
+      "name": "--surface",
+      "value": "#ffffff"
+     },
+     {
+      "name": "--surface-2",
+      "value": "#eef2ff"
+     },
+     {
+      "name": "--text",
+      "value": "#0f172a"
+     },
+     {
+      "name": "--muted",
+      "value": "#64748b"
+     },
+     {
+      "name": "--line",
+      "value": "#e2e8f0"
+     },
+     {
+      "name": "--shadow",
+      "value": "0 10px 30px rgba(15, 23, 42, .08)"
+     },
+     {
+      "name": "--font",
+      "value": "\"Inter\", \"Segoe UI\", system-ui, -apple-system, Roboto, sans-serif"
+     }
+    ],
+    "dynamicModules": [
+     "program",
+     "prestasi",
+     "agenda",
+     "pengumuman",
+     "galeri",
+     "testimoni",
+     "faq",
+     "pendaftaran",
+     "aspirasi",
+     "auth",
+     "statistik",
+     "struktur"
+    ]
+   },
+   "created_at": "2026-12-21T14:51:57.415359+07:00",
+   "updated_at": "2026-12-21T14:51:59.580853+07:00",
+   "description": "Template Sinergi BEM siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 190417,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 189794,
+   "published_at": "2026-12-21T14:51:59.580853+07:00",
+   "thumbnail_url": "/api/templates/ae10f7ec-fdf9-4a69-beb4-094a5e37acab/thumbnail?v=1797839519461",
+   "warning_count": 1,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "template-sinergi.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 3
+  },
+  {
+   "id": "9cb3081f-9f86-4c56-8fb0-e85609f743fd",
+   "name": "Contoh Modul OrgSpace",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 25,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 26,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 31,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 75,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "osis_mpk",
+   "keywords": [
+    "organisasi",
+    "osis",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": true,
+    "totalBytes": 59674,
+    "cssVariables": [
+     {
+      "name": "--primary",
+      "value": "#1e40af"
+     },
+     {
+      "name": "--accent",
+      "value": "#f59e0b"
+     },
+     {
+      "name": "--text",
+      "value": "#0f172a"
+     },
+     {
+      "name": "--muted",
+      "value": "#64748b"
+     },
+     {
+      "name": "--bg",
+      "value": "#f8fafc"
+     },
+     {
+      "name": "--line",
+      "value": "#e2e8f0"
+     }
+    ],
+    "dynamicModules": [
+     "pengumuman",
+     "prestasi",
+     "agenda",
+     "pendaftaran",
+     "aspirasi",
+     "auth"
+    ]
+   },
+   "created_at": "2026-12-21T14:52:01.567928+07:00",
+   "updated_at": "2026-12-21T14:52:03.675374+07:00",
+   "description": "Template Contoh Modul OrgSpace siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 11870,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 11782,
+   "published_at": "2026-12-21T14:52:03.675374+07:00",
+   "thumbnail_url": "/api/templates/9cb3081f-9f86-4c56-8fb0-e85609f743fd/thumbnail?v=1797839523609",
+   "warning_count": 1,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "contoh-template.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "17d719da-73e5-459d-8664-23009de2a381",
+   "name": "OSIS Cerdas Berkarya",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "osis_mpk",
+   "keywords": [
+    "organisasi",
+    "osis",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 33934,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:30:17.747019+07:00",
+   "updated_at": "2026-12-21T15:30:19.905471+07:00",
+   "description": "Template OSIS Cerdas Berkarya siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 31192,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 31814,
+   "published_at": "2026-12-21T15:30:19.905471+07:00",
+   "thumbnail_url": "/api/templates/17d719da-73e5-459d-8664-23009de2a381/thumbnail?v=1797841819824",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-01.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "f5ecb64b-9d79-4b31-808a-9000ceb9f247",
+   "name": "MPK Suara Siswa",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "osis_mpk",
+   "keywords": [
+    "organisasi",
+    "osis",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 29254,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:30:21.934501+07:00",
+   "updated_at": "2026-12-21T15:30:24.068956+07:00",
+   "description": "Template MPK Suara Siswa siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 27066,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 27690,
+   "published_at": "2026-12-21T15:30:24.068956+07:00",
+   "thumbnail_url": "/api/templates/f5ecb64b-9d79-4b31-808a-9000ceb9f247/thumbnail?v=1797841823988",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-02.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "0c25109a-b6b9-4b92-a0c9-e49d99050408",
+   "name": "Kabinet Harmoni",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "bem_dema_dpm",
+   "keywords": [
+    "organisasi",
+    "bem",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 27322,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:30:26.098806+07:00",
+   "updated_at": "2026-12-21T15:30:28.229203+07:00",
+   "description": "Template Kabinet Harmoni siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 25257,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 25879,
+   "published_at": "2026-12-21T15:30:28.229203+07:00",
+   "thumbnail_url": "/api/templates/0c25109a-b6b9-4b92-a0c9-e49d99050408/thumbnail?v=1797841828152",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-03.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "dbdb78de-58c4-41bc-b4ac-51eb2bd589df",
+   "name": "DPM Aspirasi Kampus",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "bem_dema_dpm",
+   "keywords": [
+    "organisasi",
+    "bem",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 31901,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:30:30.256913+07:00",
+   "updated_at": "2026-12-21T15:30:32.382432+07:00",
+   "description": "Template DPM Aspirasi Kampus siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 29148,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 29773,
+   "published_at": "2026-12-21T15:30:32.382432+07:00",
+   "thumbnail_url": "/api/templates/dbdb78de-58c4-41bc-b4ac-51eb2bd589df/thumbnail?v=1797841832310",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-04.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "838bcf56-9d90-4a2e-9a49-85d0a62e90c4",
+   "name": "HMJ Informatika",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "himpunan",
+   "keywords": [
+    "organisasi",
+    "himpunan",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 28114,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:30:34.41275+07:00",
+   "updated_at": "2026-12-21T15:30:36.540558+07:00",
+   "description": "Template HMJ Informatika siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 26421,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 27048,
+   "published_at": "2026-12-21T15:30:36.540558+07:00",
+   "thumbnail_url": "/api/templates/838bcf56-9d90-4a2e-9a49-85d0a62e90c4/thumbnail?v=1797841836465",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-05.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "4909c2e0-d2fb-4f10-a028-2e3c98e850b3",
+   "name": "HMPS Akuntansi",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "himpunan",
+   "keywords": [
+    "organisasi",
+    "himpunan",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 29916,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:30:38.566178+07:00",
+   "updated_at": "2026-12-21T15:30:40.691504+07:00",
+   "description": "Template HMPS Akuntansi siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 27477,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 28102,
+   "published_at": "2026-12-21T15:30:40.691504+07:00",
+   "thumbnail_url": "/api/templates/4909c2e0-d2fb-4f10-a028-2e3c98e850b3/thumbnail?v=1797841840616",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-06.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "0bff2a40-9266-4bd7-9d01-a970971b981a",
+   "name": "UKM Fotografi Lensa",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "ukm",
+   "keywords": [
+    "organisasi",
+    "ukm",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 28598,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:30:42.718851+07:00",
+   "updated_at": "2026-12-21T15:30:44.839823+07:00",
+   "description": "Template UKM Fotografi Lensa siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 25856,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 26483,
+   "published_at": "2026-12-21T15:30:44.839823+07:00",
+   "thumbnail_url": "/api/templates/0bff2a40-9266-4bd7-9d01-a970971b981a/thumbnail?v=1797841844769",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-07.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "0c2c247c-c92e-4187-a0bf-fe3d77089a16",
+   "name": "UKM Pecinta Alam",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "ukm",
+   "keywords": [
+    "organisasi",
+    "ukm",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 30204,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:30:46.868382+07:00",
+   "updated_at": "2026-12-21T15:30:48.988477+07:00",
+   "description": "Template UKM Pecinta Alam siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 27503,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 28132,
+   "published_at": "2026-12-21T15:30:48.988477+07:00",
+   "thumbnail_url": "/api/templates/0c2c247c-c92e-4187-a0bf-fe3d77089a16/thumbnail?v=1797841848918",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-08.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "d8fb393d-99f6-4783-bd0b-954016b60ae4",
+   "name": "Gugus Depan Garuda",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "pramuka",
+   "keywords": [
+    "organisasi",
+    "pramuka",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 30117,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:30:51.018448+07:00",
+   "updated_at": "2026-12-21T15:30:53.137291+07:00",
+   "description": "Template Gugus Depan Garuda siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 27011,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 27629,
+   "published_at": "2026-12-21T15:30:53.137291+07:00",
+   "thumbnail_url": "/api/templates/d8fb393d-99f6-4783-bd0b-954016b60ae4/thumbnail?v=1797841853067",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-09.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "0300a1b0-d680-4662-9d1b-874e04020ca3",
+   "name": "Redaksi Pena Muda",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "jurnalistik_media",
+   "keywords": [
+    "organisasi",
+    "jurnalistik",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 31703,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:30:55.162662+07:00",
+   "updated_at": "2026-12-21T15:30:57.285782+07:00",
+   "description": "Template Redaksi Pena Muda siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 28748,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 29369,
+   "published_at": "2026-12-21T15:30:57.285782+07:00",
+   "thumbnail_url": "/api/templates/0300a1b0-d680-4662-9d1b-874e04020ca3/thumbnail?v=1797841857211",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-10.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "438c6515-73ea-4df0-be4a-bf5dc637dce8",
+   "name": "Buletin Kampus Kita",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "jurnalistik_media",
+   "keywords": [
+    "organisasi",
+    "jurnalistik",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 27870,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:30:59.310006+07:00",
+   "updated_at": "2026-12-21T15:31:01.434278+07:00",
+   "description": "Template Buletin Kampus Kita siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 26019,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 26645,
+   "published_at": "2026-12-21T15:31:01.434278+07:00",
+   "thumbnail_url": "/api/templates/438c6515-73ea-4df0-be4a-bf5dc637dce8/thumbnail?v=1797841861358",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-11.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "2b5c8cd3-2f65-4560-b852-c58c2f24f3f9",
+   "name": "PMR Wira Sigap",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "pmr_ksr",
+   "keywords": [
+    "organisasi",
+    "pmr",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 28571,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:31:03.453954+07:00",
+   "updated_at": "2026-12-21T15:31:05.569183+07:00",
+   "description": "Template PMR Wira Sigap siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 26097,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 26721,
+   "published_at": "2026-12-21T15:31:05.569183+07:00",
+   "thumbnail_url": "/api/templates/2b5c8cd3-2f65-4560-b852-c58c2f24f3f9/thumbnail?v=1797841865500",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-12.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "28a6addf-ecfa-4bce-9b4c-1e0af22af587",
+   "name": "KSR Unit Peduli",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "pmr_ksr",
+   "keywords": [
+    "organisasi",
+    "pmr",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 28334,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:31:07.599895+07:00",
+   "updated_at": "2026-12-21T15:31:09.719711+07:00",
+   "description": "Template KSR Unit Peduli siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 26047,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 26669,
+   "published_at": "2026-12-21T15:31:09.719711+07:00",
+   "thumbnail_url": "/api/templates/28a6addf-ecfa-4bce-9b4c-1e0af22af587/thumbnail?v=1797841869647",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-13.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "e7be7ea8-c10e-4622-a96f-cf87cf7036ef",
+   "name": "Paskibra Merah Putih",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "paskibra",
+   "keywords": [
+    "organisasi",
+    "paskibra",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 27685,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:31:11.742479+07:00",
+   "updated_at": "2026-12-21T15:31:13.857889+07:00",
+   "description": "Template Paskibra Merah Putih siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 25421,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 26051,
+   "published_at": "2026-12-21T15:31:13.857889+07:00",
+   "thumbnail_url": "/api/templates/e7be7ea8-c10e-4622-a96f-cf87cf7036ef/thumbnail?v=1797841873790",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-14.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "3264ef88-0582-41e7-9cb7-24dfa4d6a858",
+   "name": "Rohis Al-Ikhlas",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "kerohanian",
+   "keywords": [
+    "organisasi",
+    "kerohanian",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 26746,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:31:15.883799+07:00",
+   "updated_at": "2026-12-21T15:31:18.002064+07:00",
+   "description": "Template Rohis Al-Ikhlas siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 24476,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 25101,
+   "published_at": "2026-12-21T15:31:18.002064+07:00",
+   "thumbnail_url": "/api/templates/3264ef88-0582-41e7-9cb7-24dfa4d6a858/thumbnail?v=1797841877934",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-15.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "480af059-279c-40fb-92eb-c37a3b15fd00",
+   "name": "Persekutuan Kasih",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "kerohanian",
+   "keywords": [
+    "organisasi",
+    "kerohanian",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 30679,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:31:20.029888+07:00",
+   "updated_at": "2026-12-21T15:31:22.146728+07:00",
+   "description": "Template Persekutuan Kasih siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 28051,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 28669,
+   "published_at": "2026-12-21T15:31:22.146728+07:00",
+   "thumbnail_url": "/api/templates/480af059-279c-40fb-92eb-c37a3b15fd00/thumbnail?v=1797841882076",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-16.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "ec4ad15d-1085-432b-962c-5c0462e13655",
+   "name": "Sanggar Tari Nusantara",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "seni_olahraga",
+   "keywords": [
+    "organisasi",
+    "seni",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 31080,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:31:24.171288+07:00",
+   "updated_at": "2026-12-21T15:31:26.289605+07:00",
+   "description": "Template Sanggar Tari Nusantara siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 28521,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 29150,
+   "published_at": "2026-12-21T15:31:26.289605+07:00",
+   "thumbnail_url": "/api/templates/ec4ad15d-1085-432b-962c-5c0462e13655/thumbnail?v=1797841886219",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-17.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "9917292c-6d74-4499-a938-49688e13039c",
+   "name": "Klub Futsal Juara",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "seni_olahraga",
+   "keywords": [
+    "organisasi",
+    "seni",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 24520,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:31:28.31521+07:00",
+   "updated_at": "2026-12-21T15:31:30.430743+07:00",
+   "description": "Template Klub Futsal Juara siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 22539,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 23161,
+   "published_at": "2026-12-21T15:31:30.430743+07:00",
+   "thumbnail_url": "/api/templates/9917292c-6d74-4499-a938-49688e13039c/thumbnail?v=1797841890362",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-18.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "2bc95748-7028-4fa8-8c01-016f863f4ce1",
+   "name": "Komunitas Robotik",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "lainnya",
+   "keywords": [
+    "organisasi",
+    "lainnya",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 32557,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:31:32.456441+07:00",
+   "updated_at": "2026-12-21T15:31:34.567861+07:00",
+   "description": "Template Komunitas Robotik siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 30070,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 30696,
+   "published_at": "2026-12-21T15:31:34.567861+07:00",
+   "thumbnail_url": "/api/templates/2bc95748-7028-4fa8-8c01-016f863f4ce1/thumbnail?v=1797841894503",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-19.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  },
+  {
+   "id": "5833e91e-6b67-4e7b-ba4a-93ee23c5b666",
+   "name": "English Club Hub",
+   "status": "published",
+   "marking": {
+    "pages": [
+     {
+      "file": "index.html",
+      "name": "Beranda"
+     }
+    ],
+    "theme": [],
+    "fields": [
+     {
+      "key": "isian_1",
+      "hint": null,
+      "type": "text",
+      "label": "Judul utama",
+      "order": 1,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 16,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_2",
+      "hint": null,
+      "type": "text",
+      "label": "Subjudul",
+      "order": 2,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 17,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_3",
+      "hint": null,
+      "type": "paragraph",
+      "label": "Paragraf pembuka",
+      "order": 3,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 18,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 300,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     },
+     {
+      "key": "isian_4",
+      "hint": null,
+      "type": "text",
+      "label": "Judul bagian",
+      "order": 4,
+      "styles": [],
+      "elements": [
+       {
+        "page": "index.html",
+        "tplId": 20,
+        "visibleIn": [
+         "mobile",
+         "desktop"
+        ]
+       }
+      ],
+      "required": false,
+      "maxLength": 80,
+      "sectionId": null,
+      "profileKey": null,
+      "aspectRatio": null,
+      "hideWhenEmpty": null
+     }
+    ],
+    "sections": []
+   },
+   "category": "lainnya",
+   "keywords": [
+    "organisasi",
+    "lainnya",
+    "website"
+   ],
+   "tech_info": {
+    "pages": [
+     "index.html"
+    ],
+    "libraries": [],
+    "responsive": false,
+    "totalBytes": 25584,
+    "cssVariables": [],
+    "dynamicModules": []
+   },
+   "created_at": "2026-12-21T15:31:36.592641+07:00",
+   "updated_at": "2026-12-21T15:31:38.708267+07:00",
+   "description": "Template English Club Hub siap pakai untuk website organisasi: profil, berita, dan kontak.",
+   "source_size": 23549,
+   "wizard_step": 6,
+   "content_tags": [
+    "profil",
+    "kontak",
+    "berita"
+   ],
+   "package_size": 24172,
+   "published_at": "2026-12-21T15:31:38.708267+07:00",
+   "thumbnail_url": "/api/templates/5833e91e-6b67-4e7b-ba4a-93ee23c5b666/thumbnail?v=1797841898640",
+   "warning_count": 2,
+   "thumbnail_view": "desktop",
+   "package_version": 1,
+   "source_file_name": "dummy-20.zip",
+   "thumbnail_source": "custom",
+   "marking_field_count": 4
+  }
+ ],
+ "checks": [
+  {
+   "id": "aef515e9-c5de-4240-9756-824e81e0b05e",
+   "template_id": "0300a1b0-d680-4662-9d1b-874e04020ca3",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:55.187876+07:00",
+   "created_at": "2026-12-21T15:30:55.165874+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "8359f5ab-be33-4e4d-84d1-24d34ca0413b",
+   "template_id": "0300a1b0-d680-4662-9d1b-874e04020ca3",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:57.285782+07:00",
+   "created_at": "2026-12-21T15:30:57.250825+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "2ec7b76f-c5f7-48fa-bbc7-be1425045d71",
+   "template_id": "0bff2a40-9266-4bd7-9d01-a970971b981a",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:42.745488+07:00",
+   "created_at": "2026-12-21T15:30:42.72225+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "06c314b3-22b0-4a74-a42d-fc3b9637d101",
+   "template_id": "0bff2a40-9266-4bd7-9d01-a970971b981a",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:44.839823+07:00",
+   "created_at": "2026-12-21T15:30:44.810795+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "71538301-9352-4337-88f7-3fb4eca97ef2",
+   "template_id": "0c25109a-b6b9-4b92-a0c9-e49d99050408",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:26.129514+07:00",
+   "created_at": "2026-12-21T15:30:26.102284+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "3ad80a7b-5159-4e18-9d61-3ce63bc48cd2",
+   "template_id": "0c25109a-b6b9-4b92-a0c9-e49d99050408",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:28.229203+07:00",
+   "created_at": "2026-12-21T15:30:28.195086+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "a9c0c351-2558-45ca-9400-5e9d2a9f720a",
+   "template_id": "0c2c247c-c92e-4187-a0bf-fe3d77089a16",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:46.896331+07:00",
+   "created_at": "2026-12-21T15:30:46.871778+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "2d2fbb5c-2842-4bfb-a1af-8c3cd4057e2a",
+   "template_id": "0c2c247c-c92e-4187-a0bf-fe3d77089a16",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:48.988477+07:00",
+   "created_at": "2026-12-21T15:30:48.957757+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "89351c47-968c-4841-bf59-cf74b1d745d5",
+   "template_id": "17d719da-73e5-459d-8664-23009de2a381",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:17.781801+07:00",
+   "created_at": "2026-12-21T15:30:17.753464+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "c5f1f36e-f6c0-4feb-b1dd-bb4847a58985",
+   "template_id": "17d719da-73e5-459d-8664-23009de2a381",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:19.905471+07:00",
+   "created_at": "2026-12-21T15:30:19.871529+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "77bb5460-3b5e-4bfb-b712-3f260a982a02",
+   "template_id": "28a6addf-ecfa-4bce-9b4c-1e0af22af587",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:07.6285+07:00",
+   "created_at": "2026-12-21T15:31:07.603006+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "0828f643-0bc9-4e73-8936-dbeeaf05a3ca",
+   "template_id": "28a6addf-ecfa-4bce-9b4c-1e0af22af587",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:09.719711+07:00",
+   "created_at": "2026-12-21T15:31:09.688033+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "687b1500-07f1-4e1d-9591-9d1f3657acad",
+   "template_id": "2b5c8cd3-2f65-4560-b852-c58c2f24f3f9",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:03.480519+07:00",
+   "created_at": "2026-12-21T15:31:03.456886+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "f221bced-507f-470c-a75a-89e0c3e149d1",
+   "template_id": "2b5c8cd3-2f65-4560-b852-c58c2f24f3f9",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:05.569183+07:00",
+   "created_at": "2026-12-21T15:31:05.538861+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "a262edc6-1627-49a7-a40a-18c9063d1b35",
+   "template_id": "2bc95748-7028-4fa8-8c01-016f863f4ce1",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:32.482333+07:00",
+   "created_at": "2026-12-21T15:31:32.459493+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "1777d081-1056-42f7-b7a9-0b882e67db95",
+   "template_id": "2bc95748-7028-4fa8-8c01-016f863f4ce1",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:34.567861+07:00",
+   "created_at": "2026-12-21T15:31:34.538675+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "ee261f26-a2e1-45c5-a3fd-9a11f7d66379",
+   "template_id": "3264ef88-0582-41e7-9cb7-24dfa4d6a858",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:15.910825+07:00",
+   "created_at": "2026-12-21T15:31:15.887188+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "fa51aa50-0153-44dd-b643-93e9cb06bf7d",
+   "template_id": "3264ef88-0582-41e7-9cb7-24dfa4d6a858",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:18.002064+07:00",
+   "created_at": "2026-12-21T15:31:17.974102+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "369a59af-9bac-44cf-bf2b-c205325f2673",
+   "template_id": "438c6515-73ea-4df0-be4a-bf5dc637dce8",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:59.338761+07:00",
+   "created_at": "2026-12-21T15:30:59.313031+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "6a6592c5-0e5a-45a0-8c21-40980c32e177",
+   "template_id": "438c6515-73ea-4df0-be4a-bf5dc637dce8",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:01.434278+07:00",
+   "created_at": "2026-12-21T15:31:01.397735+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "121e889d-ed06-4d99-a1d7-62049c280c9a",
+   "template_id": "480af059-279c-40fb-92eb-c37a3b15fd00",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:20.057704+07:00",
+   "created_at": "2026-12-21T15:31:20.032906+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "a1ef03d7-57ef-45c5-a7c4-cc8517657001",
+   "template_id": "480af059-279c-40fb-92eb-c37a3b15fd00",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:22.146728+07:00",
+   "created_at": "2026-12-21T15:31:22.116313+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "163e39ef-0bd3-4cfa-83c1-298cf0cc3b75",
+   "template_id": "4909c2e0-d2fb-4f10-a028-2e3c98e850b3",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:38.592608+07:00",
+   "created_at": "2026-12-21T15:30:38.570094+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "231c91f9-d8b1-4c47-9512-c5248b25968e",
+   "template_id": "4909c2e0-d2fb-4f10-a028-2e3c98e850b3",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:40.691504+07:00",
+   "created_at": "2026-12-21T15:30:40.657367+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "e9d10374-06ed-47dc-9b8e-b26ccd6bbdfe",
+   "template_id": "5833e91e-6b67-4e7b-ba4a-93ee23c5b666",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:36.617407+07:00",
+   "created_at": "2026-12-21T15:31:36.595662+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "5ed636e8-3993-433b-80d5-63df70a35267",
+   "template_id": "5833e91e-6b67-4e7b-ba4a-93ee23c5b666",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:38.708267+07:00",
+   "created_at": "2026-12-21T15:31:38.677726+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "f7516e30-01c3-4bfe-8b12-816e353926c5",
+   "template_id": "6439f3c7-0b47-4fe0-a640-3c76dc36cfc6",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:51:45.026667+07:00",
+   "created_at": "2026-12-21T14:51:44.927427+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "6d450b04-ab5c-4b01-b110-e42b5775be24",
+   "template_id": "6439f3c7-0b47-4fe0-a640-3c76dc36cfc6",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:51:47.313012+07:00",
+   "created_at": "2026-12-21T14:51:47.099152+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "561b7a77-77be-44ea-bb55-c50467510db3",
+   "template_id": "7e981adc-d861-4aca-8917-682a4975d210",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:51:49.189126+07:00",
+   "created_at": "2026-12-21T14:51:49.162843+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "9418c695-4792-44a3-8aa3-1b3a669460b8",
+   "template_id": "7e981adc-d861-4aca-8917-682a4975d210",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:51:51.266168+07:00",
+   "created_at": "2026-12-21T14:51:51.233415+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "de220615-c516-4ea0-8868-b5c42f08ab14",
+   "template_id": "838bcf56-9d90-4a2e-9a49-85d0a62e90c4",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:34.441868+07:00",
+   "created_at": "2026-12-21T15:30:34.418734+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "7fabb49c-db20-42f4-a519-bf632ea5b877",
+   "template_id": "838bcf56-9d90-4a2e-9a49-85d0a62e90c4",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:36.540558+07:00",
+   "created_at": "2026-12-21T15:30:36.508041+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "aa98ce91-a30d-4aef-a731-ff5dc1467d01",
+   "template_id": "9917292c-6d74-4499-a938-49688e13039c",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:28.339008+07:00",
+   "created_at": "2026-12-21T15:31:28.31833+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "9dee244f-5b6d-4591-b392-99d713db0983",
+   "template_id": "9917292c-6d74-4499-a938-49688e13039c",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:30.430743+07:00",
+   "created_at": "2026-12-21T15:31:30.398598+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "40a3d378-92e5-4305-8159-5e320d93ca4b",
+   "template_id": "9cb3081f-9f86-4c56-8fb0-e85609f743fd",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:52:01.592842+07:00",
+   "created_at": "2026-12-21T14:52:01.570837+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "390df4c5-8fbd-4137-aa8a-5a379bf8c04c",
+   "template_id": "9cb3081f-9f86-4c56-8fb0-e85609f743fd",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:52:03.675374+07:00",
+   "created_at": "2026-12-21T14:52:03.645559+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "04976c4e-6467-4fc3-95b7-b0943f66b858",
+   "template_id": "ae10f7ec-fdf9-4a69-beb4-094a5e37acab",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:51:57.459117+07:00",
+   "created_at": "2026-12-21T14:51:57.418261+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "4ff4bfe4-dff5-496f-841a-dce0486049c8",
+   "template_id": "ae10f7ec-fdf9-4a69-beb4-094a5e37acab",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:51:59.580853+07:00",
+   "created_at": "2026-12-21T14:51:59.514353+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "6ca639dd-3db2-4f98-a91d-1166bf98f625",
+   "template_id": "b5d5914a-808f-410a-a293-2d5fd4fb9f27",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:51:53.314711+07:00",
+   "created_at": "2026-12-21T14:51:53.292893+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "6dc25157-44b6-40c5-b4ba-cf09a8147df3",
+   "template_id": "b5d5914a-808f-410a-a293-2d5fd4fb9f27",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:51:55.383906+07:00",
+   "created_at": "2026-12-21T14:51:55.359049+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "a65e1ae9-569b-4efe-8ad3-b3add3aa8c8d",
+   "template_id": "d0a42d4a-a983-448b-ac65-9e5cc4bb988e",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:51:40.835768+07:00",
+   "created_at": "2026-12-21T14:51:40.580179+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "3c9ecb66-61b4-4243-a1ce-0e3d78ec22c9",
+   "template_id": "d0a42d4a-a983-448b-ac65-9e5cc4bb988e",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T14:51:42.999033+07:00",
+   "created_at": "2026-12-21T14:51:42.861122+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "78580afb-0511-437e-b419-38a03b881f1f",
+   "template_id": "d8fb393d-99f6-4783-bd0b-954016b60ae4",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:51.045654+07:00",
+   "created_at": "2026-12-21T15:30:51.021995+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "4f639def-651c-4f4c-86e2-61cce3536e26",
+   "template_id": "d8fb393d-99f6-4783-bd0b-954016b60ae4",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:53.137291+07:00",
+   "created_at": "2026-12-21T15:30:53.104041+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "9d182ae9-ff7b-40aa-bd96-d2820c2a3d04",
+   "template_id": "dbdb78de-58c4-41bc-b4ac-51eb2bd589df",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:30.287525+07:00",
+   "created_at": "2026-12-21T15:30:30.261819+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "3068bad6-6b49-401e-b025-52b086ca65ef",
+   "template_id": "dbdb78de-58c4-41bc-b4ac-51eb2bd589df",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:32.382432+07:00",
+   "created_at": "2026-12-21T15:30:32.351161+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "8a7741dc-a657-41ed-b7a0-cf291a516652",
+   "template_id": "e7be7ea8-c10e-4622-a96f-cf87cf7036ef",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:11.767154+07:00",
+   "created_at": "2026-12-21T15:31:11.745564+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "3942d1b6-b6c5-4de1-8204-7d49e11db5bf",
+   "template_id": "e7be7ea8-c10e-4622-a96f-cf87cf7036ef",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:13.857889+07:00",
+   "created_at": "2026-12-21T15:31:13.82897+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "b063805a-1da1-4892-a4cb-18bff6068e72",
+   "template_id": "ec4ad15d-1085-432b-962c-5c0462e13655",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:24.195473+07:00",
+   "created_at": "2026-12-21T15:31:24.174051+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "5a45512d-57c6-4bd4-ac6d-da2d918a1c94",
+   "template_id": "ec4ad15d-1085-432b-962c-5c0462e13655",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:31:26.289605+07:00",
+   "created_at": "2026-12-21T15:31:26.257107+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "87ffa413-10ef-4bab-89ce-52a64beab873",
+   "template_id": "f5ecb64b-9d79-4b31-808a-9000ceb9f247",
+   "version": 1,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:21.959928+07:00",
+   "created_at": "2026-12-21T15:30:21.938349+07:00",
+   "stage": "done"
+  },
+  {
+   "id": "c40695b6-5388-4733-9a89-746e11064860",
+   "template_id": "f5ecb64b-9d79-4b31-808a-9000ceb9f247",
+   "version": 2,
+   "status": "passed",
+   "finished_at": "2026-12-21T15:30:24.068956+07:00",
+   "created_at": "2026-12-21T15:30:24.034387+07:00",
+   "stage": "done"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2050ba76-b02b-4b36-8741-97dddef958d4",
+   "check_id": "3c9ecb66-61b4-4243-a1ce-0e3d78ec22c9",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "3b840c8a-620d-428b-97de-21b1f4eba2fa",
+   "check_id": "6d450b04-ab5c-4b01-b110-e42b5775be24",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "8b3f80e4-8e11-479b-9568-7aabf8cbefd5",
+   "check_id": "9418c695-4792-44a3-8aa3-1b3a669460b8",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "94bb90c3-71bc-459c-b47b-40decd79d8c5",
+   "check_id": "6ca639dd-3db2-4f98-a91d-1166bf98f625",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "d8466f7c-5d6a-4167-8be0-2fb101ccf591",
+   "check_id": "6dc25157-44b6-40c5-b4ba-cf09a8147df3",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "bb5474b8-bef7-46b2-a23d-2a9922c96b16",
+   "check_id": "6dc25157-44b6-40c5-b4ba-cf09a8147df3",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "d276702a-4ad0-4efe-9165-80e7adbe51ea",
+   "check_id": "4ff4bfe4-dff5-496f-841a-dce0486049c8",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "1bccbfc8-828c-4e06-b7b8-c0be476c34a0",
+   "check_id": "390df4c5-8fbd-4137-aa8a-5a379bf8c04c",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "f0e8fb1f-68ee-4d56-b1b6-d1559e662322",
+   "check_id": "89351c47-968c-4841-bf59-cf74b1d745d5",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "890af655-e7b1-4214-8eba-c6681ba344a1",
+   "check_id": "c5f1f36e-f6c0-4feb-b1dd-bb4847a58985",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "b3fe4b31-b324-4a00-9155-8a7edb1e2921",
+   "check_id": "c5f1f36e-f6c0-4feb-b1dd-bb4847a58985",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "740f7ee3-ad0a-43b1-93c0-8e7b21b6c698",
+   "check_id": "87ffa413-10ef-4bab-89ce-52a64beab873",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "dc5f88bb-e0d5-413f-9fc3-8de88b068433",
+   "check_id": "c40695b6-5388-4733-9a89-746e11064860",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "3366180a-62eb-4508-b06f-5744122b897f",
+   "check_id": "c40695b6-5388-4733-9a89-746e11064860",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "e95762b3-f42c-4b61-a04b-c9c7a1588659",
+   "check_id": "71538301-9352-4337-88f7-3fb4eca97ef2",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "edaeca51-0add-41a1-8739-a590bebbae29",
+   "check_id": "3ad80a7b-5159-4e18-9d61-3ce63bc48cd2",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "8f55fcf1-cfc3-4e26-96b1-cd9fc623e39a",
+   "check_id": "3ad80a7b-5159-4e18-9d61-3ce63bc48cd2",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "a7a287a7-f1f2-4fed-ac6c-e433df85c835",
+   "check_id": "9d182ae9-ff7b-40aa-bd96-d2820c2a3d04",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "7b837577-683b-4229-a5a5-1370ec0f4c2f",
+   "check_id": "3068bad6-6b49-401e-b025-52b086ca65ef",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "5b91bb69-aa35-4b00-b702-05603a927e3c",
+   "check_id": "3068bad6-6b49-401e-b025-52b086ca65ef",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "ba80b2a0-cd23-467d-94e0-7387b0fcbc66",
+   "check_id": "de220615-c516-4ea0-8868-b5c42f08ab14",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "2ce26f37-285a-43f8-8475-76f8138b95ac",
+   "check_id": "7fabb49c-db20-42f4-a519-bf632ea5b877",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "bb7c7943-1cea-452e-8f9c-e09074a116cf",
+   "check_id": "7fabb49c-db20-42f4-a519-bf632ea5b877",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "d31d958f-d778-4d02-8306-fbf60326ee17",
+   "check_id": "163e39ef-0bd3-4cfa-83c1-298cf0cc3b75",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "7dc69d7c-ddbf-4b79-b330-1452c994527c",
+   "check_id": "231c91f9-d8b1-4c47-9512-c5248b25968e",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "a3297240-db36-4deb-a4e0-4cd5fef531c5",
+   "check_id": "231c91f9-d8b1-4c47-9512-c5248b25968e",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "d3753739-a1ea-4134-9698-f3e5d1adb277",
+   "check_id": "2ec7b76f-c5f7-48fa-bbc7-be1425045d71",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "cf5371e7-e879-45f0-b072-f7bd0d4af987",
+   "check_id": "06c314b3-22b0-4a74-a42d-fc3b9637d101",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "2e652fae-6f4c-445e-abac-ed579151686b",
+   "check_id": "06c314b3-22b0-4a74-a42d-fc3b9637d101",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "905d90e6-32b6-4271-a6be-2a70af075e9e",
+   "check_id": "a9c0c351-2558-45ca-9400-5e9d2a9f720a",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "8e59bd0a-df91-4602-ae75-cb30ad223a18",
+   "check_id": "2d2fbb5c-2842-4bfb-a1af-8c3cd4057e2a",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "604b168b-0da2-44ba-b6a9-e88c259b7460",
+   "check_id": "2d2fbb5c-2842-4bfb-a1af-8c3cd4057e2a",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "472ecbc9-ecc8-4f29-bb9b-536f92fcb6dd",
+   "check_id": "78580afb-0511-437e-b419-38a03b881f1f",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "6371b209-2c99-4332-8b32-2236201b77ae",
+   "check_id": "4f639def-651c-4f4c-86e2-61cce3536e26",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "c9dab4ba-d8e1-4458-841f-09e66522c7d6",
+   "check_id": "4f639def-651c-4f4c-86e2-61cce3536e26",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "6e1d9efe-0255-498b-9582-68444319f95a",
+   "check_id": "aef515e9-c5de-4240-9756-824e81e0b05e",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "a7997788-7641-4aa7-82e8-4883196179eb",
+   "check_id": "8359f5ab-be33-4e4d-84d1-24d34ca0413b",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "3d2a379e-81ab-499c-9059-7b377aa92329",
+   "check_id": "8359f5ab-be33-4e4d-84d1-24d34ca0413b",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "57b03225-e7da-4524-985e-f31e8b6b7ec8",
+   "check_id": "369a59af-9bac-44cf-bf2b-c205325f2673",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "f4966c68-cf51-43f4-8a47-9fe8dff9ee44",
+   "check_id": "6a6592c5-0e5a-45a0-8c21-40980c32e177",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "a81bdc71-3852-4579-a9cf-24354cff2e6e",
+   "check_id": "6a6592c5-0e5a-45a0-8c21-40980c32e177",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "45f705c8-2faa-4062-a9b5-7c1f8622cbe6",
+   "check_id": "687b1500-07f1-4e1d-9591-9d1f3657acad",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "bb2c1e0b-dc63-41a2-8dc2-2855ac95471b",
+   "check_id": "f221bced-507f-470c-a75a-89e0c3e149d1",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "d0157e05-9643-415b-b842-2631ffd94a9c",
+   "check_id": "f221bced-507f-470c-a75a-89e0c3e149d1",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "b54858ea-8c8c-4240-8566-2936668fe555",
+   "check_id": "77bb5460-3b5e-4bfb-b712-3f260a982a02",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "1e5d99b7-3f53-4e7f-bf20-2a437628992d",
+   "check_id": "0828f643-0bc9-4e73-8936-dbeeaf05a3ca",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "c2f15424-2b1f-46a1-8690-7f1ffaa78271",
+   "check_id": "0828f643-0bc9-4e73-8936-dbeeaf05a3ca",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "8b2c2251-7c80-4bd7-bdae-53ad413b42b4",
+   "check_id": "8a7741dc-a657-41ed-b7a0-cf291a516652",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "31a3fcff-7bcf-4b73-9e33-959dad754b54",
+   "check_id": "3942d1b6-b6c5-4de1-8204-7d49e11db5bf",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "e64e825d-0948-417a-aad8-1cd75e5b7ef1",
+   "check_id": "3942d1b6-b6c5-4de1-8204-7d49e11db5bf",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "630216d0-6ada-4575-bea7-4882b10009be",
+   "check_id": "ee261f26-a2e1-45c5-a3fd-9a11f7d66379",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "76815299-4434-4c87-b886-aced976a0390",
+   "check_id": "fa51aa50-0153-44dd-b643-93e9cb06bf7d",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "38d360d8-e4bb-4998-953e-5307aad741ae",
+   "check_id": "fa51aa50-0153-44dd-b643-93e9cb06bf7d",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "6912ef94-3632-4233-8a85-a091ee43fc06",
+   "check_id": "121e889d-ed06-4d99-a1d7-62049c280c9a",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "29bafde0-3861-463c-b972-bcc5340dee97",
+   "check_id": "a1ef03d7-57ef-45c5-a7c4-cc8517657001",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "b3dc098a-bb82-46db-9f07-5e5183fed490",
+   "check_id": "a1ef03d7-57ef-45c5-a7c4-cc8517657001",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "4d7722ae-874c-4605-9409-1e1f8d4103bb",
+   "check_id": "b063805a-1da1-4892-a4cb-18bff6068e72",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "5acbfbc6-0c5a-48ff-b72e-0d0e9603bbb6",
+   "check_id": "5a45512d-57c6-4bd4-ac6d-da2d918a1c94",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "69aeb833-6c1d-4492-8f65-ed5373e6ded3",
+   "check_id": "5a45512d-57c6-4bd4-ac6d-da2d918a1c94",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "71cc3b7b-a1e8-4c21-98c2-4946fc108d27",
+   "check_id": "aa98ce91-a30d-4aef-a731-ff5dc1467d01",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "7831d7bf-999c-448d-861f-6a07270611bc",
+   "check_id": "9dee244f-5b6d-4591-b392-99d713db0983",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "6cd559a9-e309-4904-a78b-dc37583857d8",
+   "check_id": "9dee244f-5b6d-4591-b392-99d713db0983",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "e7ee52e0-11f4-4f4f-9d26-db5bece5e239",
+   "check_id": "a262edc6-1627-49a7-a40a-18c9063d1b35",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "5873826c-f29b-413e-9b85-a97ddd1566e3",
+   "check_id": "1777d081-1056-42f7-b7a9-0b882e67db95",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "d962b60a-4d3f-49fb-b96f-55c50a560799",
+   "check_id": "1777d081-1056-42f7-b7a9-0b882e67db95",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "e83ff714-94a9-49ee-a90a-bc5dd3e12479",
+   "check_id": "e9d10374-06ed-47dc-9b8e-b26ccd6bbdfe",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "5aa3a1a1-3edc-4b6a-9f64-481bc42f5232",
+   "check_id": "5ed636e8-3993-433b-80d5-63df70a35267",
+   "severity": "warning",
+   "code": "NOT_RESPONSIVE",
+   "message": "Tidak ada @media di CSS dan tidak memakai framework responsif. Tampilan mungkin tidak menyesuaikan layar HP.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan aturan @media (max-width: 768px) { ... } untuk layar HP.",
+   "rule_version": 1,
+   "snippet": null
+  },
+  {
+   "id": "69c8a4f7-db7e-4983-b958-7f1c4374be69",
+   "check_id": "5ed636e8-3993-433b-80d5-63df70a35267",
+   "severity": "warning",
+   "code": "ORG_CORE_CONTENT",
+   "message": "Template organisasi sebaiknya punya bagian Profil, Struktur kepengurusan, dan Kontak. Belum ada: Struktur kepengurusan. Template tetap bisa tayang.",
+   "file": null,
+   "line": null,
+   "suggestion": "Tambahkan bagian itu di template, lalu centang di Isi template. Lihat Panduan \"Konten yang dicari organisasi\".",
+   "rule_version": 1,
+   "snippet": null
+  }
+ ]
+}
