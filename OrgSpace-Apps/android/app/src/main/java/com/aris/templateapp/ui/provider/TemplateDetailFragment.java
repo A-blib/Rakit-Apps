@@ -19,11 +19,13 @@ import com.aris.templateapp.data.remote.dto.TemplateDetailDto;
 import com.aris.templateapp.data.remote.dto.TemplateDetailDto.CheckDto;
 import com.aris.templateapp.data.remote.dto.TemplateDetailDto.IssueDto;
 import com.aris.templateapp.databinding.FragmentTemplateDetailBinding;
+import com.aris.templateapp.ui.comment.TemplateCommentsSheet;
 import com.aris.templateapp.ui.common.ErrorMessages;
 import com.aris.templateapp.ui.upload.IssueListBinder;
 import com.aris.templateapp.ui.upload.ReportIssueDialog;
 import com.aris.templateapp.ui.upload.UploadNav;
 import com.aris.templateapp.ui.upload.ZipPicker;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.Collections;
 import java.util.List;
@@ -47,6 +49,7 @@ public class TemplateDetailFragment extends Fragment {
     private final ZipPicker picker = new ZipPicker(this, (uri, name, size, templateId) ->
             UploadNav.startUpload(this, uri, name, size, templateId));
     private TemplateDetailViewModel viewModel;
+    private boolean bindingCommentsSwitch;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -63,6 +66,35 @@ public class TemplateDetailFragment extends Fragment {
 
         viewModel = new ViewModelProvider(this).get(TemplateDetailViewModel.class);
         viewModel.getDetail().observe(getViewLifecycleOwner(), this::render);
+        viewModel.getSettingsUpdated().observe(getViewLifecycleOwner(), event -> {
+            Boolean enabled = event.getContentIfNotHandled();
+            if (enabled != null) {
+                Snackbar.make(binding.getRoot(),
+                        enabled ? R.string.comments_enabled_notice : R.string.comments_disabled_notice,
+                        Snackbar.LENGTH_SHORT).show();
+            }
+        });
+        viewModel.getSettingsError().observe(getViewLifecycleOwner(), event -> {
+            var error = event.getContentIfNotHandled();
+            if (error != null) {
+                Snackbar.make(binding.getRoot(), ErrorMessages.forError(requireContext(), error),
+                        Snackbar.LENGTH_LONG).show();
+            }
+        });
+        binding.commentsSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (!bindingCommentsSwitch) {
+                viewModel.setCommentsEnabled(isChecked);
+            }
+        });
+        getChildFragmentManager().setFragmentResultListener(TemplateCommentsSheet.RESULT_CHANGED,
+                getViewLifecycleOwner(), (requestKey, result) -> {
+                    long total = result.getLong(TemplateCommentsSheet.RESULT_TOTAL_COUNT, 0);
+                    Resource<TemplateDetailDto> current = viewModel.getDetail().getValue();
+                    if (current != null && current.getData() != null) {
+                        current.getData().commentCount = total;
+                        updateCommentsButton(current.getData());
+                    }
+                });
         viewModel.start(requireArguments().getString(ProviderNav.ARG_TEMPLATE_ID, ""));
     }
 
@@ -135,7 +167,23 @@ public class TemplateDetailFragment extends Fragment {
         };
         IssueListBinder.bind(binding.errorsList, errors, true, actions);
         IssueListBinder.bind(binding.warningsList, warnings, false, actions);
+        bindCommentsSection(detail);
         bindUploadAction(detail);
+    }
+
+    private void bindCommentsSection(TemplateDetailDto detail) {
+        bindingCommentsSwitch = true;
+        binding.commentsSwitch.setChecked(detail.commentsEnabled);
+        bindingCommentsSwitch = false;
+        updateCommentsButton(detail);
+        binding.commentsButton.setOnClickListener(v ->
+                TemplateCommentsSheet.showForProvider(this, detail.id, detail.name));
+    }
+
+    private void updateCommentsButton(TemplateDetailDto detail) {
+        binding.commentsButton.setText(detail.commentCount > 0
+                ? getString(R.string.comments_open_button_count, detail.commentCount)
+                : getString(R.string.comments_open_button));
     }
 
     /** Tidak lolos → pilih ZIP perbaikan; draft → lanjutkan wizard di langkah terakhir (alur-fitur-upload.md 3.1 & 5.4). */

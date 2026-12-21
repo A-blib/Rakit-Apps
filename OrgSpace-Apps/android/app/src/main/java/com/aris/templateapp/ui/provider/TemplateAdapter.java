@@ -140,7 +140,8 @@ public class TemplateAdapter extends ListAdapter<TemplateSummaryDto, TemplateAda
             return Objects.equals(a.name, b.name) && Objects.equals(a.status, b.status)
                     && Objects.equals(a.category, b.category) && Objects.equals(a.updatedAt, b.updatedAt)
                     && a.errorCount == b.errorCount && a.warningCount == b.warningCount
-                    && a.views == b.views && a.downloads == b.downloads && Objects.equals(a.folderId, b.folderId);
+                    && a.views == b.views && a.downloads == b.downloads && Objects.equals(a.folderId, b.folderId)
+                    && a.commentsEnabled == b.commentsEnabled && a.commentCount == b.commentCount;
         }
     };
 }
