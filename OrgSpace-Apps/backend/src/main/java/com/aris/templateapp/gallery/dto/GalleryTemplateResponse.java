@@ -22,5 +22,7 @@ public record GalleryTemplateResponse(
         long downloads,
         Instant publishedAt,
         List<String> contentTags,
-        String previewUrl) {
+        String previewUrl,
+        boolean commentsEnabled,
+        long commentCount) {
 }

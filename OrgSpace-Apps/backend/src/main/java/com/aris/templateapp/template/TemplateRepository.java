@@ -16,6 +16,8 @@ public interface TemplateRepository extends JpaRepository<Template, UUID> {
 
     long countByProviderIdAndStatusIn(UUID providerId, Collection<TemplateStatus> statuses);
 
+    long countByProviderIdAndStatus(UUID providerId, TemplateStatus status);
+
     List<Template> findByProviderIdAndStatusOrderByUpdatedAtDesc(UUID providerId, TemplateStatus status);
 
     List<Template> findByStatusAndUpdatedAtBefore(TemplateStatus status, Instant before);

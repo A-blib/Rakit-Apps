@@ -22,5 +22,7 @@ public record TemplateSummaryResponse(
         long views,
         long downloads,
         Instant updatedAt,
-        UUID folderId) {
+        UUID folderId,
+        boolean commentsEnabled,
+        long commentCount) {
 }

@@ -1,5 +1,6 @@
 package com.aris.templateapp.template;
 
+import com.aris.templateapp.comment.TemplateCommentRepository;
 import com.aris.templateapp.common.exception.ApiException;
 import com.aris.templateapp.common.exception.ErrorCode;
 import com.aris.templateapp.common.persistence.PersistableEnum;
@@ -29,6 +30,7 @@ public class ProviderTemplateService {
     private final TemplateRepository templateRepository;
     private final CheckResponses checkResponses;
     private final TemplateFolderRepository folderRepository;
+    private final TemplateCommentRepository commentRepository;
 
     /**
      * @param folder   null/kosong = semua template · "root" = hanya yang tanpa folder (halaman utama) · id folder
@@ -105,7 +107,8 @@ public class ProviderTemplateService {
         long[] totals = queries.totals(templateId);
         return new TemplateDetailResponse(template.getId(), template.getName(), template.getCategory(),
                 template.getThumbnailUrl(), template.getStatus(), template.getWarningCount(), totals[0], totals[1],
-                template.getCreatedAt(), template.getUpdatedAt(), template.getPublishedAt(), latestCheckOf(templateId));
+                template.getCreatedAt(), template.getUpdatedAt(), template.getPublishedAt(), latestCheckOf(templateId),
+                template.isCommentsEnabled(), commentRepository.countByTemplateId(templateId));
     }
 
     /** GET /templates/{id}/checks/latest: hanya pemilik template yang boleh melihat. */

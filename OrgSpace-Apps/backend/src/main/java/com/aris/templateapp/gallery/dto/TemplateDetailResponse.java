@@ -31,7 +31,9 @@ public record TemplateDetailResponse(
         boolean responsive,
         int version,
         Long packageSizeBytes,
-        List<String> dynamicModules) {
+        List<String> dynamicModules,
+        boolean commentsEnabled,
+        long commentCount) {
 
     public TemplateDetailResponse(
             UUID id, String name, OrgCategory category, String description, List<String> keywords,
@@ -39,6 +41,7 @@ public record TemplateDetailResponse(
             Instant publishedAt, List<String> pages, List<String> libraries, boolean responsive,
             int version, Long packageSizeBytes) {
         this(id, name, category, description, keywords, contentTags, creatorName, thumbnailUrl,
-                downloads, publishedAt, pages, libraries, responsive, version, packageSizeBytes, List.of());
+                downloads, publishedAt, pages, libraries, responsive, version, packageSizeBytes, List.of(),
+                true, 0);
     }
 }

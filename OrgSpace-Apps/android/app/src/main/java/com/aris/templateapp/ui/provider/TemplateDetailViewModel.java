@@ -5,10 +5,14 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.aris.templateapp.core.util.AppExecutors;
+import com.aris.templateapp.core.util.Event;
 import com.aris.templateapp.core.util.Resource;
+import com.aris.templateapp.data.model.ApiError;
+import com.aris.templateapp.data.remote.dto.CommentSettingsDto;
 import com.aris.templateapp.data.remote.dto.TemplateDetailDto;
 import com.aris.templateapp.data.remote.dto.DraftDto;
 import com.aris.templateapp.data.repository.ProviderRepository;
+import com.aris.templateapp.data.repository.TemplateCommentRepository;
 import com.aris.templateapp.data.repository.UploadRepository;
 
 import javax.inject.Inject;
@@ -21,20 +25,58 @@ public class TemplateDetailViewModel extends ViewModel {
 
     private final ProviderRepository repository;
     private final UploadRepository uploadRepository;
+    private final TemplateCommentRepository commentRepository;
     private final AppExecutors executors;
     private final MutableLiveData<Resource<TemplateDetailDto>> detail = new MutableLiveData<>();
+    private final MutableLiveData<Event<ApiError>> settingsError = new MutableLiveData<>();
+    private final MutableLiveData<Event<Boolean>> settingsUpdated = new MutableLiveData<>();
     private String templateId;
 
     @Inject
     public TemplateDetailViewModel(ProviderRepository repository, UploadRepository uploadRepository,
-                                   AppExecutors executors) {
+                                   TemplateCommentRepository commentRepository, AppExecutors executors) {
         this.repository = repository;
         this.uploadRepository = uploadRepository;
+        this.commentRepository = commentRepository;
         this.executors = executors;
     }
 
     public LiveData<Resource<TemplateDetailDto>> getDetail() {
         return detail;
+    }
+
+    public LiveData<Event<ApiError>> getSettingsError() {
+        return settingsError;
+    }
+
+    public LiveData<Event<Boolean>> getSettingsUpdated() {
+        return settingsUpdated;
+    }
+
+    public void setCommentsEnabled(boolean enabled) {
+        String id = templateId;
+        if (id == null) {
+            return;
+        }
+        executors.networkIO().execute(() -> {
+            Resource<CommentSettingsDto> res = commentRepository.updateCommentsSettings(id, enabled);
+            executors.mainThread().execute(() -> {
+                if (res.getStatus() == Resource.Status.SUCCESS && res.getData() != null) {
+                    Resource<TemplateDetailDto> current = detail.getValue();
+                    if (current != null && current.getData() != null) {
+                        current.getData().commentsEnabled = res.getData().commentsEnabled;
+                        detail.setValue(Resource.success(current.getData()));
+                    }
+                    settingsUpdated.setValue(new Event<>(res.getData().commentsEnabled));
+                } else {
+                    Resource<TemplateDetailDto> current = detail.getValue();
+                    if (current != null && current.getData() != null) {
+                        detail.setValue(Resource.success(current.getData()));
+                    }
+                    settingsError.setValue(new Event<>(res.getError()));
+                }
+            });
+        });
     }
 
     /** Hanya memuat sekali per template (layar diputar tidak memuat ulang). */

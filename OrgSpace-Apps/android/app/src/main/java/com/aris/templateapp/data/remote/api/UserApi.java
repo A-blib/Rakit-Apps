@@ -8,6 +8,7 @@ import com.aris.templateapp.data.remote.dto.UpdateMeRequestDto;
 import com.aris.templateapp.data.remote.dto.GoogleIdTokenRequestDto;
 import com.aris.templateapp.data.remote.dto.IdentityDto;
 import com.aris.templateapp.data.remote.dto.ProviderOnboardingRequestDto;
+import com.aris.templateapp.data.remote.dto.PublicProfileDto;
 import com.aris.templateapp.data.remote.dto.UrlResponseDto;
 import com.aris.templateapp.data.remote.dto.UserDto;
 
@@ -29,6 +30,9 @@ public interface UserApi {
 
     @GET("users/me")
     Call<UserDto> me();
+
+    @GET("users/{id}/profile")
+    Call<PublicProfileDto> publicProfile(@Path("id") String userId);
 
     @POST("users/me/onboarding/creator")
     Call<UserDto> onboardCreator(@Body CreatorOnboardingRequestDto body);

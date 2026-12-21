@@ -1,5 +1,6 @@
 package com.aris.templateapp.gallery;
 
+import com.aris.templateapp.comment.TemplateCommentRepository;
 import com.aris.templateapp.common.exception.ApiException;
 import com.aris.templateapp.common.exception.ErrorCode;
 import com.aris.templateapp.gallery.dto.TemplateDetailResponse;
@@ -32,6 +33,7 @@ public class TemplatePackageService {
     private final TemplateRepository templateRepository;
     private final ProviderProfileRepository providerProfileRepository;
     private final GalleryQueries galleryQueries;
+    private final TemplateCommentRepository commentRepository;
     private final UploadStorage storage;
 
     @Transactional(readOnly = true)
@@ -47,7 +49,8 @@ public class TemplatePackageService {
                 galleryQueries.downloads(id), template.getPublishedAt(), pages,
                 tech == null || tech.libraries() == null ? List.of() : tech.libraries(),
                 tech != null && tech.responsive(), template.getPackageVersion(), template.getPackageSize(),
-                tech == null || tech.dynamicModules() == null ? List.of() : tech.dynamicModules());
+                tech == null || tech.dynamicModules() == null ? List.of() : tech.dynamicModules(),
+                template.isCommentsEnabled(), commentRepository.countByTemplateId(id));
     }
 
     /** File package.zip template yang tayang. */

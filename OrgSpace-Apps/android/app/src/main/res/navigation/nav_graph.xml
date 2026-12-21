@@ -123,6 +123,14 @@
         android:name="com.aris.templateapp.ui.creator.CreatorProfileEditFragment" />
 
     <fragment
+        android:id="@+id/publicProfileFragment"
+        android:name="com.aris.templateapp.ui.profile.PublicProfileFragment">
+        <argument
+            android:name="userId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
         android:id="@+id/providerDashboardFragment"
         android:name="com.aris.templateapp.ui.provider.ProviderDashboardFragment" />
 

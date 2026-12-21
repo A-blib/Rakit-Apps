@@ -26,4 +26,6 @@ public class GalleryTemplateDetailDto {
     /** Null jika template belum punya paket (tidak bisa dipakai). */
     @Nullable
     public Long packageSizeBytes;
+    public boolean commentsEnabled = true;
+    public long commentCount;
 }

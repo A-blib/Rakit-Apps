@@ -1,5 +1,6 @@
 package com.aris.templateapp.user;
 
+import com.aris.templateapp.user.dto.PublicProfileResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +18,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.UUID;
 
-/** Gambar foto profil & sampul user (publik, seperti logo organisasi). Unggah & hapus ada di {@link UserController}. */
+/** Gambar foto profil, sampul, dan profil publik user. Unggah & hapus ada di {@link UserController}. */
 @Tag(name = "User", description = "Data user yang sedang login, onboarding, dan mode")
 @RestController
 @RequestMapping("/api/users")
@@ -25,6 +26,12 @@ import java.util.UUID;
 public class UserAvatarController {
 
     private final UserService userService;
+
+    @Operation(summary = "Profil publik user (untuk klik foto profil di komentar)")
+    @GetMapping("/{id}/profile")
+    public PublicProfileResponse profile(@PathVariable UUID id) {
+        return userService.publicProfile(id);
+    }
 
     @Operation(summary = "Gambar foto profil user (publik)")
     @GetMapping("/{id}/avatar")

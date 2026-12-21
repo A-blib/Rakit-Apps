@@ -40,6 +40,7 @@ import com.aris.templateapp.data.model.ApiError;
 import com.aris.templateapp.data.model.ProjectValues;
 import com.aris.templateapp.data.model.TemplateManifest;
 import com.aris.templateapp.databinding.FragmentTemplateEditorBinding;
+import com.aris.templateapp.ui.comment.TemplateCommentsSheet;
 import com.aris.templateapp.ui.creator.ProjectUi;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.chip.Chip;
@@ -293,6 +294,10 @@ public class TemplateEditorFragment extends Fragment implements EditorForm.Liste
             setPreviewMode(true);
         } else if (id == R.id.action_completeness) {
             openCompleteness();
+        } else if (id == R.id.action_comments) {
+            if (data != null && data.templateId != null) {
+                TemplateCommentsSheet.showForClient(this, data.templateId, viewModel.projectName());
+            }
         } else if (id == R.id.action_export) {
             startExport();
         } else if (id == R.id.action_reset) {

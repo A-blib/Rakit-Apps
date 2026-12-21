@@ -34,20 +34,28 @@ public class GalleryAdapter extends ListAdapter<GalleryTemplateDto, GalleryAdapt
     private final boolean compact;
     private final ThumbnailLoader thumbnails;
     private final Consumer<GalleryTemplateDto> onClick;
+    private final Consumer<GalleryTemplateDto> onComment;
 
-    private GalleryAdapter(boolean compact, ThumbnailLoader thumbnails, Consumer<GalleryTemplateDto> onClick) {
+    private GalleryAdapter(boolean compact, ThumbnailLoader thumbnails,
+                           Consumer<GalleryTemplateDto> onClick,
+                           Consumer<GalleryTemplateDto> onComment) {
         super(DIFF);
         this.compact = compact;
         this.thumbnails = thumbnails;
         this.onClick = onClick;
+        this.onComment = onComment;
     }
 
-    public static GalleryAdapter list(ThumbnailLoader thumbnails, Consumer<GalleryTemplateDto> onClick) {
-        return new GalleryAdapter(false, thumbnails, onClick);
+    public static GalleryAdapter list(ThumbnailLoader thumbnails,
+                                      Consumer<GalleryTemplateDto> onClick,
+                                      Consumer<GalleryTemplateDto> onComment) {
+        return new GalleryAdapter(false, thumbnails, onClick, onComment);
     }
 
-    public static GalleryAdapter cards(ThumbnailLoader thumbnails, Consumer<GalleryTemplateDto> onClick) {
-        return new GalleryAdapter(true, thumbnails, onClick);
+    public static GalleryAdapter cards(ThumbnailLoader thumbnails,
+                                       Consumer<GalleryTemplateDto> onClick,
+                                       Consumer<GalleryTemplateDto> onComment) {
+        return new GalleryAdapter(true, thumbnails, onClick, onComment);
     }
 
     @NonNull
@@ -69,6 +77,9 @@ public class GalleryAdapter extends ListAdapter<GalleryTemplateDto, GalleryAdapt
         List<String> tags = CategoryLabels.contentTags(item.contentTags);
         String content = tags.isEmpty() ? null
                 : context.getString(R.string.gallery_content_tags, String.join(" · ", tags));
+        String commentLabel = item.commentCount > 0
+                ? context.getString(R.string.comments_button_count, item.commentCount)
+                : context.getString(R.string.comments_button_short);
         if (holder.binding instanceof ItemGalleryCardBinding) {
             ItemGalleryCardBinding b = (ItemGalleryCardBinding) holder.binding;
             b.thumbnailPlaceholder.setVisibility(View.VISIBLE);
@@ -77,6 +88,8 @@ public class GalleryAdapter extends ListAdapter<GalleryTemplateDto, GalleryAdapt
             b.creator.setText(creator);
             b.category.setText(category);
             bindContent(b.content, content);
+            b.commentButton.setText(commentLabel);
+            b.commentButton.setOnClickListener(v -> onComment.accept(item));
         } else {
             ItemGalleryTemplateBinding b = (ItemGalleryTemplateBinding) holder.binding;
             b.thumbnailPlaceholder.setVisibility(View.VISIBLE);
@@ -85,6 +98,8 @@ public class GalleryAdapter extends ListAdapter<GalleryTemplateDto, GalleryAdapt
             b.creator.setText(creator);
             b.category.setText(categoryAndDownloads);
             bindContent(b.content, content);
+            b.commentButton.setText(commentLabel);
+            b.commentButton.setOnClickListener(v -> onComment.accept(item));
         }
         holder.binding.getRoot().setOnClickListener(v -> onClick.accept(item));
     }
@@ -108,7 +123,8 @@ public class GalleryAdapter extends ListAdapter<GalleryTemplateDto, GalleryAdapt
         public boolean areContentsTheSame(@NonNull GalleryTemplateDto a, @NonNull GalleryTemplateDto b) {
             return Objects.equals(a.name, b.name) && Objects.equals(a.creatorName, b.creatorName)
                     && Objects.equals(a.category, b.category) && a.downloads == b.downloads
-                    && Objects.equals(a.contentTags, b.contentTags);
+                    && Objects.equals(a.contentTags, b.contentTags)
+                    && a.commentsEnabled == b.commentsEnabled && a.commentCount == b.commentCount;
         }
     };
 

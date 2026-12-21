@@ -34,6 +34,7 @@ import com.aris.templateapp.data.model.WorkspaceRole;
 import com.aris.templateapp.databinding.FragmentCreatorHomeBinding;
 import com.aris.templateapp.databinding.ItemRowBinding;
 import com.aris.templateapp.databinding.ViewHomeActionBinding;
+import com.aris.templateapp.ui.comment.TemplateCommentsSheet;
 import com.aris.templateapp.ui.common.CurrentUserViewModel;
 import com.aris.templateapp.ui.common.PagerAwareSwipe;
 import com.aris.templateapp.ui.common.StatusBannerView;
@@ -138,7 +139,9 @@ public class CreatorHomeFragment extends Fragment {
 
         previewAdapter = new WebsitePreviewAdapter(thumbnailLoader, this::open);
         binding.continueList.setAdapter(previewAdapter);
-        recommendAdapter = GalleryAdapter.cards(thumbnailLoader, template -> TemplateOpener.open(this, template));
+        recommendAdapter = GalleryAdapter.cards(thumbnailLoader,
+                template -> TemplateOpener.open(this, template),
+                template -> TemplateCommentsSheet.showForClient(this, template.id, template.name));
         binding.recommendList.setAdapter(recommendAdapter);
         // Kedua daftar digeser ke samping di dalam tab yang juga bisa digeser; tanpa ini tab yang selalu bergerak.
         PagerAwareSwipe.attach(binding.continueList);
