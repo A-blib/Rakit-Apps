@@ -55,10 +55,11 @@ public class DemoGallerySeeder implements ApplicationRunner {
         }
         String gallery = new String(read("gallery.json"), StandardCharsets.UTF_8);
         // shortcut: baris dibentuk dari tipe tabel; kolom NOT NULL baru tanpa nilai di gallery.json membuat insert
-        // gagal. Jika migrasi menambah kolom seperti itu, ekspor ulang gallery.json (perintahnya di resources/seed/gallery/README.md).
+        // gagal, sehingga kolom default baru (mis. comments_enabled) disisipkan lebih dulu sebelum nilai dari JSON.
         List<UUID> added = jdbc.sql("""
                         INSERT INTO templates
-                        SELECT (jsonb_populate_record(NULL::templates, e || jsonb_build_object('provider_id', :owner))).*
+                        SELECT (jsonb_populate_record(NULL::templates,
+                                jsonb_build_object('comments_enabled', true) || e || jsonb_build_object('provider_id', :owner))).*
                         FROM jsonb_array_elements(CAST(:gallery AS jsonb) -> 'templates') e
                         ON CONFLICT (id) DO NOTHING
                         RETURNING id""")
