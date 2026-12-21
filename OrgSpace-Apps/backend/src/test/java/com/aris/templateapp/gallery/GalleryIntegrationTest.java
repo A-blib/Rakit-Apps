@@ -174,6 +174,24 @@ class GalleryIntegrationTest {
                 .andExpect(jsonPath("$.displayName").value("Aris Muslim"))
                 .andExpect(jsonPath("$.onboardingCompleted").value(true))
                 .andExpect(jsonPath("$.activeMode").value("creator"));
+
+        // Deskripsi: diisi → tersimpan; tidak dikirim → tetap; kosong → dihapus; > 300 karakter → ditolak.
+        patchMe(token, "{\"displayName\":\"Aris\",\"bio\":\"  Ketua OSIS 2026 \"}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.bio").value("Ketua OSIS 2026"));
+        patchMe(token, "{\"displayName\":\"Aris\"}")
+                .andExpect(jsonPath("$.bio").value("Ketua OSIS 2026"));
+        patchMe(token, "{\"displayName\":\"Aris\",\"bio\":\" \"}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.bio").doesNotExist());
+        patchMe(token, "{\"displayName\":\"Aris\",\"bio\":\"%s\"}".formatted("a".repeat(301)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
+    }
+
+    private org.springframework.test.web.servlet.ResultActions patchMe(String token, String json) throws Exception {
+        return mockMvc.perform(patch("/api/users/me").header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .contentType(MediaType.APPLICATION_JSON).content(json));
     }
 
     @Test

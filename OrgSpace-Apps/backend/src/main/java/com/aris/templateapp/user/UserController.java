@@ -60,9 +60,9 @@ public class UserController {
         return userService.becomeProvider(currentUser.id(), request);
     }
 
-    @Operation(summary = "Ubah nama tampilan akun",
-            description = "Dipakai tab Profil (menggantikan PATCH /creator-profile). Tidak mengubah status onboarding "
-                    + "maupun mode aktif.")
+    @Operation(summary = "Ubah nama tampilan & deskripsi akun",
+            description = "Dipakai tab Profil (menggantikan PATCH /creator-profile). bio opsional: null = tidak diubah, "
+                    + "kosong = dihapus. Tidak mengubah status onboarding maupun mode aktif.")
     @PatchMapping
     public UserResponse updateMe(@Valid @RequestBody UpdateMeRequest request) {
         return userService.updateMe(currentUser.id(), request);
@@ -80,6 +80,20 @@ public class UserController {
     @DeleteMapping("/avatar")
     public UserResponse removeAvatar() {
         return userService.removeAvatar(currentUser.id());
+    }
+
+    @Operation(summary = "Ganti foto sampul profil (PNG/JPG)",
+            description = "Server memotong 3:1 di tengah dan memperkecil maks lebar 1500 px; file asli tidak disimpan. "
+                    + "400 COVER_INVALID jika bukan PNG/JPG atau terlalu besar.")
+    @PostMapping(path = "/cover", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public UserResponse uploadCover(@RequestPart("file") MultipartFile file) throws IOException {
+        return userService.uploadCover(currentUser.id(), file.getBytes());
+    }
+
+    @Operation(summary = "Hapus foto sampul profil (kembali ke banner bawaan)")
+    @DeleteMapping("/cover")
+    public UserResponse removeCover() {
+        return userService.removeCover(currentUser.id());
     }
 
     @Operation(summary = "Simpan ruang kerja terakhir yang dibuka")

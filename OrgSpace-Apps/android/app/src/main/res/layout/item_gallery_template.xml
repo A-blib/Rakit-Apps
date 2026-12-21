@@ -27,7 +27,7 @@
                 android:layout_gravity="center"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_web"
-                app:tint="@color/color_primary" />
+                app:tint="?attr/color_primary" />
 
             <ImageView
                 android:id="@+id/thumbnail"

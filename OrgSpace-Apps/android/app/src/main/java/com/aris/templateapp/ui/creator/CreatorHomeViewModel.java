@@ -18,6 +18,7 @@ import com.aris.templateapp.data.remote.dto.GalleryPageDto.GalleryTemplateDto;
 import com.aris.templateapp.data.repository.GalleryRepository;
 import com.aris.templateapp.data.repository.WebsiteRepository;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -27,7 +28,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 
 /**
  * Beranda pembuat website (alur-pembuatan-website.md bagian 3): website terakhir diubah di ruang kerja aktif,
- * banner perubahan & permintaan terbit (Admin/Pemilik), dan "Template untuk {org}" dari galeri.
+ * isi halaman Pesan (permintaan terbit, perubahan, isian kosong), dan "Template untuk {org}" dari galeri.
  */
 @HiltViewModel
 public class CreatorHomeViewModel extends ViewModel {
@@ -38,22 +39,27 @@ public class CreatorHomeViewModel extends ViewModel {
     /** Isi Beranda dari server untuk satu ruang kerja. */
     public static final class Home {
         public final List<Website> recent;
-        /** Website online yang isinya lebih baru dari versi online (banner, hanya Admin/Pemilik). */
-        public final long changedCount;
+        /** Website online yang isinya lebih baru dari versi online (pesan, hanya Admin/Pemilik). */
+        public final List<Website> changed;
+        /** Website yang masih punya isian kosong (pesan, semua peran). */
+        public final List<Website> incomplete;
         /** Permintaan "Minta diterbitkan" yang masih terbuka (hanya Admin/Pemilik). */
         public final List<PublishRequest> requests;
         /** Belum tahu (null) saat gagal dimuat dan cache kosong: Beranda tidak memilih sapaan besar/kecil. */
         @Nullable public final Boolean hasWebsites;
 
-        Home(List<Website> recent, long changedCount, List<PublishRequest> requests, @Nullable Boolean hasWebsites) {
+        Home(List<Website> recent, List<Website> changed, List<Website> incomplete, List<PublishRequest> requests,
+             @Nullable Boolean hasWebsites) {
             this.recent = recent;
-            this.changedCount = changedCount;
+            this.changed = changed;
+            this.incomplete = incomplete;
             this.requests = requests;
             this.hasWebsites = hasWebsites;
         }
 
         static Home empty(@Nullable Boolean hasWebsites) {
-            return new Home(Collections.emptyList(), 0, Collections.emptyList(), hasWebsites);
+            return new Home(Collections.emptyList(), Collections.emptyList(), Collections.emptyList(),
+                    Collections.emptyList(), hasWebsites);
         }
     }
 
@@ -127,7 +133,19 @@ public class CreatorHomeViewModel extends ViewModel {
             if (page.getStatus() == Resource.Status.SUCCESS) {
                 List<Website> items = page.getData().items;
                 List<Website> recent = items.subList(0, Math.min(RECENT_LIMIT, items.size()));
-                result = new Home(recent, admin ? page.getData().counts.changed : 0, requests, !items.isEmpty());
+                // shortcut: pesan hanya dari halaman pertama (20 website terakhir diubah); tambah endpoint khusus
+                // jika ruang kerja biasa punya lebih dari 20 website bermasalah.
+                List<Website> changed = new ArrayList<>();
+                List<Website> incomplete = new ArrayList<>();
+                for (Website website : items) {
+                    if (admin && website.isOnlineWithChanges()) {
+                        changed.add(website);
+                    }
+                    if (website.missingCount > 0) {
+                        incomplete.add(website);
+                    }
+                }
+                result = new Home(recent, changed, incomplete, requests, !items.isEmpty());
             } else {
                 result = Home.empty(null);
             }

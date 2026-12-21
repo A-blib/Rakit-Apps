@@ -14,7 +14,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/color_background"
+        android:background="?attr/color_background"
         android:orientation="vertical">
 
         <include
@@ -57,7 +57,7 @@
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_web"
-                            app:tint="@color/color_muted" />
+                            app:tint="?attr/color_muted" />
 
                         <ImageView
                             android:id="@+id/thumbnail"
@@ -254,7 +254,7 @@
                         android:layout_marginTop="@dimen/space_6"
                         android:fontFamily="@font/plus_jakarta_sans_regular"
                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                        android:textColor="@color/color_muted" />
+                        android:textColor="?attr/color_muted" />
                 </LinearLayout>
             </androidx.core.widget.NestedScrollView>
 

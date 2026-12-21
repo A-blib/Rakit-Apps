@@ -37,7 +37,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/transfer_subtitle"
                     android:textAppearance="@style/TextAppearance.App.Body"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -58,7 +58,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/transfer_member_required"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_error"
+                    android:textColor="?attr/color_error"
                     android:visibility="gone" />
 
                 <TextView

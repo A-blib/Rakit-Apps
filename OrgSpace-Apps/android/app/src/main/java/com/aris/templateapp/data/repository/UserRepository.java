@@ -17,6 +17,7 @@ import com.aris.templateapp.data.remote.dto.TicketExchangeRequestDto;
 import com.aris.templateapp.data.remote.dto.GitHubAuthorizeRequestDto;
 import com.aris.templateapp.data.remote.dto.ActiveModeRequestDto;
 import com.aris.templateapp.data.remote.dto.CreatorOnboardingRequestDto;
+import com.aris.templateapp.data.remote.dto.UpdateMeRequestDto;
 import com.aris.templateapp.data.remote.dto.GoogleIdTokenRequestDto;
 import com.aris.templateapp.data.remote.dto.IdentityDto;
 import com.aris.templateapp.data.remote.dto.ProviderOnboardingRequestDto;
@@ -48,6 +49,7 @@ public class UserRepository {
     private final GitHubVerifierStore gitHubVerifiers;
     private final UserApi userApi;
     private static final MediaType PNG = MediaType.get("image/png");
+    private static final MediaType JPEG = MediaType.get("image/jpeg");
 
     private final SessionStore sessionStore;
     private final TokenStorage tokenStorage;
@@ -85,10 +87,10 @@ public class UserRepository {
         return executeUser(userApi.onboardCreator(new CreatorOnboardingRequestDto(displayName)));
     }
 
-    /** Edit nama tampilan dari tab Profil; salinan user di HP ikut diperbarui. */
+    /** Edit nama tampilan & deskripsi dari tab Profil; salinan user di HP ikut diperbarui. */
     @WorkerThread
-    public Resource<User> updateDisplayName(String displayName) {
-        return executeUser(userApi.updateMe(new CreatorOnboardingRequestDto(displayName)));
+    public Resource<User> updateProfile(String displayName, String bio) {
+        return executeUser(userApi.updateMe(new UpdateMeRequestDto(displayName, bio)));
     }
 
     /** @param png isi file PNG persegi yang sudah diperkecil di HP (ImageProcessor.logoPng) */
@@ -102,6 +104,19 @@ public class UserRepository {
     @WorkerThread
     public Resource<User> removeAvatar() {
         return executeUser(userApi.removeAvatar());
+    }
+
+    /** @param jpeg isi file JPEG 3:1 yang sudah diperkecil di HP (ImageProcessor.coverJpeg) */
+    @WorkerThread
+    public Resource<User> uploadCover(byte[] jpeg) {
+        MultipartBody.Part part = MultipartBody.Part.createFormData("file", "cover.jpg",
+                RequestBody.create(jpeg, JPEG));
+        return executeUser(userApi.uploadCover(part));
+    }
+
+    @WorkerThread
+    public Resource<User> removeCover() {
+        return executeUser(userApi.removeCover());
     }
 
     @WorkerThread

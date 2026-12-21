@@ -245,7 +245,7 @@ class PortalIntegrationTest {
                 .andExpect(jsonPath("$.lastActiveDay").exists());
         send(admin, get("/api/admin/system"), null)
                 .andExpect(jsonPath("$.databaseOk").value(true))
-                .andExpect(jsonPath("$.schemaVersion").value("40"));
+                .andExpect(jsonPath("$.schemaVersion").value("42"));
     }
 
     @Test

@@ -16,7 +16,7 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/thumbnail_height_card"
-            android:background="@color/color_surface_subtle">
+            android:background="?attr/color_surface_subtle">
 
             <ImageView
                 android:id="@+id/thumbnail_placeholder"
@@ -25,7 +25,7 @@
                 android:layout_gravity="center"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_web"
-                app:tint="@color/color_primary" />
+                app:tint="?attr/color_primary" />
 
             <ImageView
                 android:id="@+id/thumbnail"

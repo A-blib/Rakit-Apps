@@ -62,7 +62,7 @@
                     style="@style/Widget.App.SectionTitle"
                     android:layout_marginTop="@dimen/space_6"
                     android:text="@string/help_wrong"
-                    android:textColor="@color/color_error" />
+                    android:textColor="?attr/color_error" />
 
                 <TextView
                     android:id="@+id/wrong"
@@ -73,7 +73,7 @@
                     style="@style/Widget.App.SectionTitle"
                     android:layout_marginTop="@dimen/space_6"
                     android:text="@string/help_right"
-                    android:textColor="@color/color_success" />
+                    android:textColor="?attr/color_success" />
 
                 <TextView
                     android:id="@+id/right"

@@ -111,9 +111,9 @@
                     android:id="@+id/delete_item"
                     style="@style/Widget.App.ListItem.Text"
                     android:text="@string/org_menu_delete"
-                    android:textColor="@color/color_error"
+                    android:textColor="?attr/color_error"
                     app:drawableStartCompat="@drawable/ic_delete"
-                    app:drawableTint="@color/color_error" />
+                    app:drawableTint="?attr/color_error" />
             </LinearLayout>
         </ScrollView>
 

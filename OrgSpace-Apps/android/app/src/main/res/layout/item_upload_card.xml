@@ -40,7 +40,7 @@
                     android:layout_gravity="center"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_web"
-                    app:tint="@color/color_muted" />
+                    app:tint="?attr/color_muted" />
 
                 <ImageView
                     android:id="@+id/thumbnail"
@@ -107,8 +107,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:importantForAccessibility="no"
-                        app:indicatorColor="@color/color_foreground"
-                        app:trackColor="@color/color_border"
+                        app:indicatorColor="?attr/color_foreground"
+                        app:trackColor="?attr/color_border"
                         app:trackCornerRadius="@dimen/radius_small"
                         app:indicatorTrackGapSize="0dp"
                         app:trackStopIndicatorSize="0dp" />
@@ -127,7 +127,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_1"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
 
                 <TextView
                     android:id="@+id/warning"
@@ -137,10 +137,10 @@
                     android:drawablePadding="@dimen/space_1"
                     android:gravity="center_vertical"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_warning"
+                    android:textColor="?attr/color_warning"
                     android:visibility="gone"
                     app:drawableStartCompat="@drawable/ic_warning"
-                    app:drawableTint="@color/color_warning" />
+                    app:drawableTint="?attr/color_warning" />
             </LinearLayout>
 
             <ImageButton

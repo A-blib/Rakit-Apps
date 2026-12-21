@@ -2,6 +2,6 @@
 <!-- Badge "Ditangguhkan": garis & latar tipis warna error (alur-pembuatan-website.md 4.2). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <corners android:radius="@dimen/radius_pill" />
-    <stroke android:width="@dimen/border_width" android:color="@color/color_error" />
-    <solid android:color="@color/color_error_tint" />
+    <stroke android:width="@dimen/border_width" android:color="?attr/color_error" />
+    <solid android:color="?attr/color_error_tint" />
 </shape>

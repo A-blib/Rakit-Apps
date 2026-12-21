@@ -11,7 +11,8 @@ import javax.inject.Singleton;
 import dagger.hilt.android.qualifiers.ApplicationContext;
 
 /**
- * Pilihan tema app: ikuti sistem (bawaan), selalu terang, atau selalu gelap. Disimpan di HP dan dipasang
+ * Pilihan tema app: ikuti sistem (bawaan), selalu terang, gelap biru, atau gelap monokrom (gaya nextjs.org,
+ * {@code Theme.App.Mono}, dipasang MainActivity lewat {@link #isMonoSaved}). Disimpan di HP dan dipasang
  * lewat {@link AppCompatDelegate#setDefaultNightMode}, yang membuat semua warna {@code values-night/} dipakai
  * atau tidak, terlepas dari mode HP.
  */
@@ -21,7 +22,8 @@ public class ThemeStore {
     public enum Theme {
         SYSTEM(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM),
         LIGHT(AppCompatDelegate.MODE_NIGHT_NO),
-        DARK(AppCompatDelegate.MODE_NIGHT_YES);
+        DARK(AppCompatDelegate.MODE_NIGHT_YES),
+        DARK_MONO(AppCompatDelegate.MODE_NIGHT_YES);
 
         public final int nightMode;
 
@@ -52,6 +54,12 @@ public class ThemeStore {
     public void setTheme(Theme theme) {
         prefs.edit().putString(KEY_THEME, theme.name()).apply();
         AppCompatDelegate.setDefaultNightMode(theme.nightMode);
+    }
+
+    /** Dibaca MainActivity sebelum super.onCreate, saat Hilt belum menyuntik ThemeStore. */
+    public static boolean isMonoSaved(Context context) {
+        return Theme.DARK_MONO.name().equals(
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_THEME, null));
     }
 
     /** Dipanggil sekali saat app dibuka, sebelum Activity pertama dibuat. */

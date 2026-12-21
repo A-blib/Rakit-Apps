@@ -4,13 +4,13 @@
     <item android:state_selected="true">
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/radius_pill" />
-            <solid android:color="@color/color_primary" />
+            <solid android:color="?attr/color_primary" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/radius_pill" />
-            <solid android:color="@color/color_border_strong" />
+            <solid android:color="?attr/color_border_strong" />
         </shape>
     </item>
 </selector>

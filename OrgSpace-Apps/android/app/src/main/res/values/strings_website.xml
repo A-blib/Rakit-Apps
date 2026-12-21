@@ -3,7 +3,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="websites_search_hint">Cari website…</string>
     <string name="filter_online">Online</string>
-    <string name="filter_changed">Ada perubahan</string>
+    <string name="filter_changed">Berubah</string>
+    <!-- Pil filter status tab Website: "Semua 6" (tanpa kurung agar ringkas). -->
+    <string name="segment_with_count">%1$s %2$d</string>
+    <string name="cd_sort_by">Urutkan: %1$s</string>
     <string name="sort_website_updated">Terakhir diubah</string>
     <!-- %1$d = website beralamat, %2$d = batas -->
     <string name="websites_limit" tools:ignore="PluralsCandidate">%1$d dari %2$d website online</string>
@@ -21,6 +24,8 @@
     <string name="website_status_offline">Dimatikan</string>
     <string name="website_status_suspended">Ditangguhkan</string>
     <string name="website_changed">Ada perubahan belum diterbitkan</string>
+    <!-- Versi pendek untuk baris tab Website (satu baris di layar 360dp). -->
+    <string name="website_changed_row">Ada perubahan belum terbit</string>
     <string name="website_changed_short">ada perubahan</string>
     <!-- %1$s = nama anggota -->
     <string name="website_locked_by">Sedang diedit oleh %1$s</string>
@@ -43,11 +48,12 @@
     <string name="ago_years" tools:ignore="PluralsCandidate">%1$d tahun lalu</string>
     <!-- %1$s = "Diubah 2 jam lalu oleh Budi", %2$s = "Template" / "Rakit sendiri" -->
     <string name="website_updated_mode">%1$s · %2$s</string>
+    <!-- Baris tab Website: "Online · Diubah 2 jam lalu oleh Budi". -->
+    <string name="website_row_meta">%1$s · %2$s</string>
     <string name="cd_website_menu">Menu website %1$s</string>
 
     <string name="website_rename_title">Ganti nama website</string>
     <string name="website_renamed">Nama website diganti.</string>
-    <string name="website_duplicated">Website diduplikat menjadi “%1$s”.</string>
     <string name="website_export">Export ZIP</string>
     <string name="website_export_soon">Unduh ZIP disiapkan server dan segera hadir.</string>
     <string name="website_delete_title">Hapus “%1$s”?</string>

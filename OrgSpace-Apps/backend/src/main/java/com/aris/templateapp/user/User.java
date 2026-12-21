@@ -36,6 +36,11 @@ public class User {
 
     private String avatarUrl;
 
+    private String coverUrl;
+
+    @Column(length = 300)
+    private String bio;
+
     @Column(name = "is_admin", nullable = false)
     private boolean admin;
 

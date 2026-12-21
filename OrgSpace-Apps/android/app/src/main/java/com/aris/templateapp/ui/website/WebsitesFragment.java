@@ -135,9 +135,9 @@ public class WebsitesFragment extends Fragment {
             }
             return false;
         });
-        binding.statusGroup.setOnCheckedStateChangeListener((group, ids) -> {
-            if (!bindingQuery && !ids.isEmpty()) {
-                viewModel.setFilter(filterOf(ids.get(0)));
+        binding.statusGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (!bindingQuery && !checkedIds.isEmpty()) {
+                viewModel.setFilter(filterOf(checkedIds.get(0)));
             }
         });
         binding.sortButton.setOnClickListener(this::showSortMenu);
@@ -182,7 +182,7 @@ public class WebsitesFragment extends Fragment {
         }
         for (int i = 0; i < SORTS.length; i++) {
             if (SORTS[i] == query.sort) {
-                binding.sortButton.setText(SORT_LABELS[i]);
+                binding.sortButton.setContentDescription(getString(R.string.cd_sort_by, getString(SORT_LABELS[i])));
             }
         }
         bindingQuery = false;
@@ -243,7 +243,7 @@ public class WebsitesFragment extends Fragment {
     private void setChip(int chipId, @StringRes int label, @Nullable Long count) {
         Chip chip = binding.statusGroup.findViewById(chipId);
         chip.setText(count == null ? getString(label)
-                : getString(R.string.chip_with_count, getString(label), count.intValue()));
+                : getString(R.string.segment_with_count, getString(label), count.intValue()));
     }
 
     // ---- Menu ⋮ (bagian 4.3) ---------------------------------------------------------------------
@@ -251,20 +251,18 @@ public class WebsitesFragment extends Fragment {
     private void showMenu(View anchor, Website website) {
         PopupMenu popup = new PopupMenu(requireContext(), anchor);
         Menu menu = popup.getMenu();
+        // Duplikat sengaja tidak ditawarkan (keputusan Aris, 21 Des 2026).
         menu.add(Menu.NONE, R.string.project_rename, 0, R.string.project_rename);
-        menu.add(Menu.NONE, R.string.project_duplicate, 1, R.string.project_duplicate);
-        menu.add(Menu.NONE, R.string.website_export, 2, R.string.website_export);
+        menu.add(Menu.NONE, R.string.website_export, 1, R.string.website_export);
         // Hapus hanya untuk Pemilik (G3); backend tetap menolak peran lain.
         if (workspace != null && workspace.getRole() == WorkspaceRole.OWNER) {
-            menu.add(Menu.NONE, R.string.project_delete, 3, R.string.project_delete);
+            menu.add(Menu.NONE, R.string.project_delete, 2, R.string.project_delete);
         }
         popup.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
             if (id == R.string.project_rename) {
                 WebsiteDialogs.rename(requireContext(), website,
                         name -> viewModel.rename(website, name, getString(R.string.website_renamed)));
-            } else if (id == R.string.project_duplicate) {
-                viewModel.duplicate(website, getString(R.string.website_duplicated, "%1$s"));
             } else if (id == R.string.website_export) {
                 new MaterialAlertDialogBuilder(requireContext())
                         .setTitle(R.string.website_export)
@@ -289,9 +287,13 @@ public class WebsitesFragment extends Fragment {
     private void showSortMenu(View anchor) {
         hideKeyboard();
         PopupMenu popup = new PopupMenu(requireContext(), anchor);
+        WebsiteQuery query = viewModel.getQuery().getValue();
         for (int i = 0; i < SORTS.length; i++) {
-            popup.getMenu().add(Menu.NONE, i, i, SORT_LABELS[i]);
+            // Tombol urutkan hanya ikon, jadi urutan aktif ditandai di menunya.
+            popup.getMenu().add(Menu.NONE, i, i, SORT_LABELS[i])
+                    .setCheckable(true).setChecked(query != null && query.sort == SORTS[i]);
         }
+        popup.getMenu().setGroupCheckable(Menu.NONE, true, true);
         popup.setOnMenuItemClickListener(item -> {
             viewModel.setSort(SORTS[item.getItemId()]);
             return true;

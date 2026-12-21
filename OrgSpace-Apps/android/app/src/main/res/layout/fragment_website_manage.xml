@@ -60,7 +60,7 @@
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
                                 android:src="@drawable/ic_web"
-                                app:tint="@color/color_primary" />
+                                app:tint="?attr/color_primary" />
 
                             <ImageView
                                 android:id="@+id/thumbnail"
@@ -111,7 +111,7 @@
                         android:layout_marginTop="@dimen/space_1"
                         android:text="@string/website_changed"
                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                        android:textColor="@color/color_warning"
+                        android:textColor="?attr/color_warning"
                         android:visibility="gone" />
 
                     <TextView
@@ -129,10 +129,10 @@
                         android:drawablePadding="@dimen/space_1"
                         android:gravity="center_vertical"
                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                        android:textColor="@color/color_primary"
+                        android:textColor="?attr/color_primary"
                         android:visibility="gone"
                         app:drawableStartCompat="@drawable/ic_lock_small"
-                        app:drawableTint="@color/color_primary" />
+                        app:drawableTint="?attr/color_primary" />
 
                     <com.aris.templateapp.ui.common.StatusBannerView
                         android:id="@+id/banner"

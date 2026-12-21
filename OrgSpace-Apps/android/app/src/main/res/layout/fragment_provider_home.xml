@@ -62,7 +62,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textAppearance="@style/TextAppearance.App.Label"
-                        android:textColor="@color/color_foreground" />
+                        android:textColor="?attr/color_foreground" />
                 </LinearLayout>
 
                 <com.google.android.material.card.MaterialCardView
@@ -123,8 +123,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_3"
-                            app:indicatorColor="@color/color_foreground"
-                            app:trackColor="@color/color_border"
+                            app:indicatorColor="?attr/color_foreground"
+                            app:trackColor="?attr/color_border"
                             app:trackCornerRadius="@dimen/radius_small"
                             app:indicatorTrackGapSize="0dp"
                             app:trackStopIndicatorSize="0dp" />
@@ -242,7 +242,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
-                            android:background="@color/color_surface"
+                            android:background="?attr/color_surface"
                             android:padding="@dimen/space_2"
                             android:text="@string/home_trend_empty"
                             android:textAppearance="@style/TextAppearance.App.BodySmall"

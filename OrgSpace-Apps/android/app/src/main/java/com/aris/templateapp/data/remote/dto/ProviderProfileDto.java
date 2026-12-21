@@ -9,6 +9,7 @@ public class ProviderProfileDto {
     public String portfolioUrl;
     public List<String> specialties;
     public String avatarUrl;
+    public String coverUrl;
     public String email;
     public String status;
     public long publishedCount;

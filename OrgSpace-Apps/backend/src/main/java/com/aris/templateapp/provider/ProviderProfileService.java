@@ -42,7 +42,7 @@ public class ProviderProfileService {
     private ProviderProfileResponse toResponse(UUID userId, ProviderProfile profile) {
         User user = userRepository.findById(userId).orElseThrow(() -> new ApiException(ErrorCode.UNAUTHORIZED));
         return new ProviderProfileResponse(profile.getCreatorName(), profile.getBio(), profile.getPortfolioUrl(),
-                profile.getSpecialties(), user.getAvatarUrl(), user.getEmail(), profile.getStatus(),
+                profile.getSpecialties(), user.getAvatarUrl(), user.getCoverUrl(), user.getEmail(), profile.getStatus(),
                 queries.countPublished(userId), queries.totalDownloads(userId));
     }
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Latar kepala halaman (Beranda, Website): gradasi dua warna dari kiri ke kanan yang memudar ke warna latar di bawah,
+    seperti kepala halaman Canva. Lapisan atas memakai color_background_clear (warna latar beralfa 0), bukan
+    transparent hitam, agar bagian tengah pudarnya tidak keabu-abuan.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:endColor="?attr/color_header_end"
+                android:startColor="?attr/color_header_start" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:endColor="?attr/color_background"
+                android:startColor="?attr/color_background_clear" />
+        </shape>
+    </item>
+</layer-list>

@@ -292,8 +292,6 @@ public class WebsiteManageFragment extends Fragment {
         Website website = detail.website;
         if (itemId == R.id.action_rename) {
             WebsiteDialogs.rename(requireContext(), website, viewModel::rename);
-        } else if (itemId == R.id.action_duplicate) {
-            viewModel.duplicate();
         } else if (itemId == R.id.action_export) {
             showInfo(R.string.website_export, R.string.website_export_soon);
         } else if (itemId == R.id.action_delete) {
@@ -305,10 +303,6 @@ public class WebsiteManageFragment extends Fragment {
         switch (outcome.kind) {
             case RENAMED:
                 Snackbar.make(binding.getRoot(), R.string.website_renamed, Snackbar.LENGTH_SHORT).show();
-                break;
-            case DUPLICATED:
-                Snackbar.make(binding.getRoot(), getString(R.string.website_duplicated, outcome.name),
-                        Snackbar.LENGTH_LONG).show();
                 break;
             case REQUESTED:
                 Snackbar.make(binding.getRoot(), R.string.request_publish_sent, Snackbar.LENGTH_SHORT).show();

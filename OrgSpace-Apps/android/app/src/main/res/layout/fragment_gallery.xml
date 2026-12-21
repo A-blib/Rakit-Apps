@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Tab Template (galeri versi awal, alur-pembuatan-website.md bagian 6.2): cari, chip kategori, urutan
-    Populer/Terbaru, daftar satu kolom dengan pemuatan lanjutan saat di-scroll. Butuh internet.
+    Tab Template (alur-pembuatan-website.md bagian 6.2): cari, chip kategori, lalu daftar satu kolom dengan pemuatan
+    lanjutan. Tanpa kategori/pencarian, tampilan jelajah ala Canva (view_gallery_browse) tampil di atas daftar dan
+    tombol urutan disembunyikan. Jarak samping daftar diberi lewat ItemDecoration agar carousel bisa sampai tepi layar.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -17,7 +18,7 @@
         app:endIconMode="clear_text"
         app:hintEnabled="false"
         app:startIconDrawable="@drawable/ic_search"
-        app:startIconTint="@color/color_muted">
+        app:startIconTint="?attr/color_muted">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/search_input"
@@ -68,7 +69,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingHorizontal="@dimen/screen_padding_horizontal"
             android:paddingTop="@dimen/space_2"
             android:paddingBottom="@dimen/space_6" />
 

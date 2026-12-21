@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Token warna sebagai atribut tema; diisi Base.Theme.App (palette_X) dan Theme.App.Mono (mono_X). -->
+<resources>
+    <attr name="color_accent" format="color" />
+    <attr name="color_background" format="color" />
+    <attr name="color_background_clear" format="color" />
+    <attr name="color_border" format="color" />
+    <attr name="color_border_strong" format="color" />
+    <attr name="color_error" format="color" />
+    <attr name="color_error_tint" format="color" />
+    <attr name="color_folder_illustration" format="color" />
+    <attr name="color_foreground" format="color" />
+    <attr name="color_header_end" format="color" />
+    <attr name="color_header_start" format="color" />
+    <attr name="color_hero_gradient_end" format="color" />
+    <attr name="color_link" format="color" />
+    <attr name="color_link_tint" format="color" />
+    <attr name="color_muted" format="color" />
+    <attr name="color_on_accent" format="color" />
+    <attr name="color_on_primary" format="color" />
+    <attr name="color_on_primary_container" format="color" />
+    <attr name="color_primary" format="color" />
+    <attr name="color_primary_container" format="color" />
+    <attr name="color_primary_ripple" format="color" />
+    <attr name="color_scrim_overlay" format="color" />
+    <attr name="color_speed_dial_bg" format="color" />
+    <attr name="color_speed_dial_text" format="color" />
+    <attr name="color_success" format="color" />
+    <attr name="color_success_tint" format="color" />
+    <attr name="color_surface" format="color" />
+    <attr name="color_surface_subtle" format="color" />
+    <attr name="color_tile_1" format="color" />
+    <attr name="color_tile_2" format="color" />
+    <attr name="color_tile_3" format="color" />
+    <attr name="color_tile_4" format="color" />
+    <attr name="color_tile_5" format="color" />
+    <attr name="color_tile_6" format="color" />
+    <attr name="color_tile_icon_1" format="color" />
+    <attr name="color_tile_icon_3" format="color" />
+    <attr name="color_tile_icon_4" format="color" />
+    <attr name="color_tile_icon_5" format="color" />
+    <attr name="color_warning" format="color" />
+    <attr name="color_warning_tint" format="color" />
+</resources>

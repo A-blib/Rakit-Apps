@@ -1,17 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Beranda pembuat website (alur-pembuatan-website.md bagian 3, fase W3). -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- %1$s = nama singkat ruang kerja (K23) -->
-    <string name="home_hero_title">Kerja keras %1$s layak dilihat banyak orang</string>
-    <string name="home_hero_body">Tunjukkan kegiatan dan karya kalian lewat website sendiri.</string>
-    <string name="home_hero_guest">Saatnya organisasimu punya rumah online</string>
+    <string name="home_hero_question">Mau bikin website apa hari ini?</string>
+    <!-- Judul Beranda yang bergantian (CreatorHomeFragment). Jaga tetap pendek: muat 2 baris di layar 360dp. -->
+    <!-- Kursor efek mengetik di judul Beranda (bukan kalimat, tidak diterjemahkan). -->
+    <string name="typing_caret" translatable="false">|</string>
+    <string-array name="home_headlines">
+        <item>@string/home_hero_question</item>
+        <item>Website keren, tanpa ngoding</item>
+        <item>Pamerkan karya organisasimu</item>
+        <item>Info acara? Cukup satu link</item>
+        <item>Rekrut anggota lewat website</item>
+    </string-array>
+    <string name="home_start_grid_title">Yuk mulai bikin</string>
+    <string name="home_action_invite">Ajak pengurus</string>
     <!-- %1$s = nama depan user -->
     <string name="home_hi">Hai, %1$s</string>
     <!-- %1$d = jumlah website -->
-    <string name="home_banner_changed" tools:ignore="PluralsCandidate">%1$d website punya perubahan yang belum diterbitkan.</string>
     <!-- %1$s = nama anggota, %2$s = nama website -->
-    <string name="home_banner_request">%1$s minta website %2$s diterbitkan.</string>
     <string name="action_view">Lihat</string>
+    <string name="messages_title">Pesan</string>
+    <string name="messages_empty">Belum ada pesan baru. Semua website di ruang kerja ini aman.</string>
+    <string name="messages_sender">Sistem OrgSpace</string>
+    <!-- %1$s = nama anggota yang meminta -->
+    <string name="message_request">%1$s minta website ini diterbitkan. Periksa isinya, lalu terbitkan atau tolak.</string>
+    <!-- %1$s = nama anggota, %2$s = catatan darinya -->
+    <string name="message_request_with_note">%1$s minta website ini diterbitkan dengan catatan: “%2$s”</string>
+    <string name="message_changed">Ada perubahan yang belum diterbitkan. Pengunjung masih melihat versi lama sampai kamu menerbitkannya lagi.</string>
+    <plurals name="message_missing">
+        <item quantity="one">Masih ada %1$d isian yang belum diisi. Lengkapi agar website tampil utuh.</item>
+        <item quantity="other">Masih ada %1$d isian yang belum diisi. Lengkapi agar website tampil utuh.</item>
+    </plurals>
+    <string name="message_action_review">Periksa permintaan →</string>
+    <string name="message_action_publish">Buka &amp; terbitkan →</string>
+    <string name="message_action_complete">Lengkapi isian →</string>
+    <string name="messages_badge_many">9+</string>
+    <plurals name="messages_new">
+        <item quantity="one">Pesan, %1$d baru</item>
+        <item quantity="other">Pesan, %1$d baru</item>
+    </plurals>
     <string name="action_review">Periksa</string>
     <!-- %1$s = nama singkat organisasi -->
     <string name="home_recommend_for">Template untuk %1$s</string>

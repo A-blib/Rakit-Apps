@@ -2,7 +2,9 @@ package com.aris.templateapp.ui.website;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.net.Uri;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -61,6 +63,33 @@ public final class WebsiteUi {
                 badge.setTextColor(ContextCompat.getColor(context, R.color.color_on_primary_container));
                 break;
         }
+    }
+
+    /** Ikon status kecil di baris tab Website: Online hijau, Ditangguhkan merah, Dimatikan abu-abu, Draft biru. */
+    public static void bindStatusIcon(ImageView icon, WebsiteStatus status) {
+        int drawable;
+        int color;
+        switch (status) {
+            case ONLINE:
+                drawable = R.drawable.ic_public;
+                color = R.color.color_success;
+                break;
+            case SUSPENDED:
+                drawable = R.drawable.ic_block;
+                color = R.color.color_error;
+                break;
+            case OFFLINE:
+                drawable = R.drawable.ic_block;
+                color = R.color.color_muted;
+                break;
+            case DRAFT:
+            default:
+                drawable = R.drawable.ic_edit_small;
+                color = R.color.color_primary;
+                break;
+        }
+        icon.setImageResource(drawable);
+        icon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(icon.getContext(), color)));
     }
 
     /** "Diubah 2 jam lalu oleh Budi" (tanpa "oleh" jika nama pengubah tidak diketahui). */

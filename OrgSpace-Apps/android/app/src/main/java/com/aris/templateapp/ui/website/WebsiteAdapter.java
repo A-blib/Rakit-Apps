@@ -13,9 +13,9 @@ import com.aris.templateapp.R;
 import com.aris.templateapp.core.network.ThumbnailLoader;
 import com.aris.templateapp.data.model.Website;
 import com.aris.templateapp.databinding.ItemWebsiteBinding;
-import com.aris.templateapp.ui.creator.ProjectUi;
+import com.aris.templateapp.ui.common.AppBarAccount;
 
-/** Kartu website di tab Website. Ketuk kartu → halaman kelola; ⋮ → menu kartu. */
+/** Baris website di tab Website (gaya "Desainmu" Canva, lihat item_website.xml). Ketuk baris → halaman kelola; ⋮ → menu. */
 public class WebsiteAdapter extends ListAdapter<Website, WebsiteAdapter.Holder> {
 
     public interface Listener {
@@ -56,29 +56,13 @@ public class WebsiteAdapter extends ListAdapter<Website, WebsiteAdapter.Holder> 
         Website website = getItem(position);
         ItemWebsiteBinding b = holder.binding;
         b.name.setText(website.name);
-        WebsiteUi.bindStatusBadge(b.statusBadge, website.status);
-        b.mode.setText(ProjectUi.modeLabel(website.mode));
-
-        String address = WebsiteUi.shortAddress(website.siteUrl);
-        boolean hasUrl = WebsiteUi.canOpenWebsite(website);
-        b.address.setText(address);
-        b.address.setVisibility(hasUrl ? View.VISIBLE : View.GONE);
-        if (hasUrl) {
-            b.address.setClickable(true);
-            b.address.setFocusable(true);
-            b.address.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.ic_link_small, 0);
-            b.address.setCompoundDrawablePadding(b.getRoot().getContext().getResources().getDimensionPixelSize(R.dimen.space_1));
-            b.address.setContentDescription(b.getRoot().getContext().getString(R.string.website_open_address, address));
-            b.address.setOnClickListener(v -> WebsiteUi.openWebsite(v.getContext(), website.siteUrl));
-        } else {
-            b.address.setClickable(false);
-            b.address.setFocusable(false);
-            b.address.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
-            b.address.setContentDescription(null);
-            b.address.setOnClickListener(null);
-        }
+        // Huruf depan nama tampil di kotak thumbnail selama website belum punya thumbnail (thumbnail menutupinya).
+        b.initial.setText(AppBarAccount.initialOf(website.name));
+        WebsiteUi.bindStatusIcon(b.statusIcon, website.status);
+        b.meta.setText(b.getRoot().getContext().getString(R.string.website_row_meta,
+                b.getRoot().getContext().getString(WebsiteUi.statusLabel(website.status)),
+                WebsiteUi.updatedLine(b.getRoot().getContext(), website)));
         b.changed.setVisibility(website.isOnlineWithChanges() ? View.VISIBLE : View.GONE);
-        b.updated.setText(WebsiteUi.updatedLine(b.getRoot().getContext(), website));
 
         boolean locked = website.lockedByName != null;
         b.lock.setVisibility(locked ? View.VISIBLE : View.GONE);

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Satu kotak "Jelajahi kategori" di tab Template (gaya Canva): kotak pastel berisi dua tangkapan layar bertumpuk
+    (thumbnail template teratas kategori itu), nama kategori di bawahnya. Ketuk = tampilkan template kategori itu.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/category_tile_size"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/space_3"
+    android:layout_marginBottom="@dimen/space_3"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/tile"
+        android:layout_width="@dimen/category_tile_size"
+        android:layout_height="@dimen/category_tile_size"
+        android:background="@drawable/bg_category_tile">
+
+        <View
+            android:layout_width="@dimen/category_tile_shot_width"
+            android:layout_height="@dimen/category_tile_shot_height"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_tile_shot_back"
+            android:rotation="10"
+            android:translationY="@dimen/category_tile_shot_shift" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/thumbnail"
+            android:layout_width="@dimen/category_tile_shot_width"
+            android:layout_height="@dimen/category_tile_shot_height"
+            android:layout_gravity="center"
+            android:background="?attr/color_surface_subtle"
+            android:importantForAccessibility="no"
+            android:rotation="-4"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.App.ExtraSmall" />
+
+        <ImageView
+            android:id="@+id/placeholder"
+            android:layout_width="@dimen/icon_size"
+            android:layout_height="@dimen/icon_size"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:rotation="-4"
+            android:src="@drawable/ic_web"
+            app:tint="?attr/color_primary" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_2"
+        android:ellipsize="end"
+        android:gravity="center_horizontal"
+        android:lines="2"
+        android:textAppearance="@style/TextAppearance.App.BodySmall"
+        android:textColor="?attr/color_foreground" />
+</LinearLayout>

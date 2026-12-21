@@ -18,7 +18,7 @@ import javax.inject.Inject;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
 
-/** "Edit profil" pembuat website: nama tampilan, isi awal dari salinan user di HP, simpan lewat PATCH. */
+/** "Edit profil" pembuat website: nama tampilan & deskripsi, isi awal dari salinan user di HP, simpan lewat PATCH. */
 @HiltViewModel
 public class CreatorProfileEditViewModel extends ViewModel {
 
@@ -58,15 +58,16 @@ public class CreatorProfileEditViewModel extends ViewModel {
         return saved;
     }
 
-    public void save(String displayName) {
-        Map<OnboardingFormValidator.Field, Integer> errors = OnboardingFormValidator.validateCreator(displayName);
+    public void save(String displayName, String bio) {
+        Map<OnboardingFormValidator.Field, Integer> errors =
+                OnboardingFormValidator.validateCreatorProfile(displayName, bio);
         formErrors.setValue(errors);
         if (!errors.isEmpty() || Boolean.TRUE.equals(saving.getValue())) {
             return;
         }
         saving.setValue(true);
         executors.networkIO().execute(() -> {
-            Resource<User> result = userRepository.updateDisplayName(displayName.trim());
+            Resource<User> result = userRepository.updateProfile(displayName.trim(), bio == null ? "" : bio.trim());
             saving.postValue(false);
             if (result.getStatus() == Resource.Status.SUCCESS) {
                 saved.postValue(new Event<>(true));

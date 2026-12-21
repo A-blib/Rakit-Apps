@@ -46,7 +46,7 @@
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_web"
-                        app:tint="@color/color_muted" />
+                        app:tint="?attr/color_muted" />
 
                     <ImageView
                         android:id="@+id/thumbnail"
@@ -129,7 +129,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_6"
                     android:textAppearance="@style/TextAppearance.App.Body"
-                    android:textColor="@color/color_muted"
+                    android:textColor="?attr/color_muted"
                     android:visibility="gone" />
 
                 <TextView
@@ -137,7 +137,7 @@
                     style="@style/Widget.App.SectionTitle"
                     android:layout_marginTop="@dimen/space_6"
                     android:layout_marginBottom="@dimen/space_2"
-                    android:textColor="@color/color_error" />
+                    android:textColor="?attr/color_error" />
 
                 <LinearLayout
                     android:id="@+id/errors_list"
@@ -150,7 +150,7 @@
                     style="@style/Widget.App.SectionTitle"
                     android:layout_marginTop="@dimen/space_6"
                     android:layout_marginBottom="@dimen/space_2"
-                    android:textColor="@color/color_warning" />
+                    android:textColor="?attr/color_warning" />
 
                 <LinearLayout
                     android:id="@+id/warnings_list"

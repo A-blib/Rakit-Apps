@@ -11,6 +11,7 @@ public record ProviderProfileResponse(
         String portfolioUrl,
         List<String> specialties,
         String avatarUrl,
+        String coverUrl,
         String email,
         ProviderStatus status,
         long publishedCount,

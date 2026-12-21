@@ -54,6 +54,7 @@ public class CreatorDashboardFragment extends Fragment {
     private FragmentCreatorDashboardBinding binding;
     private CurrentUserViewModel userViewModel;
     private WorkspaceViewModel workspaceViewModel;
+    private CreatorHomeViewModel homeViewModel;
     private KeyboardAwareBottomBar keyboardAware;
 
     /** Tombol kembali di tab selain Beranda membuka Beranda dulu; di Beranda baru menutup app. */
@@ -69,6 +70,8 @@ public class CreatorDashboardFragment extends Fragment {
         public void onPageSelected(int position) {
             binding.bottomNav.getMenu().findItem(TABS[position]).setChecked(true);
             backToHome.setEnabled(position != 0);
+            // Header ruang kerja + ikon Pesan hanya di Beranda (keputusan Aris, 21 Des 2026): tab lain lebih lega.
+            binding.toolbar.setVisibility(position == 0 ? View.VISIBLE : View.GONE);
         }
     };
 
@@ -93,12 +96,18 @@ public class CreatorDashboardFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         userViewModel = new ViewModelProvider(this).get(CurrentUserViewModel.class);
         workspaceViewModel = new ViewModelProvider(this).get(WorkspaceViewModel.class);
+        // Milik Activity: dipakai bersama tab Beranda dan halaman Pesan. Dashboard ikut mengatur ruang kerjanya agar
+        // angka Pesan tetap benar walau tab Beranda sedang tidak dibuat ViewPager.
+        homeViewModel = new ViewModelProvider(requireActivity()).get(CreatorHomeViewModel.class);
+        homeViewModel.getHome().observe(getViewLifecycleOwner(), home -> bindInbox());
         userViewModel.getUser().observe(getViewLifecycleOwner(), user -> {
             AppBarAccount.bind(binding.account, user);
             bindWorkspace(user == null ? null : workspaceViewModel.getActive().getValue());
+            bindInbox();
         });
         workspaceViewModel.getActive().observe(getViewLifecycleOwner(), workspace -> {
             bindWorkspace(userViewModel.getUser().getValue() == null ? null : workspace);
+            homeViewModel.setWorkspace(userViewModel.isLoggedInNow() ? workspace : null);
             if (workspace != null && userViewModel.isLoggedInNow()) {
                 PendingStart.Option pending = new ViewModelProvider(requireActivity()).get(PendingStart.class).take();
                 if (pending != null) {
@@ -118,6 +127,10 @@ public class CreatorDashboardFragment extends Fragment {
                 new WorkspacePickerSheet().show(getChildFragmentManager(), WorkspacePickerSheet.TAG);
             }
         });
+        binding.account.inbox.setOnClickListener(v -> {
+            homeViewModel.load();
+            NavHostFragment.findNavController(this).navigate(R.id.messagesFragment);
+        });
         binding.account.signInButton.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.action_creator_dashboard_to_login));
 
@@ -127,6 +140,7 @@ public class CreatorDashboardFragment extends Fragment {
         binding.pager.setAdapter(new CreatorTabsAdapter(this));
         DashboardPager.enter(this, binding.pager, TABS.length);
         binding.pager.registerOnPageChangeCallback(pageChange);
+        pageChange.onPageSelected(binding.pager.getCurrentItem());
         binding.bottomNav.setOnItemSelectedListener(item -> {
             int position = indexOf(item.getItemId());
             if (position >= 0 && binding.pager.getCurrentItem() != position) {
@@ -193,6 +207,29 @@ public class CreatorDashboardFragment extends Fragment {
         new ViewModelProvider(requireActivity()).get(GalleryViewModel.class)
                 .setCategory(category == null ? GalleryViewModel.ALL : category);
         selectTab(R.id.tab_creator_gallery);
+    }
+
+    /** Kolom cari di Beranda: buka tab Template (semua kategori) dengan kolom cari siap diketik. */
+    public void openGallerySearch() {
+        GalleryViewModel gallery = new ViewModelProvider(requireActivity()).get(GalleryViewModel.class);
+        gallery.setCategory(GalleryViewModel.ALL);
+        gallery.requestSearchFocus();
+        selectTab(R.id.tab_creator_gallery);
+    }
+
+    /** Ikon Pesan hanya untuk user login yang punya ruang kerja; angka = jumlah pesan (maks "9+"). */
+    private void bindInbox() {
+        if (binding == null) {
+            return;
+        }
+        boolean show = userViewModel.getUser().getValue() != null && workspaceViewModel.getActive().getValue() != null;
+        binding.account.inbox.setVisibility(show ? View.VISIBLE : View.GONE);
+        int count = MessagesFragment.count(homeViewModel.getHome().getValue());
+        binding.account.inboxBadge.setVisibility(show && count > 0 ? View.VISIBLE : View.GONE);
+        binding.account.inboxBadge.setText(count > 9 ? getString(R.string.messages_badge_many) : String.valueOf(count));
+        binding.account.inbox.setContentDescription(count > 0
+                ? getResources().getQuantityString(R.plurals.messages_new, count, count)
+                : getString(R.string.messages_title));
     }
 
     /** Tamu atau belum punya ruang kerja: judul "OrgSpace". Selain itu: nama ruang kerja + panah pemilih. */

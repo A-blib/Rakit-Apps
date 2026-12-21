@@ -10,19 +10,26 @@ public class User {
     private final String displayName;
     private final String email;
     private final String avatarUrl;
+    /** Foto sampul kartu profil; null = banner biru bawaan. */
+    private final String coverUrl;
+    /** Deskripsi singkat akun di kartu Profil; null jika belum diisi. */
+    private final String bio;
     private final UserRole activeMode;
     private final boolean onboardingCompleted;
     private final Set<UserRole> roles;
     private final ProviderStatus providerStatus;
     private final String lastOrganizationId;
 
-    public User(String id, String displayName, String email, String avatarUrl, UserRole activeMode,
+    public User(String id, String displayName, String email, String avatarUrl, String coverUrl, String bio,
+                UserRole activeMode,
                 boolean onboardingCompleted, Set<UserRole> roles, ProviderStatus providerStatus,
                 String lastOrganizationId) {
         this.id = id;
         this.displayName = displayName;
         this.email = email;
         this.avatarUrl = avatarUrl;
+        this.coverUrl = coverUrl;
+        this.bio = bio;
         this.activeMode = activeMode;
         this.onboardingCompleted = onboardingCompleted;
         this.roles = roles == null ? Collections.emptySet() : Collections.unmodifiableSet(roles);
@@ -44,6 +51,14 @@ public class User {
 
     public String getAvatarUrl() {
         return avatarUrl;
+    }
+
+    public String getCoverUrl() {
+        return coverUrl;
+    }
+
+    public String getBio() {
+        return bio;
     }
 
     public UserRole getActiveMode() {

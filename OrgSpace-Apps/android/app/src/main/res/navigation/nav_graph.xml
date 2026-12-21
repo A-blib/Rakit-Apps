@@ -203,6 +203,11 @@
             app:argType="string" />
     </fragment>
 
+    <!-- Pesan sistem bergaya chat dari ikon amplop app bar dashboard pembuat website. -->
+    <fragment
+        android:id="@+id/messagesFragment"
+        android:name="com.aris.templateapp.ui.creator.MessagesFragment" />
+
     <!-- Kelola ruang kerja (revisi-fondasi-orgspace.md R4). Semua layar menerima ID ruang kerja yang dikelola. -->
     <fragment
         android:id="@+id/organizationFragment"

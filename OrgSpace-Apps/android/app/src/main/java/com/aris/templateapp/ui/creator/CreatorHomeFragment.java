@@ -1,34 +1,49 @@
 package com.aris.templateapp.ui.creator;
 
+import android.animation.ValueAnimator;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.annotation.ColorRes;
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.aris.templateapp.R;
 import com.aris.templateapp.core.network.ThumbnailLoader;
-import com.aris.templateapp.data.model.PublishRequest;
 import com.aris.templateapp.data.model.User;
 import com.aris.templateapp.data.model.Website;
 import com.aris.templateapp.data.model.WebsiteQuery;
 import com.aris.templateapp.data.model.Workspace;
+import com.aris.templateapp.data.model.WorkspaceRole;
 import com.aris.templateapp.databinding.FragmentCreatorHomeBinding;
 import com.aris.templateapp.databinding.ItemRowBinding;
+import com.aris.templateapp.databinding.ViewHomeActionBinding;
 import com.aris.templateapp.ui.common.CurrentUserViewModel;
 import com.aris.templateapp.ui.common.PagerAwareSwipe;
 import com.aris.templateapp.ui.common.StatusBannerView;
+import com.aris.templateapp.ui.common.Typewriter;
 import com.aris.templateapp.ui.guide.Guide;
 import com.aris.templateapp.ui.guide.GuideFragment;
 import com.aris.templateapp.ui.guide.GuideStore;
+import com.aris.templateapp.ui.organization.OrganizationArgs;
 import com.aris.templateapp.ui.website.WebsiteArgs;
-import com.aris.templateapp.ui.website.WebsiteSmallAdapter;
-import com.aris.templateapp.ui.website.WebsiteUi;
+import com.aris.templateapp.ui.website.WebsitePreviewAdapter;
 import com.aris.templateapp.ui.workspace.WorkspaceViewModel;
 
 import java.util.List;
@@ -38,9 +53,9 @@ import javax.inject.Inject;
 import dagger.hilt.android.AndroidEntryPoint;
 
 /**
- * Tab Beranda pembuat website (alur-pembuatan-website.md bagian 3). Isi menyesuaikan kondisi (3.2):
- * tamu → sapaan umum; ruang kerja belum punya website → sapaan besar + Mulai besar; sudah punya → "Hai, {nama}",
- * Lanjutkan, Mulai satu baris. Admin/Pemilik juga melihat banner perubahan & permintaan terbit.
+ * Tab Beranda pembuat website (alur-pembuatan-website.md bagian 3), gaya Beranda Canva: kepala bergradasi + cari
+ * template, Lanjutkan (hanya jika ruang kerja sudah punya website), grid aksi "Yuk mulai bikin", template rekomendasi,
+ * panduan. Permintaan terbit & perubahan belum diterbitkan ada di halaman Pesan (ikon amplop app bar, MessagesFragment).
  */
 @AndroidEntryPoint
 public class CreatorHomeFragment extends Fragment {
@@ -54,10 +69,33 @@ public class CreatorHomeFragment extends Fragment {
     private FragmentCreatorHomeBinding binding;
     private CreatorHomeViewModel viewModel;
     private CurrentUserViewModel userViewModel;
-    private WebsiteSmallAdapter smallAdapter;
+    private WebsitePreviewAdapter previewAdapter;
     private GalleryAdapter recommendAdapter;
     @Nullable private Workspace workspace;
     private boolean resumedBefore;
+
+    /** Judul Beranda diketik bergantian seperti mesin ketik (keputusan Aris, 21 Des 2026). */
+    private static final long CARET_BLINK_MS = 530;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    @Nullable private Typewriter typewriter;
+    private boolean caretOn = true;
+    private final Runnable typeStep = new Runnable() {
+        @Override
+        public void run() {
+            long delay = typewriter.step();
+            caretOn = true;
+            renderHeadline();
+            handler.postDelayed(this, delay);
+        }
+    };
+    private final Runnable caretBlink = new Runnable() {
+        @Override
+        public void run() {
+            caretOn = !caretOn;
+            renderHeadline();
+            handler.postDelayed(this, CARET_BLINK_MS);
+        }
+    };
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -68,7 +106,8 @@ public class CreatorHomeFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        viewModel = new ViewModelProvider(this).get(CreatorHomeViewModel.class);
+        // Milik Activity (bukan tab ini) karena ikon & halaman Pesan memakai data yang sama.
+        viewModel = new ViewModelProvider(requireActivity()).get(CreatorHomeViewModel.class);
         userViewModel = new ViewModelProvider(this).get(CurrentUserViewModel.class);
 
         if (shell().isProviderSuspended()) {
@@ -77,17 +116,28 @@ public class CreatorHomeFragment extends Fragment {
                     R.drawable.ic_block);
         }
 
-        StartOptions.bind(binding.startTemplate, binding.startCustom);
-        binding.heroButton.setOnClickListener(v -> shell().showCreateSheet());
-        binding.startTemplate.getRoot().setOnClickListener(v -> shell().start(PendingStart.Option.TEMPLATE));
-        binding.startCustom.getRoot().setOnClickListener(v -> shell().start(PendingStart.Option.ASSEMBLED));
-        binding.startTemplateButton.setOnClickListener(v -> shell().start(PendingStart.Option.TEMPLATE));
-        binding.startCustomButton.setOnClickListener(v -> shell().start(PendingStart.Option.ASSEMBLED));
-        binding.continueSeeAll.setOnClickListener(v -> shell().openWebsites(WebsiteQuery.Filter.ALL));
-        binding.recommendSeeAll.setOnClickListener(v -> shell().openGallery(viewModel.getRecommendedCategory()));
+        paintHeroGradient();
+        if (typewriter == null) {
+            typewriter = new Typewriter(getResources().getStringArray(R.array.home_headlines));
+        }
+        renderHeadline();
+        binding.search.setOnClickListener(v -> shell().openGallerySearch());
+        binding.continueHeader.title.setText(R.string.home_continue_title);
+        binding.continueHeader.getRoot().setOnClickListener(v -> shell().openWebsites(WebsiteQuery.Filter.ALL));
+        binding.recommendHeader.getRoot().setOnClickListener(v ->
+                shell().openGallery(viewModel.getRecommendedCategory()));
+        bindAction(binding.actionTemplate, R.drawable.ic_grid_view, R.string.start_template_title,
+                R.color.color_tile_1, R.color.color_tile_icon_1, v -> shell().start(PendingStart.Option.TEMPLATE));
+        bindAction(binding.actionCustom, R.drawable.ic_edit, R.string.start_custom_title,
+                R.color.color_tile_3, R.color.color_tile_icon_3, v -> shell().start(PendingStart.Option.ASSEMBLED));
+        bindAction(binding.actionGuides, R.drawable.ic_help, R.string.home_guides_title,
+                R.color.color_tile_5, R.color.color_tile_icon_5,
+                v -> binding.scroll.smoothScrollTo(0, binding.guidesTitle.getTop()));
+        bindAction(binding.actionInvite, R.drawable.ic_group_add, R.string.home_action_invite,
+                R.color.color_tile_4, R.color.color_tile_icon_4, v -> openOrganization());
 
-        smallAdapter = new WebsiteSmallAdapter(thumbnailLoader, this::open);
-        binding.continueList.setAdapter(smallAdapter);
+        previewAdapter = new WebsitePreviewAdapter(thumbnailLoader, this::open);
+        binding.continueList.setAdapter(previewAdapter);
         recommendAdapter = GalleryAdapter.cards(thumbnailLoader, template -> TemplateOpener.open(this, template));
         binding.recommendList.setAdapter(recommendAdapter);
         // Kedua daftar digeser ke samping di dalam tab yang juga bisa digeser; tanpa ini tab yang selalu bergerak.
@@ -98,6 +148,7 @@ public class CreatorHomeFragment extends Fragment {
             workspace = userViewModel.isLoggedInNow() ? active : null;
             viewModel.setWorkspace(workspace);
             bindRecommendTitle();
+            render();
         });
         userViewModel.getUser().observe(getViewLifecycleOwner(), user -> render());
         viewModel.getHome().observe(getViewLifecycleOwner(), home -> render());
@@ -116,9 +167,43 @@ public class CreatorHomeFragment extends Fragment {
             viewModel.load();
         }
         resumedBefore = true;
+        // Hanya saat Beranda tampil (tab lain berhenti di onPause), dan tidak jika animasi dimatikan di pengaturan HP.
+        if (ValueAnimator.areAnimatorsEnabled()) {
+            handler.postDelayed(typeStep, Typewriter.HOLD_MS);
+            handler.postDelayed(caretBlink, CARET_BLINK_MS);
+        }
         // Nama untuk "Hai, {nama}" dan status masuk/tamu dibaca ulang (mis. setelah masuk atau ubah nama).
         userViewModel.reload();
         bindGuides();
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        handler.removeCallbacksAndMessages(null);
+    }
+
+    /**
+     * Teks yang sudah diketik + kursor. Kursor yang "mati" diberi warna transparan (bukan dihapus) agar lebar baris
+     * tetap dan judul tidak melompat. Tanpa animasi (diatur di HP), kalimat pertama tampil diam tanpa kursor.
+     */
+    private void renderHeadline() {
+        if (binding == null || typewriter == null) {
+            return;
+        }
+        if (!ValueAnimator.areAnimatorsEnabled()) {
+            binding.heroTitle.setText(typewriter.fullLine());
+            return;
+        }
+        String text = typewriter.text();
+        SpannableStringBuilder line = new SpannableStringBuilder(text).append(getString(R.string.typing_caret));
+        if (typewriter.isHolding() && !caretOn) {
+            line.setSpan(new ForegroundColorSpan(Color.TRANSPARENT), text.length(), line.length(),
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        binding.heroTitle.setText(line);
+        // Pembaca layar membaca kalimat utuh, bukan potongan yang sedang diketik.
+        binding.heroTitle.setContentDescription(typewriter.fullLine());
     }
 
     private CreatorDashboardFragment shell() {
@@ -129,68 +214,49 @@ public class CreatorHomeFragment extends Fragment {
         CreatorHomeViewModel.Home home = viewModel.getHome().getValue();
         User user = userViewModel.getUser().getValue();
         boolean guest = user == null;
-        // Sapaan besar untuk tamu dan ruang kerja yang belum punya website; saat data belum datang tidak dipilih.
-        boolean hasWebsites = !guest && home != null && Boolean.TRUE.equals(home.hasWebsites);
-        boolean noWebsites = guest || (home != null && Boolean.FALSE.equals(home.hasWebsites));
-
-        binding.hero.setVisibility(noWebsites ? View.VISIBLE : View.GONE);
-        binding.heroTitle.setText(guest || workspace == null ? getString(R.string.home_hero_guest)
-                : getString(R.string.home_hero_title, workspace.getGreetingName()));
-        binding.startLarge.setVisibility(noWebsites && !guest ? View.VISIBLE : View.GONE);
-        binding.hi.setVisibility(hasWebsites ? View.VISIBLE : View.GONE);
-        if (hasWebsites) {
+        binding.hi.setVisibility(guest ? View.GONE : View.VISIBLE);
+        if (!guest) {
             binding.hi.setText(getString(R.string.home_hi, firstName(user.getDisplayName())));
         }
-        binding.startCompact.setVisibility(hasWebsites ? View.VISIBLE : View.GONE);
-        bindContinue(hasWebsites ? home.recent : null);
-        bindBanners(guest ? null : home);
+        boolean hasWebsites = !guest && home != null && Boolean.TRUE.equals(home.hasWebsites);
+        List<Website> recent = hasWebsites ? home.recent : null;
+        binding.continueSection.setVisibility(recent == null || recent.isEmpty() ? View.GONE : View.VISIBLE);
+        previewAdapter.submitList(recent);
+        // Mengundang hanya bisa dilakukan Pemilik/Admin organisasi; INVISIBLE agar grid tetap sejajar.
+        boolean canInvite = workspace != null && !workspace.isPersonal()
+                && (workspace.getRole() == WorkspaceRole.OWNER || workspace.getRole() == WorkspaceRole.ADMIN);
+        binding.actionInvite.getRoot().setVisibility(canInvite ? View.VISIBLE : View.INVISIBLE);
     }
 
-    private void bindContinue(@Nullable List<Website> websites) {
-        boolean show = websites != null && !websites.isEmpty();
-        binding.continueSection.setVisibility(show ? View.VISIBLE : View.GONE);
-        if (!show) {
-            return;
-        }
-        Website latest = websites.get(0);
-        binding.continueLarge.name.setText(latest.name);
-        binding.continueLarge.status.setText(WebsiteUi.compactStatus(requireContext(), latest));
-        String info = WebsiteUi.info(requireContext(), latest);
-        binding.continueLarge.info.setText(info);
-        binding.continueLarge.info.setVisibility(info == null ? View.GONE : View.VISIBLE);
-        binding.continueLarge.thumbnail.setImageDrawable(null);
-        thumbnailLoader.load(latest.thumbnailUrl, binding.continueLarge.thumbnail, null);
-        binding.continueLarge.getRoot().setOnClickListener(v -> open(latest));
-
-        List<Website> others = websites.subList(1, websites.size());
-        binding.continueList.setVisibility(others.isEmpty() ? View.GONE : View.VISIBLE);
-        smallAdapter.submitList(others);
+    private void bindAction(ViewHomeActionBinding action, @DrawableRes int icon, @StringRes int label,
+                            @ColorRes int tile, @ColorRes int tint, View.OnClickListener onClick) {
+        action.icon.setImageResource(icon);
+        action.icon.setImageTintList(ContextCompat.getColorStateList(requireContext(), tint));
+        action.tile.setBackgroundTintList(ContextCompat.getColorStateList(requireContext(), tile));
+        action.label.setText(label);
+        action.getRoot().setOnClickListener(onClick);
     }
 
-    /** Permintaan terbit (paling mendesak) dan jumlah website dengan perubahan belum diterbitkan (bagian 3.2). */
-    private void bindBanners(@Nullable CreatorHomeViewModel.Home home) {
-        PublishRequest request = home == null || home.requests.isEmpty() ? null : home.requests.get(0);
-        binding.requestBanner.setVisibility(request == null ? View.GONE : View.VISIBLE);
-        if (request != null) {
-            binding.requestBanner.bind(StatusBannerView.Kind.INFO, getString(R.string.home_banner_request,
-                    request.requestedByName == null ? getString(R.string.activity_unknown_actor)
-                            : request.requestedByName, request.websiteName), R.drawable.ic_send);
-            binding.requestBanner.setAction(getString(R.string.action_review), v -> openRequest(request));
-        }
-        long changed = home == null ? 0 : home.changedCount;
-        binding.changedBanner.setVisibility(changed > 0 ? View.VISIBLE : View.GONE);
-        if (changed > 0) {
-            binding.changedBanner.bind(StatusBannerView.Kind.WARNING,
-                    getString(R.string.home_banner_changed, (int) changed));
-            binding.changedBanner.setAction(getString(R.string.action_view),
-                    v -> shell().openWebsites(WebsiteQuery.Filter.CHANGED));
+    /** Judul besar diwarnai gradasi biru → ungu seperti judul Beranda Canva; lebar teks baru diketahui setelah layout. */
+    private void paintHeroGradient() {
+        binding.heroTitle.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+                binding.heroTitle.getPaint().setShader(new LinearGradient(0, 0, right - left, 0,
+                        ContextCompat.getColor(requireContext(), R.color.color_primary),
+                        ContextCompat.getColor(requireContext(), R.color.color_hero_gradient_end),
+                        Shader.TileMode.CLAMP)));
+    }
+
+    private void openOrganization() {
+        if (workspace != null) {
+            NavHostFragment.findNavController(this)
+                    .navigate(R.id.organizationFragment, OrganizationArgs.of(workspace.getId()));
         }
     }
 
     private void bindRecommendTitle() {
         // Ruang pribadi dan tamu tidak punya kategori organisasi, jadi judulnya "Template populer" (bagian 6).
         boolean organization = workspace != null && !workspace.isPersonal();
-        binding.recommendTitle.setText(organization
+        binding.recommendHeader.title.setText(organization
                 ? getString(R.string.home_recommend_for, workspace.getGreetingName())
                 : getString(R.string.home_recommend_popular));
     }
@@ -201,14 +267,6 @@ public class CreatorHomeFragment extends Fragment {
      */
     private void open(Website website) {
         NavHostFragment.findNavController(this).navigate(R.id.websiteManageFragment, WebsiteArgs.of(website));
-    }
-
-    private void openRequest(PublishRequest request) {
-        if (workspace == null) {
-            return;
-        }
-        Bundle args = WebsiteArgs.of(request.websiteId, workspace.getId(), request.websiteName);
-        NavHostFragment.findNavController(this).navigate(R.id.websiteManageFragment, args);
     }
 
     /** "Rina Pratama" → "Rina". */
@@ -237,6 +295,7 @@ public class CreatorHomeFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         resumedBefore = false;
+        handler.removeCallbacksAndMessages(null);
         binding = null;
     }
 }

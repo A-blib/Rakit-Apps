@@ -53,16 +53,30 @@ public final class SquareImages {
     }
 
     public static BufferedImage squareAndShrink(BufferedImage source, int maxSidePx) {
-        int side = Math.min(source.getWidth(), source.getHeight());
-        int x = (source.getWidth() - side) / 2;
-        int y = (source.getHeight() - side) / 2;
-        int target = Math.min(side, maxSidePx);
+        return cropAndShrink(source, 1.0, maxSidePx);
+    }
+
+    /**
+     * Memotong bagian tengah dengan rasio lebar:tinggi {@code ratio} (mis. 3.0 untuk foto sampul 3:1), lalu
+     * memperkecil agar lebar maks {@code maxWidthPx}.
+     */
+    public static BufferedImage cropAndShrink(BufferedImage source, double ratio, int maxWidthPx) {
+        int cropW = source.getWidth();
+        int cropH = Math.max(1, (int) Math.round(cropW / ratio));
+        if (cropH > source.getHeight()) {
+            cropH = source.getHeight();
+            cropW = Math.max(1, (int) Math.round(cropH * ratio));
+        }
+        int x = (source.getWidth() - cropW) / 2;
+        int y = (source.getHeight() - cropH) / 2;
+        int targetW = Math.min(cropW, maxWidthPx);
+        int targetH = Math.max(1, (int) Math.round(targetW / ratio));
         // ARGB agar latar transparan tetap transparan.
-        BufferedImage result = new BufferedImage(target, target, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage result = new BufferedImage(targetW, targetH, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = result.createGraphics();
         g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
         g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-        g.drawImage(source, 0, 0, target, target, x, y, x + side, y + side, null);
+        g.drawImage(source, 0, 0, targetW, targetH, x, y, x + cropW, y + cropH, null);
         g.dispose();
         return result;
     }

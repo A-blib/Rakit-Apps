@@ -55,11 +55,14 @@ public class UserService {
         return toResponse(user);
     }
 
-    /** Edit nama tampilan dari tab Profil. Status onboarding dan mode aktif tidak disentuh. */
+    /** Edit nama tampilan & deskripsi dari tab Profil. Status onboarding dan mode aktif tidak disentuh. */
     @Transactional
     public UserResponse updateMe(UUID userId, UpdateMeRequest request) {
         User user = findUser(userId);
         user.setDisplayName(request.displayName().trim());
+        if (request.bio() != null) {
+            user.setBio(blankToNull(request.bio()));
+        }
         return toResponse(user);
     }
 
@@ -87,8 +90,35 @@ public class UserService {
     /** Foto profil boleh dilihat siapa saja (seperti logo organisasi; tampil di daftar anggota dan profil). */
     @Transactional(readOnly = true)
     public Path avatarFile(UUID userId) {
-        Path file = userRepository.existsById(userId) ? avatarStorage.file(userId) : null;
-        if (file == null) {
+        return existingFile(userId, avatarStorage.file(userId));
+    }
+
+    /** Ganti foto sampul kartu profil (Edit profil). {@code ?v=} berubah agar cache HP tidak menampilkan sampul lama. */
+    @Transactional
+    public UserResponse uploadCover(UUID userId, byte[] bytes) {
+        User user = findUser(userId);
+        avatarStorage.saveCover(userId, bytes);
+        user.setCoverUrl("/api/users/" + userId + "/cover?v=" + clock.millis());
+        return toResponse(user);
+    }
+
+    /** Hapus foto sampul: kartu profil kembali memakai banner biru bawaan. */
+    @Transactional
+    public UserResponse removeCover(UUID userId) {
+        User user = findUser(userId);
+        avatarStorage.deleteCover(userId);
+        user.setCoverUrl(null);
+        return toResponse(user);
+    }
+
+    /** Foto sampul publik, sama seperti foto profil. */
+    @Transactional(readOnly = true)
+    public Path coverFile(UUID userId) {
+        return existingFile(userId, avatarStorage.coverFile(userId));
+    }
+
+    private Path existingFile(UUID userId, Path file) {
+        if (file == null || !userRepository.existsById(userId)) {
             throw new ApiException(ErrorCode.NOT_FOUND);
         }
         return file;
@@ -154,6 +184,8 @@ public class UserService {
                 user.getDisplayName(),
                 user.getEmail(),
                 user.getAvatarUrl(),
+                user.getCoverUrl(),
+                user.getBio(),
                 user.getActiveMode(),
                 user.isOnboardingCompleted(),
                 roles,

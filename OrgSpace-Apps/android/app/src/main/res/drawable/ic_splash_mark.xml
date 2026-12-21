@@ -8,7 +8,7 @@
     <!-- Cincin O tebal warna biru utama -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="@color/color_primary"
+        android:strokeColor="@color/palette_primary"
         android:strokeWidth="10"
         android:pathData="M54,34a20,20 0,1 1,0 40a20,20 0,1 1,0 -40z" />
     <!-- Titik aksen kuning yang mengorbit -->

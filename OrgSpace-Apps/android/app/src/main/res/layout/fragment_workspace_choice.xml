@@ -38,7 +38,7 @@
                 android:layout_marginBottom="@dimen/space_8"
                 android:text="@string/workspace_choice_subtitle"
                 android:textAppearance="@style/TextAppearance.App.Body"
-                android:textColor="@color/color_muted" />
+                android:textColor="?attr/color_muted" />
 
             <include
                 android:id="@+id/create_card"

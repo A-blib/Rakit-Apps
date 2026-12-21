@@ -31,5 +31,5 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_3"
         android:textAppearance="@style/TextAppearance.App.Body"
-        android:textColor="@color/color_muted" />
+        android:textColor="?attr/color_muted" />
 </LinearLayout>

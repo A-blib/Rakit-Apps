@@ -4,14 +4,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_background"
+    android:background="?attr/color_background"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/color_surface"
+        android:background="?attr/color_surface"
         app:navigationIcon="@drawable/ic_close"
         app:title="@string/custom_domain_title"
         app:titleTextAppearance="@style/TextAppearance.App.Title" />
@@ -48,7 +48,7 @@
                         android:importantForAccessibility="no"
                         android:padding="8dp"
                         android:src="@drawable/ic_language"
-                        app:tint="@color/color_primary" />
+                        app:tint="?attr/color_primary" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -69,7 +69,7 @@
                             android:layout_marginTop="2dp"
                             android:text="@string/custom_domain_subtitle"
                             android:textAppearance="@style/TextAppearance.App.BodySmall"
-                            android:textColor="@color/color_muted" />
+                            android:textColor="?attr/color_muted" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -80,7 +80,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_6"
                     app:cardCornerRadius="@dimen/radius_medium"
-                    app:strokeColor="@color/color_border"
+                    app:strokeColor="?attr/color_border"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -101,7 +101,7 @@
                                 android:layout_weight="1"
                                 android:text="@string/custom_domain_default_label"
                                 android:textAppearance="@style/TextAppearance.App.Label"
-                                android:textColor="@color/color_muted" />
+                                android:textColor="?attr/color_muted" />
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -111,7 +111,7 @@
                                 android:paddingVertical="2dp"
                                 android:text="Aktif"
                                 android:textAppearance="@style/TextAppearance.App.Label"
-                                android:textColor="@color/color_success"
+                                android:textColor="?attr/color_success"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -121,7 +121,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_2"
                             android:textAppearance="@style/TextAppearance.App.Body"
-                            android:textColor="@color/color_foreground"
+                            android:textColor="?attr/color_foreground"
                             android:textStyle="bold"
                             tools:text="https://osis-smansa.orgspace.site" />
                     </LinearLayout>
@@ -134,7 +134,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_4"
                     app:cardCornerRadius="@dimen/radius_medium"
-                    app:strokeColor="@color/color_border"
+                    app:strokeColor="?attr/color_border"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -166,7 +166,7 @@
                                 android:paddingVertical="2dp"
                                 android:text="Belum Ada"
                                 android:textAppearance="@style/TextAppearance.App.Label"
-                                android:textColor="@color/color_muted"
+                                android:textColor="?attr/color_muted"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -184,7 +184,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="Sambungkan domain yang kamu beli dari registrar (misal webUser.my.id, osis.id, atau organisasi.com) agar pengunjung langsung mengakses website lewat alamatmu sendiri."
                                 android:textAppearance="@style/TextAppearance.App.BodySmall"
-                                android:textColor="@color/color_muted" />
+                                android:textColor="?attr/color_muted" />
 
                             <com.google.android.material.textfield.TextInputLayout
                                 android:id="@+id/input_domain_layout"
@@ -193,7 +193,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_3"
                                 android:hint="@string/custom_domain_hint"
-                                app:boxStrokeColor="@color/color_primary">
+                                app:boxStrokeColor="?attr/color_primary">
 
                                 <com.google.android.material.textfield.TextInputEditText
                                     android:id="@+id/input_domain_text"
@@ -228,7 +228,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="@style/TextAppearance.App.Body"
-                                android:textColor="@color/color_primary"
+                                android:textColor="?attr/color_primary"
                                 android:textStyle="bold"
                                 tools:text="www.osissmansa.my.id" />
 
@@ -238,14 +238,14 @@
                                 android:layout_marginTop="@dimen/space_2"
                                 android:text="@string/custom_domain_dns_setup_desc"
                                 android:textAppearance="@style/TextAppearance.App.BodySmall"
-                                android:textColor="@color/color_muted" />
+                                android:textColor="?attr/color_muted" />
 
                             <!-- Instruksi DNS 1: Target CNAME / A -->
                             <com.google.android.material.card.MaterialCardView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_3"
-                                app:cardBackgroundColor="@color/color_surface_subtle"
+                                app:cardBackgroundColor="?attr/color_surface_subtle"
                                 app:cardCornerRadius="@dimen/radius_small"
                                 app:strokeWidth="0dp">
 
@@ -267,7 +267,7 @@
                                             android:layout_height="wrap_content"
                                             android:layout_weight="1"
                                             android:textAppearance="@style/TextAppearance.App.Label"
-                                            android:textColor="@color/color_primary"
+                                            android:textColor="?attr/color_primary"
                                             tools:text="1. Record CNAME (Host: www)" />
 
                                         <ImageButton
@@ -277,7 +277,7 @@
                                             android:background="?attr/selectableItemBackgroundBorderless"
                                             android:contentDescription="Salin nilai target"
                                             android:src="@drawable/ic_content_copy"
-                                            app:tint="@color/color_muted" />
+                                            app:tint="?attr/color_muted" />
                                     </LinearLayout>
 
                                     <TextView
@@ -297,7 +297,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_2"
-                                app:cardBackgroundColor="@color/color_surface_subtle"
+                                app:cardBackgroundColor="?attr/color_surface_subtle"
                                 app:cardCornerRadius="@dimen/radius_small"
                                 app:strokeWidth="0dp">
 
@@ -319,7 +319,7 @@
                                             android:layout_height="wrap_content"
                                             android:layout_weight="1"
                                             android:textAppearance="@style/TextAppearance.App.Label"
-                                            android:textColor="@color/color_primary"
+                                            android:textColor="?attr/color_primary"
                                             tools:text="2. Record TXT (Verifikasi)" />
 
                                         <ImageButton
@@ -329,7 +329,7 @@
                                             android:background="?attr/selectableItemBackgroundBorderless"
                                             android:contentDescription="Salin token TXT"
                                             android:src="@drawable/ic_content_copy"
-                                            app:tint="@color/color_muted" />
+                                            app:tint="?attr/color_muted" />
                                     </LinearLayout>
 
                                     <TextView
@@ -338,7 +338,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="2dp"
                                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                                        android:textColor="@color/color_muted"
+                                        android:textColor="?attr/color_muted"
                                         tools:text="Host: _orgspace-verify.www.osissmansa.my.id" />
 
                                     <TextView
@@ -360,7 +360,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_3"
                                 android:textAppearance="@style/TextAppearance.App.BodySmall"
-                                android:textColor="@color/color_muted"
+                                android:textColor="?attr/color_muted"
                                 android:textIsSelectable="true"
                                 android:visibility="gone"
                                 tools:text="Opsional: CNAME www → custom.orgspace.app"
@@ -375,7 +375,7 @@
                                 android:background="@drawable/bg_banner_warning"
                                 android:padding="@dimen/space_3"
                                 android:textAppearance="@style/TextAppearance.App.BodySmall"
-                                android:textColor="@color/color_warning"
+                                android:textColor="?attr/color_warning"
                                 android:visibility="gone"
                                 tools:text="Record TXT belum terdeteksi. Silakan coba lagi nanti."
                                 tools:visibility="visible" />
@@ -396,7 +396,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_1"
                                 android:text="@string/custom_domain_remove_btn"
-                                android:textColor="@color/color_error" />
+                                android:textColor="?attr/color_error" />
                         </LinearLayout>
 
                         <!-- STATE 3: Active (Aktif) -->
@@ -414,7 +414,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="@style/TextAppearance.App.Title"
-                                android:textColor="@color/color_success"
+                                android:textColor="?attr/color_success"
                                 tools:text="https://www.osissmansa.my.id" />
 
                             <TextView
@@ -423,7 +423,7 @@
                                 android:layout_marginTop="@dimen/space_1"
                                 android:text="Website kamu sudah berhasil terhubung dengan domain ini dan dapat diakses langsung oleh siapa saja di internet."
                                 android:textAppearance="@style/TextAppearance.App.BodySmall"
-                                android:textColor="@color/color_muted" />
+                                android:textColor="?attr/color_muted" />
 
                             <!-- Peringatan untuk domain aktif: DNS belum mengarah, atau record TXT hilang (akan dilepas). -->
                             <TextView
@@ -434,7 +434,7 @@
                                 android:background="@drawable/bg_banner_warning"
                                 android:padding="@dimen/space_3"
                                 android:textAppearance="@style/TextAppearance.App.BodySmall"
-                                android:textColor="@color/color_warning"
+                                android:textColor="?attr/color_warning"
                                 android:visibility="gone"
                                 tools:text="Domain belum mengarah ke server OrgSpace."
                                 tools:visibility="visible" />
@@ -472,7 +472,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_2"
                                 android:text="@string/custom_domain_remove_btn"
-                                android:textColor="@color/color_error" />
+                                android:textColor="?attr/color_error" />
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
