@@ -949,6 +949,8 @@ Statistik berisi hitungan dan pengelompokan (`COUNT … FILTER`, `GROUP BY`, `ge
 
 Hanya aktif kalau dua syarat terpenuhi: profile `dev` **dan** `app.seed.demo-templates=true` (`@ConditionalOnProperty`). `@Order(2)` memastikan seeder ini berjalan setelah `DummyDataSeeder`, yang membutuhkan tabel users masih kosong. Data demo dihapus dengan `DELETE /api/dev/demo-templates`: akun demo dihapus, dan semua datanya ikut terhapus lewat `ON DELETE CASCADE`.
 
+**Galeri demo (`DemoGallerySeeder`, `@Order(6)`).** Syaratnya sama, ditambah akun demo sudah ada. Seeder ini memasukkan 26 template tayang dari `resources/seed/gallery/gallery.json` (baris `templates`, `template_checks`, `template_check_issues`) lewat `jsonb_populate_record`, lalu menyalin `source.zip`, `package.zip`, dan thumbnail tiap template ke folder upload. Id template sengaja tetap sama dengan aslinya, karena `manifest.json` di dalam `package.zip` menyimpan id itu. `ON CONFLICT (id) DO NOTHING` membuat seeder aman dijalankan setiap start. Batasnya: kolom `NOT NULL` baru tanpa nilai di `gallery.json` membuat insert gagal, jadi setelah migrasi seperti itu ekspor ulang `gallery.json` (perintahnya di README folder tersebut). Test: `DemoGallerySeederTest`.
+
 Pelajaran dari test: template disimpan lewat JPA, sedangkan event ditulis lewat SQL langsung. Hibernate menunda penulisan ke database sampai akhir transaksi, jadi harus dipanggil `templateRepository.flush()` lebih dulu. Tanpa itu, foreign key `template_id` belum dikenali database.
 
 ### Yang sengaja belum dibuat

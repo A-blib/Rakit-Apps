@@ -58,7 +58,8 @@ Isi minimal dua nilai ini (tanpa tanda kutip):
 
 Opsional: `GOOGLE_WEB_CLIENT_ID`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`. Jika kosong, login **email** tetap jalan
 tetapi login Google/GitHub **tidak berfungsi**. Nilai rahasia (secret GitHub) diminta ke Aris lewat chat pribadi.
-`SEED_DEMO_TEMPLATES=true` mengisi akun `demo-provider@templateapp.test` / `password123` beserta template contoh.
+`SEED_DEMO_TEMPLATES=true` (bawaan `.env.example`) mengisi akun `demo-provider@templateapp.test` / `password123` beserta
+template contoh dan 26 template tayang di galeri.
 
 Aturan agent:
 
