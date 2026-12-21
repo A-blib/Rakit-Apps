@@ -37,6 +37,10 @@ public enum ErrorCode {
     // Folder di "Template Anda"
     FOLDER_NAME_TAKEN(HttpStatus.CONFLICT, "Nama folder ini sudah dipakai. Pilih nama lain."),
     FOLDER_LIMIT_REACHED(HttpStatus.CONFLICT, "Folder sudah mencapai batas (maks 100)."),
+    // Komentar template (tahap 2)
+    COMMENTS_DISABLED(HttpStatus.FORBIDDEN, "Komentar untuk template ini sedang dinonaktifkan oleh provider."),
+    COMMENT_FORBIDDEN(HttpStatus.FORBIDDEN, "Kamu tidak memiliki izin untuk melakukan tindakan pada komentar ini."),
+    COMMENT_NOT_FOUND(HttpStatus.NOT_FOUND, "Komentar tidak ditemukan."),
     // Ruang kerja OrgSpace (revisi-fondasi-orgspace.md bagian 4.4)
     ORG_NOT_FOUND(HttpStatus.NOT_FOUND, "Ruang kerja ini tidak ditemukan."),
     NOT_ORG_MEMBER(HttpStatus.FORBIDDEN, "Kamu bukan anggota ruang kerja ini."),

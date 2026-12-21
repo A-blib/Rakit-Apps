@@ -60,11 +60,14 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/templates/*/thumbnail").permitAll()
                         // Detail & paket template untuk layar Unduh pembuat website (tamu juga boleh).
                         .requestMatchers(HttpMethod.GET, "/api/templates/*", "/api/templates/*/package").permitAll()
+                        // Komentar template tayang dapat dibaca tamu; menulis & menghapus tetap butuh login.
+                        .requestMatchers(HttpMethod.GET, "/api/templates/*/comments").permitAll()
                         // Daftar kategori organisasi untuk form (juga dibaca sebelum login) dan logo organisasi
                         // (tampil di pratinjau undangan dan nanti di website organisasi).
                         .requestMatchers(HttpMethod.GET, "/api/meta/categories", "/api/organizations/*/logo").permitAll()
-                        // Foto profil & sampul user: dimuat ImageView tanpa header login, seperti logo organisasi.
-                        .requestMatchers(HttpMethod.GET, "/api/users/*/avatar", "/api/users/*/cover").permitAll()
+                        // Foto profil, sampul, dan profil publik user dapat dilihat siapa saja.
+                        .requestMatchers(HttpMethod.GET, "/api/users/*/avatar", "/api/users/*/cover",
+                                "/api/users/*/profile").permitAll()
                         // Portal web: landing & pusat dokumentasi dibaca tanpa login (docs/rancangan/portal-web.md).
                         .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()
                         // Website organisasi yang tayang dapat diakses publik tanpa login.

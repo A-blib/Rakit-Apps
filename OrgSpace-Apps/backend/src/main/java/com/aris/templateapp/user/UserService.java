@@ -5,8 +5,12 @@ import com.aris.templateapp.common.exception.ErrorCode;
 import com.aris.templateapp.organization.OrganizationMemberRepository;
 import com.aris.templateapp.provider.ProviderProfile;
 import com.aris.templateapp.provider.ProviderProfileRepository;
+import com.aris.templateapp.provider.ProviderStatus;
+import com.aris.templateapp.template.TemplateRepository;
+import com.aris.templateapp.template.TemplateStatus;
 import com.aris.templateapp.user.dto.CreatorOnboardingRequest;
 import com.aris.templateapp.user.dto.ProviderOnboardingRequest;
+import com.aris.templateapp.user.dto.PublicProfileResponse;
 import com.aris.templateapp.user.dto.UpdateMeRequest;
 import com.aris.templateapp.user.dto.UserResponse;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +31,7 @@ public class UserService {
     private final UserRepository userRepository;
     private final CreatorProfileRepository creatorProfileRepository;
     private final ProviderProfileRepository providerProfileRepository;
+    private final TemplateRepository templateRepository;
     private final OrganizationMemberRepository memberRepository;
     private final AvatarStorage avatarStorage;
     private final Clock clock;
@@ -34,6 +39,28 @@ public class UserService {
     @Transactional(readOnly = true)
     public UserResponse getMe(UUID userId) {
         return toResponse(findUser(userId));
+    }
+
+    /** Profil publik user untuk dibuka saat foto profil komentar diketuk (tanpa email). */
+    @Transactional(readOnly = true)
+    public PublicProfileResponse publicProfile(UUID userId) {
+        User user = userRepository.findById(userId).orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND));
+        PublicProfileResponse.ProviderInfo providerInfo = providerProfileRepository.findById(userId)
+                .filter(p -> p.getStatus() == ProviderStatus.ACTIVE)
+                .map(p -> new PublicProfileResponse.ProviderInfo(
+                        p.getCreatorName(),
+                        p.getBio(),
+                        p.getPortfolioUrl(),
+                        p.getSpecialties() == null ? List.of() : List.copyOf(p.getSpecialties()),
+                        templateRepository.countByProviderIdAndStatus(userId, TemplateStatus.PUBLISHED)))
+                .orElse(null);
+        return new PublicProfileResponse(
+                user.getId(),
+                user.getDisplayName(),
+                user.getAvatarUrl(),
+                user.getCoverUrl(),
+                user.getBio(),
+                providerInfo);
     }
 
     /**
