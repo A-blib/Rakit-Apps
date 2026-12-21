@@ -375,13 +375,12 @@ public class TemplateCommentsSheet extends BottomSheetDialogFragment {
     }
 
     private void openProfile(String userId) {
-        int destId = getResources().getIdentifier("publicProfileFragment", "id", requireContext().getPackageName());
         Fragment parent = getParentFragment();
-        if (destId != 0 && parent != null) {
+        if (parent != null && userId != null && !userId.isEmpty()) {
             Bundle args = new Bundle();
             args.putString("userId", userId);
             dismiss();
-            NavHostFragment.findNavController(parent).navigate(destId, args);
+            NavHostFragment.findNavController(parent).navigate(R.id.publicProfileFragment, args);
         }
     }
 

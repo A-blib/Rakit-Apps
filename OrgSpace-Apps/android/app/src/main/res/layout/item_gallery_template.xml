@@ -79,6 +79,19 @@
                 android:maxLines="1"
                 android:textAppearance="@style/TextAppearance.App.BodySmall"
                 android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/comment_button"
+                style="@style/Widget.App.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="-12dp"
+                android:layout_marginTop="@dimen/space_1"
+                android:minHeight="36dp"
+                android:text="@string/comments_button_short"
+                app:icon="@drawable/ic_comment"
+                app:iconGravity="textStart"
+                app:iconSize="18dp" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

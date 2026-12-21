@@ -33,6 +33,7 @@ import com.aris.templateapp.data.remote.dto.GalleryPageDto.GalleryTemplateDto;
 import com.aris.templateapp.databinding.FragmentGalleryBinding;
 import com.aris.templateapp.databinding.ItemGalleryRowBinding;
 import com.aris.templateapp.databinding.ViewGalleryBrowseBinding;
+import com.aris.templateapp.ui.comment.TemplateCommentsSheet;
 import com.aris.templateapp.ui.common.PagerAwareSwipe;
 import com.aris.templateapp.ui.common.ErrorMessages;
 import com.aris.templateapp.ui.provider.LoadingFooterAdapter;
@@ -99,8 +100,12 @@ public class GalleryFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         viewModel = new ViewModelProvider(requireActivity()).get(GalleryViewModel.class);
+        getChildFragmentManager().setFragmentResultListener(TemplateCommentsSheet.RESULT_CHANGED,
+                getViewLifecycleOwner(), (key, result) -> viewModel.refresh());
 
-        adapter = GalleryAdapter.list(thumbnailLoader, template -> TemplateOpener.open(this, template));
+        adapter = GalleryAdapter.list(thumbnailLoader,
+                template -> TemplateOpener.open(this, template),
+                template -> TemplateCommentsSheet.showForClient(this, template.id, template.name));
         footer = new LoadingFooterAdapter();
         // LayoutManager dipasang dulu: inflate dengan induk binding.list butuh LayoutParams dari LayoutManager.
         binding.list.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -312,7 +317,9 @@ public class GalleryFragment extends Fragment {
         row.title.setText(title);
         row.seeAll.setVisibility(category == null ? View.GONE : View.VISIBLE);
         row.seeAll.setOnClickListener(v -> openCategory(category));
-        GalleryAdapter cards = GalleryAdapter.cards(thumbnailLoader, template -> TemplateOpener.open(this, template));
+        GalleryAdapter cards = GalleryAdapter.cards(thumbnailLoader,
+                template -> TemplateOpener.open(this, template),
+                template -> TemplateCommentsSheet.showForClient(this, template.id, template.name));
         row.list.setAdapter(cards);
         PagerAwareSwipe.attach(row.list);
         cards.submitList(templates);
