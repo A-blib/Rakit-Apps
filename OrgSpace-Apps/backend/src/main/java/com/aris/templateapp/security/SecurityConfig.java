@@ -63,8 +63,8 @@ public class SecurityConfig {
                         // Daftar kategori organisasi untuk form (juga dibaca sebelum login) dan logo organisasi
                         // (tampil di pratinjau undangan dan nanti di website organisasi).
                         .requestMatchers(HttpMethod.GET, "/api/meta/categories", "/api/organizations/*/logo").permitAll()
-                        // Foto profil user: dimuat ImageView tanpa header login, seperti logo organisasi.
-                        .requestMatchers(HttpMethod.GET, "/api/users/*/avatar").permitAll()
+                        // Foto profil & sampul user: dimuat ImageView tanpa header login, seperti logo organisasi.
+                        .requestMatchers(HttpMethod.GET, "/api/users/*/avatar", "/api/users/*/cover").permitAll()
                         // Portal web: landing & pusat dokumentasi dibaca tanpa login (docs/rancangan/portal-web.md).
                         .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()
                         // Website organisasi yang tayang dapat diakses publik tanpa login.

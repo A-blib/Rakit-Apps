@@ -1,39 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Tema app. Token warna dipetakan ke atribut Material 3 (revisi-fondasi-orgspace.md 7.2), lalu style komponen
-    dipasang sebagai default, sehingga semua layar otomatis seragam. Mode gelap tidak perlu tema terpisah:
-    parent DayNight + warna @color/... yang berganti sendiri lewat values-night/colors.xml.
+    dipasang sebagai default, sehingga semua layar otomatis seragam. Mode gelap biru tidak perlu tema terpisah:
+    parent DayNight + palette_X yang berganti sendiri lewat values-night/colors.xml. Gelap Next.js = Theme.App.Mono.
 -->
 <resources>
     <style name="Base.Theme.App" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Token warna (attrs_colors.xml) dari palet terang / gelap biru (values-night). -->
+        <item name="color_accent">@color/palette_accent</item>
+        <item name="color_background">@color/palette_background</item>
+        <item name="color_background_clear">@color/palette_background_clear</item>
+        <item name="color_border">@color/palette_border</item>
+        <item name="color_border_strong">@color/palette_border_strong</item>
+        <item name="color_error">@color/palette_error</item>
+        <item name="color_error_tint">@color/palette_error_tint</item>
+        <item name="color_folder_illustration">@color/palette_folder_illustration</item>
+        <item name="color_foreground">@color/palette_foreground</item>
+        <item name="color_header_end">@color/palette_header_end</item>
+        <item name="color_header_start">@color/palette_header_start</item>
+        <item name="color_hero_gradient_end">@color/palette_hero_gradient_end</item>
+        <item name="color_link">@color/palette_link</item>
+        <item name="color_link_tint">@color/palette_link_tint</item>
+        <item name="color_muted">@color/palette_muted</item>
+        <item name="color_on_accent">@color/palette_on_accent</item>
+        <item name="color_on_primary">@color/palette_on_primary</item>
+        <item name="color_on_primary_container">@color/palette_on_primary_container</item>
+        <item name="color_primary">@color/palette_primary</item>
+        <item name="color_primary_container">@color/palette_primary_container</item>
+        <item name="color_primary_ripple">@color/palette_primary_ripple</item>
+        <item name="color_scrim_overlay">@color/palette_scrim_overlay</item>
+        <item name="color_speed_dial_bg">@color/palette_speed_dial_bg</item>
+        <item name="color_speed_dial_text">@color/palette_speed_dial_text</item>
+        <item name="color_success">@color/palette_success</item>
+        <item name="color_success_tint">@color/palette_success_tint</item>
+        <item name="color_surface">@color/palette_surface</item>
+        <item name="color_surface_subtle">@color/palette_surface_subtle</item>
+        <item name="color_tile_1">@color/palette_tile_1</item>
+        <item name="color_tile_2">@color/palette_tile_2</item>
+        <item name="color_tile_3">@color/palette_tile_3</item>
+        <item name="color_tile_4">@color/palette_tile_4</item>
+        <item name="color_tile_5">@color/palette_tile_5</item>
+        <item name="color_tile_6">@color/palette_tile_6</item>
+        <item name="color_tile_icon_1">@color/palette_tile_icon_1</item>
+        <item name="color_tile_icon_3">@color/palette_tile_icon_3</item>
+        <item name="color_tile_icon_4">@color/palette_tile_icon_4</item>
+        <item name="color_tile_icon_5">@color/palette_tile_icon_5</item>
+        <item name="color_warning">@color/palette_warning</item>
+        <item name="color_warning_tint">@color/palette_warning_tint</item>
         <!-- Warna -->
-        <item name="colorPrimary">@color/color_primary</item>
-        <item name="colorOnPrimary">@color/color_on_primary</item>
-        <item name="colorPrimaryContainer">@color/color_primary_container</item>
-        <item name="colorOnPrimaryContainer">@color/color_on_primary_container</item>
-        <item name="colorSecondary">@color/color_accent</item>
-        <item name="colorOnSecondary">@color/color_on_accent</item>
-        <item name="colorSecondaryContainer">@color/color_primary_container</item>
-        <item name="colorOnSecondaryContainer">@color/color_on_primary_container</item>
-        <item name="colorTertiary">@color/color_link</item>
-        <item name="colorSurface">@color/color_surface</item>
-        <item name="colorOnSurface">@color/color_foreground</item>
-        <item name="colorOnSurfaceVariant">@color/color_muted</item>
-        <item name="colorSurfaceVariant">@color/color_surface_subtle</item>
-        <item name="colorSurfaceContainerLowest">@color/color_surface</item>
-        <item name="colorSurfaceContainerLow">@color/color_surface</item>
-        <item name="colorSurfaceContainer">@color/color_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/color_surface</item>
-        <item name="colorSurfaceContainerHighest">@color/color_surface_subtle</item>
-        <item name="colorOutline">@color/color_border</item>
-        <item name="colorOutlineVariant">@color/color_border</item>
-        <item name="colorError">@color/color_error</item>
-        <item name="colorOnError">@color/color_on_primary</item>
-        <item name="colorControlActivated">@color/color_primary</item>
+        <item name="colorPrimary">?attr/color_primary</item>
+        <item name="colorOnPrimary">?attr/color_on_primary</item>
+        <item name="colorPrimaryContainer">?attr/color_primary_container</item>
+        <item name="colorOnPrimaryContainer">?attr/color_on_primary_container</item>
+        <item name="colorSecondary">?attr/color_accent</item>
+        <item name="colorOnSecondary">?attr/color_on_accent</item>
+        <item name="colorSecondaryContainer">?attr/color_primary_container</item>
+        <item name="colorOnSecondaryContainer">?attr/color_on_primary_container</item>
+        <item name="colorTertiary">?attr/color_link</item>
+        <item name="colorSurface">?attr/color_surface</item>
+        <item name="colorOnSurface">?attr/color_foreground</item>
+        <item name="colorOnSurfaceVariant">?attr/color_muted</item>
+        <item name="colorSurfaceVariant">?attr/color_surface_subtle</item>
+        <item name="colorSurfaceContainerLowest">?attr/color_surface</item>
+        <item name="colorSurfaceContainerLow">?attr/color_surface</item>
+        <item name="colorSurfaceContainer">?attr/color_surface</item>
+        <item name="colorSurfaceContainerHigh">?attr/color_surface</item>
+        <item name="colorSurfaceContainerHighest">?attr/color_surface_subtle</item>
+        <item name="colorOutline">?attr/color_border</item>
+        <item name="colorOutlineVariant">?attr/color_border</item>
+        <item name="colorError">?attr/color_error</item>
+        <item name="colorOnError">?attr/color_on_primary</item>
+        <item name="colorControlActivated">?attr/color_primary</item>
         <!-- Material 3 biasanya memberi lapisan warna pada permukaan yang terangkat; dimatikan agar warna kartu tetap sesuai token. -->
         <item name="elevationOverlayEnabled">false</item>
-        <item name="android:colorBackground">@color/color_background</item>
-        <item name="android:windowBackground">@color/color_background</item>
+        <item name="android:colorBackground">?attr/color_background</item>
+        <item name="android:windowBackground">?attr/color_background</item>
 
         <!-- Tipografi. Font TIDAK dipasang lewat android:fontFamily di tema: atribut tema dianggap atribut view,
              sehingga menimpa font dari textAppearance (judul ExtraBold jadi tampil Regular). Sebagai gantinya,
@@ -77,8 +118,57 @@
 
     <style name="Theme.App" parent="Base.Theme.App" />
 
+    <!--
+        Tema "Gelap Next.js" (pilihan di Pengaturan → Tema): hanya menimpa token warna; semua warna Material & style
+        komponen ikut berubah karena semuanya merujuk ?attr/color_X. Dipasang di MainActivity dengan setTheme,
+        selalu bersama mode malam (ikon status bar terang).
+    -->
+    <style name="Theme.App.Mono" parent="Theme.App">
+        <item name="color_accent">@color/mono_accent</item>
+        <item name="color_background">@color/mono_background</item>
+        <item name="color_background_clear">@color/mono_background_clear</item>
+        <item name="color_border">@color/mono_border</item>
+        <item name="color_border_strong">@color/mono_border_strong</item>
+        <item name="color_error">@color/mono_error</item>
+        <item name="color_error_tint">@color/mono_error_tint</item>
+        <item name="color_folder_illustration">@color/mono_folder_illustration</item>
+        <item name="color_foreground">@color/mono_foreground</item>
+        <item name="color_header_end">@color/mono_header_end</item>
+        <item name="color_header_start">@color/mono_header_start</item>
+        <item name="color_hero_gradient_end">@color/mono_hero_gradient_end</item>
+        <item name="color_link">@color/mono_link</item>
+        <item name="color_link_tint">@color/mono_link_tint</item>
+        <item name="color_muted">@color/mono_muted</item>
+        <item name="color_on_accent">@color/mono_on_accent</item>
+        <item name="color_on_primary">@color/mono_on_primary</item>
+        <item name="color_on_primary_container">@color/mono_on_primary_container</item>
+        <item name="color_primary">@color/mono_primary</item>
+        <item name="color_primary_container">@color/mono_primary_container</item>
+        <item name="color_primary_ripple">@color/mono_primary_ripple</item>
+        <item name="color_scrim_overlay">@color/mono_scrim_overlay</item>
+        <item name="color_speed_dial_bg">@color/mono_speed_dial_bg</item>
+        <item name="color_speed_dial_text">@color/mono_speed_dial_text</item>
+        <item name="color_success">@color/mono_success</item>
+        <item name="color_success_tint">@color/mono_success_tint</item>
+        <item name="color_surface">@color/mono_surface</item>
+        <item name="color_surface_subtle">@color/mono_surface_subtle</item>
+        <item name="color_tile_1">@color/mono_tile_1</item>
+        <item name="color_tile_2">@color/mono_tile_2</item>
+        <item name="color_tile_3">@color/mono_tile_3</item>
+        <item name="color_tile_4">@color/mono_tile_4</item>
+        <item name="color_tile_5">@color/mono_tile_5</item>
+        <item name="color_tile_6">@color/mono_tile_6</item>
+        <item name="color_tile_icon_1">@color/mono_tile_icon_1</item>
+        <item name="color_tile_icon_3">@color/mono_tile_icon_3</item>
+        <item name="color_tile_icon_4">@color/mono_tile_icon_4</item>
+        <item name="color_tile_icon_5">@color/mono_tile_icon_5</item>
+        <item name="color_warning">@color/mono_warning</item>
+        <item name="color_warning_tint">@color/mono_warning_tint</item>
+    </style>
+
     <!-- Dialog layar penuh di atas editor (Kelengkapan, Export): tampil seperti layar biasa. -->
-    <style name="Theme.App.FullScreenDialog" parent="Theme.App">
+    <!-- Tanpa induk: ditumpuk di atas tema Activity agar palet aktif (termasuk Gelap Next.js) tidak tertimpa. -->
+    <style name="Theme.App.FullScreenDialog" parent="">
         <item name="android:windowIsFloating">false</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
@@ -89,7 +179,8 @@
         Setelah itu otomatis berganti ke postSplashScreenTheme (Theme.App).
     -->
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/color_background</item>
+        <!-- Splash digambar sistem tanpa tema app, jadi memakai warna palet mentah. -->
+        <item name="windowSplashScreenBackground">@color/palette_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
         <item name="postSplashScreenTheme">@style/Theme.App</item>
     </style>

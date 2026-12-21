@@ -20,7 +20,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="@dimen/space_4"
             android:background="@drawable/bg_badge"
-            android:backgroundTint="@color/color_border_strong" />
+            android:backgroundTint="?attr/color_border_strong" />
 
         <!-- Header -->
         <LinearLayout
@@ -36,7 +36,7 @@
                 android:importantForAccessibility="no"
                 android:padding="@dimen/space_2"
                 android:src="@drawable/ic_info"
-                app:tint="@color/color_on_primary_container" />
+                app:tint="?attr/color_on_primary_container" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -57,7 +57,7 @@
                     android:layout_marginTop="@dimen/space_1"
                     android:text="@string/upload_requirements_sheet_subtitle"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
             </LinearLayout>
         </LinearLayout>
 
@@ -78,7 +78,7 @@
                 android:layout_marginTop="2dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_check_small"
-                app:tint="@color/color_primary" />
+                app:tint="?attr/color_primary" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -99,7 +99,7 @@
                     android:layout_marginTop="@dimen/space_1"
                     android:text="@string/upload_requirements_rule_index_desc"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
             </LinearLayout>
         </LinearLayout>
 
@@ -116,7 +116,7 @@
                 android:layout_marginTop="2dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_check_small"
-                app:tint="@color/color_primary" />
+                app:tint="?attr/color_primary" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -137,7 +137,7 @@
                     android:layout_marginTop="@dimen/space_1"
                     android:text="@string/upload_requirements_rule_content_desc"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
             </LinearLayout>
         </LinearLayout>
 
@@ -154,7 +154,7 @@
                 android:layout_marginTop="2dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_check_small"
-                app:tint="@color/color_primary" />
+                app:tint="?attr/color_primary" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -175,7 +175,7 @@
                     android:layout_marginTop="@dimen/space_1"
                     android:text="@string/upload_requirements_rule_library_desc"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
             </LinearLayout>
         </LinearLayout>
 
@@ -192,7 +192,7 @@
                 android:layout_marginTop="2dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_check_small"
-                app:tint="@color/color_primary" />
+                app:tint="?attr/color_primary" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -213,7 +213,7 @@
                     android:layout_marginTop="@dimen/space_1"
                     android:text="@string/upload_requirements_rule_dist_desc"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
             </LinearLayout>
         </LinearLayout>
 
@@ -230,7 +230,7 @@
                 android:layout_marginTop="2dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_check_small"
-                app:tint="@color/color_primary" />
+                app:tint="?attr/color_primary" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -251,7 +251,7 @@
                     android:layout_marginTop="@dimen/space_1"
                     android:text="@string/upload_requirements_rule_size_desc"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
             </LinearLayout>
         </LinearLayout>
 
@@ -278,7 +278,7 @@
                     android:fontFamily="@font/plus_jakarta_sans_medium"
                     android:text="@string/upload_flow_steps"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_primary" />
+                    android:textColor="?attr/color_primary" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

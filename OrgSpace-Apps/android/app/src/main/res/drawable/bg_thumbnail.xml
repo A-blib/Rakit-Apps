@@ -2,6 +2,6 @@
 <!-- Kotak tempat thumbnail template (sementara berisi ikon karena gambar sampul baru ada setelah Upload). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <corners android:radius="@dimen/radius_small" />
-    <solid android:color="@color/color_surface_subtle" />
-    <stroke android:width="@dimen/border_width" android:color="@color/color_border" />
+    <solid android:color="?attr/color_surface_subtle" />
+    <stroke android:width="@dimen/border_width" android:color="?attr/color_border" />
 </shape>

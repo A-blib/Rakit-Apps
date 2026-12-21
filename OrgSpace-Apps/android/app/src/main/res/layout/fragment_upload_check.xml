@@ -15,7 +15,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/color_background"
+        android:background="?attr/color_background"
         android:orientation="vertical">
 
         <include
@@ -45,7 +45,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/plus_jakarta_sans_regular"
                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                        android:textColor="@color/color_muted" />
+                        android:textColor="?attr/color_muted" />
 
                     <!-- Tahap upload + pengecekan -->
                     <LinearLayout
@@ -68,9 +68,9 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:max="1000"
-                            app:indicatorColor="@color/color_foreground"
+                            app:indicatorColor="?attr/color_foreground"
                             app:indicatorTrackGapSize="0dp"
-                            app:trackColor="@color/color_border"
+                            app:trackColor="?attr/color_border"
                             app:trackCornerRadius="@dimen/radius_small"
                             app:trackStopIndicatorSize="0dp" />
 
@@ -81,7 +81,7 @@
                             android:layout_marginTop="@dimen/space_2"
                             android:fontFamily="@font/plus_jakarta_sans_regular"
                             android:textAppearance="@style/TextAppearance.App.BodySmall"
-                            android:textColor="@color/color_muted" />
+                            android:textColor="?attr/color_muted" />
                     </LinearLayout>
 
                     <TextView
@@ -91,7 +91,7 @@
                         android:layout_marginTop="@dimen/space_6"
                         android:text="@string/upload_check_hint"
                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                        android:textColor="@color/color_muted" />
+                        android:textColor="?attr/color_muted" />
 
                     <!-- Hasil: judul + ringkasan + daftar error & peringatan -->
                     <LinearLayout
@@ -113,13 +113,13 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_2"
                             android:textAppearance="@style/TextAppearance.App.Body"
-                            android:textColor="@color/color_muted" />
+                            android:textColor="?attr/color_muted" />
 
                         <TextView
                             android:id="@+id/errors_title"
                             style="@style/Widget.App.SectionTitle"
                             android:layout_marginTop="@dimen/space_6"
-                            android:textColor="@color/color_error" />
+                            android:textColor="?attr/color_error" />
 
                         <LinearLayout
                             android:id="@+id/errors_list"
@@ -132,7 +132,7 @@
                             android:id="@+id/warnings_title"
                             style="@style/Widget.App.SectionTitle"
                             android:layout_marginTop="@dimen/space_6"
-                            android:textColor="@color/color_warning" />
+                            android:textColor="?attr/color_warning" />
 
                         <LinearLayout
                             android:id="@+id/warnings_list"

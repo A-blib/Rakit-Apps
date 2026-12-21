@@ -26,7 +26,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 
 /**
  * Tab Website (alur-pembuatan-website.md 4): daftar website ruang kerja aktif dengan cari, chip status, urutan,
- * paginasi 20, dan aksi kartu (ganti nama, duplikat, hapus). Pindah ruang kerja = daftar dimuat ulang.
+ * paginasi 20, dan aksi kartu (ganti nama, hapus). Pindah ruang kerja = daftar dimuat ulang.
  */
 @HiltViewModel
 public class WebsitesViewModel extends ViewModel {
@@ -197,12 +197,6 @@ public class WebsitesViewModel extends ViewModel {
 
     public void rename(Website website, String name, String doneMessage) {
         run(() -> repository.rename(website.organizationId, website.id, name.trim()), detail -> doneMessage);
-    }
-
-    /** Salinan muncul paling atas (terakhir diubah); pesan menyebut nama salinannya. */
-    public void duplicate(Website website, String messageTemplate) {
-        run(() -> repository.duplicate(website.organizationId, website.id),
-                detail -> String.format(messageTemplate, detail.website.name));
     }
 
     public void delete(Website website, @Nullable String confirmName, String doneMessage) {

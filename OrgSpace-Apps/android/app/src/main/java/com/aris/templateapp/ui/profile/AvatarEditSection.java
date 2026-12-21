@@ -14,7 +14,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
 /**
- * Menghubungkan tampilan {@code view_avatar_edit.xml} dengan {@link AvatarEditViewModel}. Dipakai layar Edit profil
+ * Menghubungkan tampilan {@code view_avatar_edit.xml} (foto sampul + foto profil) dengan {@link AvatarEditViewModel}. Dipakai layar Edit profil
  * pembuat website dan provider supaya perilakunya sama persis.
  * <p>
  * Pemilih foto (Photo Picker) tetap didaftarkan di Fragment masing-masing, karena
@@ -26,9 +26,17 @@ public final class AvatarEditSection {
     }
 
     public static void attach(Fragment fragment, ViewAvatarEditBinding b, AvatarEditViewModel viewModel,
-                              ThumbnailLoader loader, Runnable pickPhoto) {
+                              ThumbnailLoader loader, Runnable pickPhoto, Runnable pickCover) {
         b.changeButton.setOnClickListener(v -> pickPhoto.run());
         b.photo.setOnClickListener(v -> pickPhoto.run());
+        b.coverChangeButton.setOnClickListener(v -> pickCover.run());
+        b.cover.setOnClickListener(v -> pickCover.run());
+        b.coverRemoveButton.setOnClickListener(v -> new MaterialAlertDialogBuilder(fragment.requireContext())
+                .setTitle(R.string.cover_remove_title)
+                .setMessage(R.string.cover_remove_body)
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.cover_remove, (d, which) -> viewModel.removeCover())
+                .show());
         b.removeButton.setOnClickListener(v -> new MaterialAlertDialogBuilder(fragment.requireContext())
                 .setTitle(R.string.avatar_remove_title)
                 .setMessage(R.string.avatar_remove_body)
@@ -38,9 +46,13 @@ public final class AvatarEditSection {
 
         viewModel.getUser().observe(fragment.getViewLifecycleOwner(), user -> bindUser(fragment, b, loader, user));
         viewModel.isBusy().observe(fragment.getViewLifecycleOwner(), busy -> {
-            b.progress.setVisibility(busy ? View.VISIBLE : View.GONE);
+            boolean cover = Boolean.TRUE.equals(viewModel.isCoverBusy().getValue());
+            b.progress.setVisibility(busy && !cover ? View.VISIBLE : View.GONE);
+            b.coverProgress.setVisibility(busy && cover ? View.VISIBLE : View.GONE);
             b.changeButton.setEnabled(!busy);
             b.removeButton.setEnabled(!busy);
+            b.coverChangeButton.setEnabled(!busy);
+            b.coverRemoveButton.setEnabled(!busy);
         });
         viewModel.getMessage().observe(fragment.getViewLifecycleOwner(), event -> {
             Integer text = event.getContentIfNotHandled();
@@ -62,7 +74,10 @@ public final class AvatarEditSection {
         String url = user == null ? null : user.getAvatarUrl();
         AvatarViews.bind(b.initial, b.photo, loader, name, url);
         b.photo.setContentDescription(fragment.getString(R.string.cd_profile_avatar, name == null ? "" : name));
-        // "Hapus foto" hanya berguna jika ada foto.
+        // "Hapus foto" / "Hapus sampul" hanya berguna jika ada foto.
         b.removeButton.setVisibility(url == null ? View.GONE : View.VISIBLE);
+        String coverUrl = user == null ? null : user.getCoverUrl();
+        loader.load(coverUrl, b.cover, null);
+        b.coverRemoveButton.setVisibility(coverUrl == null ? View.GONE : View.VISIBLE);
     }
 }

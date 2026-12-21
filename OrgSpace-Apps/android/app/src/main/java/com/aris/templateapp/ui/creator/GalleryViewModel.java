@@ -30,6 +30,7 @@ public class GalleryViewModel extends ViewModel {
 
     public static final String ALL = "all";
     static final int PAGE_SIZE = 20;
+    static final int BROWSE_SIZE = 50;
 
     private final GalleryRepository repository;
     private final WorkspaceRepository workspaceRepository;
@@ -37,6 +38,8 @@ public class GalleryViewModel extends ViewModel {
     private final MutableLiveData<OrgCategories> categories = new MutableLiveData<>();
     private final MutableLiveData<GalleryListState> state = new MutableLiveData<>();
     private final MutableLiveData<Event<ApiError>> loadMoreFailed = new MutableLiveData<>();
+    private final MutableLiveData<Event<Boolean>> focusSearch = new MutableLiveData<>();
+    private final MutableLiveData<List<GalleryTemplateDto>> browse = new MutableLiveData<>(new ArrayList<>());
 
     private String category = ALL;
     private String sort = GalleryRepository.SORT_POPULAR;
@@ -70,6 +73,20 @@ public class GalleryViewModel extends ViewModel {
 
     public LiveData<GalleryListState> getState() {
         return state;
+    }
+
+    /** Template terpopuler untuk tampilan jelajah (kotak kategori & baris carousel); kosong = sembunyikan baris. */
+    public LiveData<List<GalleryTemplateDto>> getBrowse() {
+        return browse;
+    }
+
+    /** Kolom cari Beranda diketuk: tab Template memfokuskan kolom carinya (Event agar tidak terulang saat diputar). */
+    public void requestSearchFocus() {
+        focusSearch.setValue(new Event<>(true));
+    }
+
+    public LiveData<Event<Boolean>> getFocusSearch() {
+        return focusSearch;
     }
 
     public LiveData<Event<ApiError>> getLoadMoreFailed() {
@@ -122,6 +139,9 @@ public class GalleryViewModel extends ViewModel {
     }
 
     public void refresh() {
+        if (!hasActiveFilter()) {
+            loadBrowse();
+        }
         int request = ++generation;
         loadingFirstPage = true;
         loadingMore = false;
@@ -144,6 +164,21 @@ public class GalleryViewModel extends ViewModel {
                     publish(result.getError());
                 }
             });
+        });
+    }
+
+    /**
+     * Satu permintaan lalu dikelompokkan di HP per kategori.
+     * shortcut: hanya 50 template terpopuler yang ikut dikelompokkan; buat endpoint ringkasan per kategori jika galeri
+     * sudah ratusan template.
+     */
+    private void loadBrowse() {
+        executors.networkIO().execute(() -> {
+            Resource<GalleryPageDto> result = repository.templates(ALL, null, GalleryRepository.SORT_POPULAR, 0,
+                    BROWSE_SIZE);
+            if (result.getStatus() == Resource.Status.SUCCESS && result.getData().items != null) {
+                browse.postValue(result.getData().items);
+            }
         });
     }
 

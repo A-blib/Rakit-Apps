@@ -2454,6 +2454,106 @@ tayang, diterbitkan ke `tunas-rimba-portal` (akun `dummy1`, kredensial Portal `p
 lalu Portal dicek di Firefox headless (desktop terang/gelap, HP menu bawah + drawer) dan Portal demo tanpa `portal.json`.
 Test: `PortalConfigTest`, ZIP uji `PORTAL_CONFIG_INVALID`, `npm test` Hosting (`portal-config.test.mts`).
 
+## 33ac. Foto sampul profil (21 Desember 2026)
+
+Permintaan Aris: banner biru di kartu paling atas tab Profil bisa diganti foto, seperti foto sampul LinkedIn. Berlaku di
+kedua mode (Profil pembuat website & Profil kreator template), karena sampul milik akun, bukan milik mode.
+
+| Bagian | Cara kerja |
+|---|---|
+| Database | `V41__add_user_cover.sql`: kolom `users.cover_url` (null = banner biru bawaan) |
+| Simpan file | `AvatarStorage.saveCover`: dipotong **3:1** di tengah, lebar maks **1500 px**, ditulis ulang PNG (`SquareImages.cropAndShrink`; `squareAndShrink` kini memanggilnya dengan rasio 1). File `<userId>-cover.png` di folder foto profil yang sama, batas ukuran sama (`USER_AVATAR_MAX_KB`) |
+| Endpoint | `POST /api/users/me/cover` (multipart `file`) dan `DELETE /api/users/me/cover` → `UserResponse`; `GET /api/users/{id}/cover` publik (seperti foto profil). Error `COVER_INVALID` jika bukan PNG/JPG atau terlalu besar |
+| Respons | `coverUrl` baru di `UserResponse` dan `ProviderProfileResponse`, berisi `?v=<waktu>` agar cache HP tidak menampilkan sampul lama |
+| Android: edit | Bagian bersama `view_avatar_edit.xml` (Edit profil kedua mode) kini berisi pratinjau sampul + **Ganti sampul / Hapus sampul** di atas foto profil. Foto dipilih lewat Photo Picker, dipotong 3:1 di HP (`ImageProcessor.coverJpeg`, JPEG karena foto PNG selebar itu bisa melewati batas 1 MB), lalu langsung diunggah (`AvatarEditViewModel.uploadCover`) |
+| Android: tampil | Kartu profil (`fragment_creator_profile.xml`, `fragment_provider_profile.xml`): banner diganti `ImageView` `cover` yang latarnya tetap gradasi biru; foto sampul dimuat `ThumbnailLoader` di atasnya. Tanpa sampul, gambar kosong sehingga banner biru terlihat |
+
+Test: `OnboardingIntegrationTest.coverCanBeUploadedServedPubliclyAndRemoved` (unggah 2400×1600 → disajikan 1500×500,
+SVG ditolak `COVER_INVALID`, hapus → 404). `PortalIntegrationTest` kini mengharapkan `schemaVersion` 42.
+
+### Deskripsi akun & tombol Simpan di Edit profil (21 Desember 2026)
+
+| Bagian | Cara kerja |
+|---|---|
+| Database | `V42__add_user_bio.sql`: kolom `users.bio` (maks 300, null = belum diisi). Terpisah dari `provider_profiles.bio` (bio kreator template di Profil kreator) |
+| Endpoint | `PATCH /api/users/me` menerima `bio` opsional: **null = tidak diubah** (klien lama hanya mengirim nama), string kosong = dihapus, > 300 karakter = `VALIDATION_ERROR`. `bio` ikut di `UserResponse` |
+| Android | `UpdateMeRequestDto(displayName, bio)` menggantikan pemakaian `CreatorOnboardingRequestDto` untuk PATCH; `UserRepository.updateProfile`; validasi `OnboardingFormValidator.validateCreatorProfile`. Kartu Profil pembuat website menampilkan deskripsi di bawah email (disembunyikan jika kosong) |
+| Tombol Simpan | `fragment_creator_profile_edit.xml` dulu tidak bisa di-scroll; setelah bagian sampul ditambah, tombol Simpan terdorong ke bawah tombol navigasi HP. Kini isi form ada di `ScrollView` dan Simpan menempel di bawah layar (pola yang sama dengan `fragment_provider_form.xml`). Judul layar menjadi "Edit profil" |
+
+Test: `GalleryIntegrationTest` (isi, tidak dikirim → tetap, kosong → hapus, 301 karakter ditolak),
+`OnboardingFormValidatorTest.creatorProfileDescriptionIsOptionalUpTo300Characters`.
+
+## 33ad. Rapikan tab Website, Pengaturan, dan ikon Pesan (21 Desember 2026)
+
+Permintaan Aris (hanya tampilan & letak menu; perilaku halaman kelola website tidak berubah):
+
+| Perubahan | Isi | File utama |
+|---|---|---|
+| Opsi **Duplikat** dihapus | Menu ⋮ kartu website dan halaman kelola tidak lagi menawarkan Duplikat. Endpoint backend `POST .../duplicate` dan riwayat `website_duplicated` tetap ada (data lama tetap terbaca). | `WebsitesFragment`, `menu_website_manage.xml`, `WebsiteRepository`, `WebsiteApi` |
+| **Tab Website bergaya "Desainmu" Canva** | Kepala halaman: judul besar "Website" di atas gradasi lembut (`bg_page_header`), kolom cari + ikon urutkan. Daftar berupa **baris ringkas**: thumbnail persegi 64dp (jika belum ada: huruf depan nama di atas gradasi biru), nama, ikon status berwarna + "Online · Diubah … oleh …", peringatan bila perlu (ada perubahan, kunci edit, isian kosong), dan ⋮ di kanan. Alamat website dan mode tidak lagi tampil di daftar (tetap ada di halaman kelola). Sempat dicoba sebagai kartu pratinjau besar, lalu diganti atas permintaan Aris. Sumber gambar (sudah ada di backend): thumbnail website sendiri (`projects.thumbnail_asset_id`), jika tidak ada → gambar template asalnya; app belum pernah mengunggah thumbnail sendiri, jadi website Rakit sendiri tetap memakai huruf depan. Untuk tes, 6 website dummy OSIS Smansa diberi gambar pratinjau lewat `POST /api/projects/{id}/thumbnail` (data Docker lokal saja, bukan seeder). | `fragment_websites.xml`, `item_website.xml`, `WebsiteAdapter`, `WebsiteUi.bindStatusIcon`, `bg_website_preview.xml` |
+| **Filter status** jadi pil | Pil `Semua n · Draft n · Online n · Berubah n` berikon (gaya pil Canva, `Widget.App.Chip.Status`), bisa digeser jika tidak muat. Urutan jadi ikon di kanan kolom cari (pilihan aktif ditandai di menunya); info batas website online jadi teks kecil di bawahnya. Label "Ada perubahan" dipendekkan jadi "Berubah". | `fragment_websites.xml`, `WebsitesFragment`, `ic_sort.xml` |
+| Menu ruang kerja pindah ke **Pengaturan** | Lembar dari nama organisasi di app bar kini hanya daftar untuk berpindah ruang kerja. Grup baru **Ruang kerja** di paling atas Pengaturan (hanya user login): Kelola organisasi/ruang pribadi (nama ruang kerja aktif di bawahnya), Buat organisasi baru, Gabung organisasi, Buat ruang pribadi (jika belum punya). | `sheet_workspace_picker.xml`, `WorkspacePickerSheet`, `fragment_settings.xml`, `SettingsFragment` |
+| **Ikon Pesan** di app bar + halaman **Pesan** | Banner "permintaan terbit" dan "n website punya perubahan yang belum diterbitkan" tidak lagi tampil di Beranda. Gantinya ikon amplop di kanan app bar dengan angka merah (jumlah pesan, maks "9+"). Diketuk → halaman penuh **Pesan** bergaya chat: tiap pesan berupa avatar "Sistem OrgSpace" (robot mini, `ic_robot.xml`), waktu, dan gelembung berisi nama website + masalahnya + aksi. Jenis pesan: permintaan terbit (Admin/Pemilik, aksi "Periksa permintaan"), website online dengan perubahan belum diterbitkan (Admin/Pemilik, "Buka & terbitkan"), dan website dengan isian kosong (semua peran, "Lengkapi isian"). Pesan lama di atas, terbaru di bawah; ketuk gelembung → halaman kelola website itu. Banner "akun provider ditangguhkan" tetap di Beranda. | `view_app_bar_account.xml`, `MessagesFragment`, `fragment_messages.xml`, `item_message.xml`, `CreatorDashboardFragment`, `CreatorHomeViewModel` |
+
+Catatan teknis halaman Pesan: `CreatorHomeViewModel` kini milik Activity (dipakai dashboard, tab Beranda, dan
+`MessagesFragment`), jadi angka di ikon, isi halaman Pesan, dan Beranda memakai satu data. Dashboard juga ikut memanggil
+`setWorkspace` agar angka tetap benar walau tab Beranda sedang tidak dibuat oleh ViewPager. Mengetuk ikon memuat ulang
+data. Pesan dihitung dari halaman pertama daftar website (20 terakhir diubah), ditandai `shortcut:` di kode. Ini belum
+"kotak masuk" sungguhan: belum ada riwayat, tanda sudah dibaca, atau push notification; isinya dihitung ulang dari
+kondisi website saat ini, jadi pesan hilang sendiri setelah masalahnya beres.
+
+## 33ae. Tab Template bergaya Canva + template dummy (21 Desember 2026)
+
+Permintaan Aris: kelompokkan kategori template seperti tab Template aplikasi Canva, dan tambahkan template dummy untuk tes.
+
+**Tampilan.** Tab Template punya dua keadaan:
+
+| Keadaan | Isi |
+|---|---|
+| Jelajah (tanpa kategori & tanpa pencarian) | Cari, chip kategori, lalu **Jelajahi kategori**: kotak pastel per kategori (warna `color_tile_1..6` bergiliran, versi gelap di `values-night`) berisi dua "tangkapan layar" bertumpuk dari thumbnail template terpopuler kategori itu, disusun **dua baris yang digeser ke samping**. Di bawahnya baris carousel **Populer** (hanya jika sudah ada template yang pernah diunduh), **Terbaru**, lalu satu baris per kategori yang punya template (dengan "Lihat semua"), dan terakhir daftar **Semua template** yang dimuat terus saat di-scroll. Tombol urutan disembunyikan. |
+| Hasil (kategori dipilih atau sedang mencari) | Seperti sebelumnya: chip terpilih, tombol urutan Populer/Terbaru, daftar satu kolom. Mengetuk kotak kategori atau "Lihat semua" sama dengan memilih chip kategori itu; chip **Semua** kembali ke tampilan jelajah. |
+
+Kategori yang tampil (kotak, baris, chip) tetap mengikuti jenjang ruang kerja aktif. File: `view_gallery_browse.xml`,
+`item_category_tile.xml`, `item_gallery_row.xml`, `CategoryTileAdapter`, `GalleryFragment` (header `BrowseHeaderAdapter`
+di dalam `ConcatAdapter` + `ItemDecoration` untuk jarak samping daftar), `GalleryViewModel.getBrowse()`.
+
+Catatan teknis: data jelajah diambil dengan **satu** `GET /api/templates?sort=popular&size=50` lalu dikelompokkan di HP
+(`shortcut:` di `GalleryViewModel.loadBrowse`; perlu endpoint ringkasan per kategori jika galeri sudah ratusan template).
+Tampilan jelajah hanya dibangun ulang jika data/kategori berubah: membangun ulang tanpa perlu mengganti semua kotak dan
+carousel sehingga ketukan yang sedang berlangsung hilang (bug yang sempat terjadi saat tab baru dibuka).
+
+**Template dummy (data dev lokal, bukan kode).** 20 template contoh diunggah sebagai `demo-provider@templateapp.test`
+lewat alur upload sungguhan (sesi → potongan → cek → info → thumbnail → tandai 4 isian → kirim) sampai `published`,
+sehingga galeri berisi 26 template di 11 kategori. Paketnya dibuat skrip sekali pakai di luar repo: `index.html`,
+`css/style.css`, dan `img/hero.png` (gambar pratinjau mirip halaman depan website, juga dipakai sebagai thumbnail).
+Data ini hanya ada di database Docker lokal dan hilang jika `docker compose down -v`.
+
+## 33af. Header hanya di Beranda + Beranda bergaya Canva (21 Desember 2026)
+
+**Header.** App bar dashboard pembuat website (pemilih ruang kerja "OSIS Smansa" + ikon Pesan, atau tombol Masuk untuk
+tamu) hanya tampil di tab **Beranda**; tab Website, Template, dan Profil mulai langsung dari atas agar lebih lega
+(`CreatorDashboardFragment`, di `onPageSelected`). Tamu menemukan tombol Masuk di Beranda.
+
+**Beranda** disusun mengikuti Beranda aplikasi Canva (dilihat langsung di HP Aris):
+
+| Bagian | Isi | Pengganti dari |
+|---|---|---|
+| Kepala bergradasi | "Hai, {nama}" kecil, judul besar di tengah bergradasi biru → ungu yang **diketik bergantian seperti mesin ketik**: kalimat diketik huruf demi huruf dengan kursor berkedip, ditahan ±3,5 detik, dihapus mundur, lalu kalimat berikutnya diketik (urutan di `ui/common/Typewriter` + `TypewriterTest`; daftar kalimat di `R.array.home_headlines`, maks 2 baris di 360dp; kursor "mati" diberi warna transparan agar baris tidak melompat; hanya berjalan saat Beranda tampil, dan diam tanpa kursor jika animasi dimatikan di HP; pembaca layar membaca kalimat utuh), kolom **Cari template** (ketuk → tab Template dengan kolom cari langsung fokus) | Sapaan besar/kecil + tombol "Mulai sekarang" |
+| Lanjutkan › | Kartu pratinjau besar yang digeser ke samping (`item_website_preview`, `WebsitePreviewAdapter`); judul bisa diketuk → tab Website | Satu kartu besar + kartu kecil + "Lihat semua" |
+| Yuk mulai bikin | Grid 4 kotak pastel berikon: Pakai template, Rakit sendiri, Panduan (gulir ke bagian Panduan), Ajak pengurus (hanya Pemilik/Admin organisasi → halaman Kelola organisasi) | Bagian "Mulai" (kartu besar / dua tombol) |
+| Template untuk {org} › | Carousel sama seperti sebelumnya; judul bisa diketuk → tab Template dengan kategori terpilih | Tombol "Lihat semua" |
+| Panduan | Tetap | – |
+
+File: `fragment_creator_home.xml`, `view_home_section_header.xml`, `view_home_action.xml`, `bg_home_action.xml`,
+`CreatorHomeFragment`, `CreatorDashboardFragment.openGallerySearch`, `GalleryViewModel.requestSearchFocus`.
+`item_project_large.xml` dan `item_project_small.xml` dihapus karena tidak dipakai lagi. Pilihan "Pakai template /
+Rakit sendiri" lengkap dengan penjelasannya tetap ada di sheet tombol +.
+
+**Perbaikan ikon tak terlihat.** `ic_help`, `ic_undo`, `ic_redo`, dan `ic_sections` memakai path Material Symbols
+(koordinat y −960…0) tanpa `<group android:translateY="960">`, sehingga tergambar di luar kotak dan tidak pernah
+terlihat: kotak Panduan di Beranda, serta tombol bantuan/undo/redo/bagian di toolbar editor Tandai (dan tombol undo di
+form editor). Keempatnya kini dibungkus group seperti ikon lain. Ikon Material Symbols baru wajib memakai group yang sama.
+
 ## 34. Glosarium
 
 | Istilah | Arti singkat |
@@ -2521,3 +2621,13 @@ Test: `PortalConfigTest`, ZIP uji `PORTAL_CONFIG_INVALID`, `npm test` Hosting (`
 | Debounce | Menunda aksi sampai pengguna berhenti mengetik sebentar |
 | `@JavascriptInterface` | Method Java yang bisa dipanggil JavaScript di WebView; harus dibatasi karena semua skrip di halaman bisa memanggilnya |
 | Data URL | Gambar yang ditulis langsung sebagai teks (base64) di atribut `src` |
+
+### 33ag. Tiga tema: Terang, Gelap biru, Gelap monokrom (21 Des 2026)
+
+| Perubahan | Detail |
+|---|---|
+| Pilihan tema | Pengaturan → Tema: Ikuti sistem, Terang, **Gelap biru** (palet lama), **Gelap monokrom** (gaya nextjs.org: hitam pekat, abu-abu, tombol putih). Nama "Next.js" tidak dipakai di UI (AGENTS.md 9.1). |
+| Cara kerja | Token warna kini atribut tema (`values/attrs_colors.xml`). Nilai mentah: `palette_X` (`values/colors.xml`, `values-night/colors.xml`) dan `mono_X` (`values/colors_mono.xml`). `Theme.App.Mono` hanya menimpa token. XML memakai `?attr/color_X`; Java tetap `R.color.color_X` (`res/color/color_X.xml` → `?attr`). XML tidak memakai `@color/color_X` karena `android:background` berisi warna-selector membuat crash di Android 8–9. |
+| Pemasangan | `MainActivity` memanggil `setTheme(Theme_App_Mono)` setelah splash jika `ThemeStore.isMonoSaved`. Gelap biru ↔ monokrom tidak mengubah mode malam, jadi `SettingsFragment` membuat ulang Activity sendiri. |
+| Mode terang | Kepala halaman (`bg_page_header`) kini gradasi dua warna toska → lavender yang memudar ke latar (token `color_header_start/end`, `color_background_clear`). |
+| Tetap memakai palet mentah | Ikon launcher dan splash (digambar sistem tanpa tema app). |

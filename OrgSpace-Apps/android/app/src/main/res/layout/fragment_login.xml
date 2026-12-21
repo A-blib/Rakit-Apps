@@ -43,7 +43,7 @@
                 android:layout_marginBottom="@dimen/space_8"
                 android:text="@string/login_subtitle"
                 android:textAppearance="@style/TextAppearance.App.Body"
-                android:textColor="@color/color_muted" />
+                android:textColor="?attr/color_muted" />
 
             <!-- Muncul saat user sedang menyambungkan akun (setelah memilih metode lama di LinkAccountDialog). -->
             <com.aris.templateapp.ui.common.StatusBannerView

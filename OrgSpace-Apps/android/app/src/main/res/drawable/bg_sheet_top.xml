@@ -4,6 +4,6 @@
     <corners
         android:topLeftRadius="@dimen/radius_large"
         android:topRightRadius="@dimen/radius_large" />
-    <solid android:color="@color/color_surface" />
-    <stroke android:width="@dimen/border_width" android:color="@color/color_border" />
+    <solid android:color="?attr/color_surface" />
+    <stroke android:width="@dimen/border_width" android:color="?attr/color_border" />
 </shape>

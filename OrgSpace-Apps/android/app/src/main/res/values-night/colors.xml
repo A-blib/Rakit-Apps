@@ -1,36 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Token warna mode GELAP (biru malam / navy, tanpa rona ungu). Nama sama dengan values/colors.xml, nilainya berbeda. -->
 <resources>
-    <color name="color_background">#07111F</color>
-    <color name="color_surface">#0E1B2E</color>
-    <color name="color_surface_subtle">#15243B</color>
-    <color name="color_foreground">#E8F1FD</color>
-    <color name="color_muted">#9AB0CC</color>
-    <color name="color_border">#22344F</color>
-    <color name="color_border_strong">#4B6587</color>
-    <color name="color_primary">#4C9AFF</color>
-    <color name="color_on_primary">#04142B</color>
-    <color name="color_primary_container">#0E3F86</color>
-    <color name="color_on_primary_container">#DCEAFF</color>
-    <color name="color_accent">#FFD45E</color>
-    <color name="color_on_accent">#3D2A00</color>
-    <color name="color_link">#6FAEFF</color>
-    <color name="color_success">#4CC38A</color>
-    <color name="color_warning">#F5A524</color>
-    <color name="color_error">#FF6166</color>
+    <color name="palette_background">#07111F</color>
+    <color name="palette_surface">#0E1B2E</color>
+    <color name="palette_surface_subtle">#15243B</color>
+    <color name="palette_foreground">#E8F1FD</color>
+    <color name="palette_muted">#9AB0CC</color>
+    <color name="palette_border">#22344F</color>
+    <color name="palette_border_strong">#4B6587</color>
+    <color name="palette_primary">#4C9AFF</color>
+    <color name="palette_on_primary">#04142B</color>
+    <color name="palette_primary_container">#0E3F86</color>
+    <color name="palette_on_primary_container">#DCEAFF</color>
+    <color name="palette_accent">#FFD45E</color>
+    <color name="palette_on_accent">#3D2A00</color>
+    <color name="palette_link">#6FAEFF</color>
+    <color name="palette_success">#4CC38A</color>
+    <color name="palette_warning">#F5A524</color>
+    <color name="palette_error">#FF6166</color>
 
     <!-- Di latar gelap tint perlu sedikit lebih kuat (≈10%, alpha 1A) agar tetap terlihat. -->
-    <color name="color_success_tint">#1A4CC38A</color>
-    <color name="color_warning_tint">#1AF5A524</color>
-    <color name="color_error_tint">#1AFF6166</color>
-    <color name="color_link_tint">#1A6FAEFF</color>
-    <color name="color_primary_ripple">#334C9AFF</color>
+    <color name="palette_success_tint">#1A4CC38A</color>
+    <color name="palette_warning_tint">#1AF5A524</color>
+    <color name="palette_error_tint">#1AFF6166</color>
+    <color name="palette_link_tint">#1A6FAEFF</color>
+    <color name="palette_primary_ripple">#334C9AFF</color>
 
     <!-- Speed Dial (ala Google Drive) mode malam: pil biru tua kontras tinggi & teks putih -->
-    <color name="color_speed_dial_bg">#004A77</color>
-    <color name="color_speed_dial_text">#FFFFFF</color>
-    <color name="color_scrim_overlay">#B307111F</color>
+    <color name="palette_speed_dial_bg">#004A77</color>
+    <color name="palette_speed_dial_text">#FFFFFF</color>
+    <color name="palette_scrim_overlay">#B307111F</color>
 
     <!-- Ilustrasi gambar folder besar (ala Google Drive) di kartu mode kisi -->
-    <color name="color_folder_illustration">#BFC4D3</color>
+    <color name="palette_folder_illustration">#BFC4D3</color>
+
+    <!-- Latar kotak "Jelajahi kategori": versi gelap yang redup agar thumbnail tetap menonjol. -->
+    <color name="palette_tile_1">#16284A</color>
+    <color name="palette_tile_2">#3A1A29</color>
+    <color name="palette_tile_3">#2A1F45</color>
+    <color name="palette_tile_4">#3A2F12</color>
+    <color name="palette_tile_5">#123223</color>
+    <color name="palette_tile_6">#3D2417</color>
+    <!-- Ikon aksi Beranda di latar kotak gelap: versi terang. -->
+    <color name="palette_tile_icon_1">#93C5FD</color>
+    <color name="palette_tile_icon_3">#C4B5FD</color>
+    <color name="palette_tile_icon_4">#FCD34D</color>
+    <color name="palette_tile_icon_5">#86EFAC</color>
+    <color name="palette_hero_gradient_end">#C4B5FD</color>
+    <!-- Kepala halaman bergradasi dua warna yang memudar ke latar (gaya Canva). -->
+    <color name="palette_header_start">#0E3F86</color>
+    <color name="palette_header_end">#2A1F5C</color>
+    <color name="palette_background_clear">#0007111F</color>
 </resources>

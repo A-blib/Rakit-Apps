@@ -4,6 +4,7 @@ import com.aris.templateapp.data.remote.dto.TicketExchangeRequestDto;
 import com.aris.templateapp.data.remote.dto.GitHubAuthorizeRequestDto;
 import com.aris.templateapp.data.remote.dto.ActiveModeRequestDto;
 import com.aris.templateapp.data.remote.dto.CreatorOnboardingRequestDto;
+import com.aris.templateapp.data.remote.dto.UpdateMeRequestDto;
 import com.aris.templateapp.data.remote.dto.GoogleIdTokenRequestDto;
 import com.aris.templateapp.data.remote.dto.IdentityDto;
 import com.aris.templateapp.data.remote.dto.ProviderOnboardingRequestDto;
@@ -35,9 +36,8 @@ public interface UserApi {
     @POST("users/me/onboarding/provider")
     Call<UserDto> onboardProvider(@Body ProviderOnboardingRequestDto body);
 
-    /** Body-nya sama dengan onboarding pembuat website (hanya nama tampilan), jadi DTO-nya dipakai ulang. */
     @PATCH("users/me")
-    Call<UserDto> updateMe(@Body CreatorOnboardingRequestDto body);
+    Call<UserDto> updateMe(@Body UpdateMeRequestDto body);
 
     /** Foto profil: PNG persegi yang sudah diperkecil di HP; server memotong & menulis ulang lagi. */
     @Multipart
@@ -46,6 +46,14 @@ public interface UserApi {
 
     @DELETE("users/me/avatar")
     Call<UserDto> removeAvatar();
+
+    /** Foto sampul profil: JPEG 3:1 yang sudah diperkecil di HP; server memotong & menulis ulang lagi. */
+    @Multipart
+    @POST("users/me/cover")
+    Call<UserDto> uploadCover(@Part MultipartBody.Part file);
+
+    @DELETE("users/me/cover")
+    Call<UserDto> removeCover();
 
     @PATCH("users/me/active-mode")
     Call<UserDto> changeActiveMode(@Body ActiveModeRequestDto body);

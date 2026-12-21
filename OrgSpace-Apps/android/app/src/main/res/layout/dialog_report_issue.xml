@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:text="@string/report_body"
         android:textAppearance="@style/TextAppearance.App.BodySmall"
-        android:textColor="@color/color_muted" />
+        android:textColor="?attr/color_muted" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/reason_layout"

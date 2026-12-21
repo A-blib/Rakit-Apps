@@ -59,6 +59,8 @@ public final class ErrorMessages {
                 return context.getString(R.string.error_too_many_attempts);
             case "AVATAR_INVALID":
                 return context.getString(R.string.error_avatar_invalid);
+            case "COVER_INVALID":
+                return context.getString(R.string.error_cover_invalid);
             case "LOGO_INVALID":
                 return context.getString(R.string.error_logo_invalid);
             case "CONFIRM_NAME_MISMATCH":

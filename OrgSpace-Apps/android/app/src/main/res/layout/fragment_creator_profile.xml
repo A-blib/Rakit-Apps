@@ -51,7 +51,7 @@
                         android:importantForAccessibility="no"
                         android:padding="@dimen/space_4"
                         android:src="@drawable/ic_person"
-                        app:tint="@color/color_on_primary_container" />
+                        app:tint="?attr/color_on_primary_container" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -102,10 +102,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 
-                    <View
+                    <!-- Banner biru bawaan sebagai latar; foto sampul (bila ada) digambar di atasnya. -->
+                    <ImageView
+                        android:id="@+id/cover"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/profile_cover_height"
-                        android:background="@drawable/bg_profile_cover" />
+                        android:background="@drawable/bg_profile_cover"
+                        android:contentDescription="@string/cd_profile_cover"
+                        android:scaleType="centerCrop" />
 
                     <!-- Avatar: huruf depan nama di lingkaran kuning bercincin; foto profil (bila ada) digambar di atasnya. -->
                     <FrameLayout
@@ -122,7 +126,7 @@
                             android:layout_height="match_parent"
                             android:gravity="center"
                             android:textAppearance="@style/TextAppearance.App.Headline"
-                            android:textColor="@color/color_on_accent" />
+                            android:textColor="?attr/color_on_accent" />
 
                         <com.google.android.material.imageview.ShapeableImageView
                             android:id="@+id/avatar_photo"
@@ -167,6 +171,15 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_1"
                         android:textAppearance="@style/TextAppearance.App.BodySmall" />
+
+                    <!-- Deskripsi singkat akun (Edit profil); disembunyikan jika belum diisi. -->
+                    <TextView
+                        android:id="@+id/bio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_2"
+                        android:textAppearance="@style/TextAppearance.App.Body"
+                        android:visibility="gone" />
 
                     <TextView
                         style="@style/Widget.App.Badge"

@@ -16,7 +16,7 @@
         android:gravity="center"
         android:importantForAccessibility="no"
         android:textAppearance="@style/TextAppearance.App.Headline"
-        android:textColor="@color/color_on_primary_container" />
+        android:textColor="?attr/color_on_primary_container" />
 
     <!-- Sudutnya dibulatkan sama seperti kotak huruf depan, agar logo tidak tampak "beda sendiri". -->
     <com.google.android.material.imageview.ShapeableImageView

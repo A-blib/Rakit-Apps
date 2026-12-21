@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Angka pesan baru di ikon pesan app bar: pill merah agar "9+" tetap muat. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/color_error" />
+    <corners android:radius="@dimen/radius_pill" />
+</shape>

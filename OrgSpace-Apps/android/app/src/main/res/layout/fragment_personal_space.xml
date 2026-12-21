@@ -32,7 +32,7 @@
             android:layout_marginBottom="@dimen/space_6"
             android:text="@string/personal_subtitle"
             android:textAppearance="@style/TextAppearance.App.Body"
-            android:textColor="@color/color_muted" />
+            android:textColor="?attr/color_muted" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/display_name_layout"

@@ -32,12 +32,21 @@
     <dimen name="touch_target_min">48dp</dimen>
     <dimen name="icon_size">24dp</dimen>
     <dimen name="icon_size_small">20dp</dimen>
+    <dimen name="inbox_badge_size">18dp</dimen>
+    <dimen name="message_avatar_size">40dp</dimen>
+    <!-- Kotak kategori tab Template: kotak pastel + dua "tangkapan layar" bertumpuk; label selalu 2 baris agar sejajar. -->
+    <dimen name="category_tile_size">96dp</dimen>
+    <dimen name="category_tile_shot_width">68dp</dimen>
+    <dimen name="category_tile_shot_height">46dp</dimen>
+    <dimen name="category_tile_shot_shift">-8dp</dimen>
     <!-- Logo/inisial ruang kerja di pemilih ruang kerja dan daftar anggota. -->
     <dimen name="avatar_size_large">40dp</dimen>
     <!-- Logo di kepala layar Organisasi dan Profil organisasi. -->
     <dimen name="org_logo_size">64dp</dimen>
     <!-- Kartu profil (tab Profil pembuat website & kreator template). -->
     <dimen name="profile_cover_height">88dp</dimen>
+    <!-- Pratinjau sampul di Edit profil: kira-kira rasio 3:1 di lebar layar 360dp. -->
+    <dimen name="profile_cover_edit_height">104dp</dimen>
     <dimen name="profile_avatar_size">80dp</dimen>
     <!-- Jarak avatar dari atas kartu = tinggi sampul - setengah avatar, agar separuhnya menumpuk di sampul. -->
     <dimen name="profile_avatar_top">48dp</dimen>
@@ -58,15 +67,24 @@
     <dimen name="chart_height">180dp</dimen>
     <dimen name="chart_label_text">11sp</dimen>
     <dimen name="thumbnail_size">56dp</dimen>
+    <!-- Baris website (tab Website, gaya daftar "Desainmu" Canva): thumbnail persegi + ikon status kecil. -->
+    <dimen name="website_row_thumbnail_size">64dp</dimen>
+    <dimen name="website_status_icon_size">16dp</dimen>
     <!-- Ruang kosong di bawah daftar agar kartu terakhir tidak tertutup tombol + (56dp + jarak 16dp × 2). -->
     <dimen name="fab_list_clearance">88dp</dimen>
     <dimen name="thumbnail_size_large">160dp</dimen>
     <dimen name="new_dot_size">8dp</dimen>
     <dimen name="skeleton_line_height">12dp</dimen>
+    <dimen name="skeleton_line_long">160dp</dimen>
+    <dimen name="skeleton_line_short">96dp</dimen>
     <!-- Tombol + di bottom navigation pembuat website: sedikit lebih besar & sedikit naik dari baris tab. -->
     <dimen name="create_button_size">52dp</dimen>
     <dimen name="create_button_lift">-6dp</dimen>
-    <dimen name="project_card_small_width">200dp</dimen>
+    <!-- Beranda bergaya Canva: kartu pratinjau "Lanjutkan" & kotak aksi "Yuk mulai bikin". -->
+    <dimen name="home_preview_width">200dp</dimen>
+    <dimen name="home_preview_height">125dp</dimen>
+    <dimen name="home_action_size">64dp</dimen>
+    <dimen name="home_action_icon_size">28dp</dimen>
     <dimen name="template_card_small_width">160dp</dimen>
     <dimen name="thumbnail_height_card">104dp</dimen>
     <dimen name="thumbnail_height_large">140dp</dimen>

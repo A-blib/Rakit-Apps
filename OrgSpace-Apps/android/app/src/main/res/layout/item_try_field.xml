@@ -21,7 +21,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAppearance="@style/TextAppearance.App.BodySmall"
-        android:textColor="@color/color_muted" />
+        android:textColor="?attr/color_muted" />
 
     <LinearLayout
         android:id="@+id/inputs"
@@ -35,7 +35,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_1"
         android:textAppearance="@style/TextAppearance.App.BodySmall"
-        android:textColor="@color/color_warning"
+        android:textColor="?attr/color_warning"
         android:visibility="gone" />
 
     <Button

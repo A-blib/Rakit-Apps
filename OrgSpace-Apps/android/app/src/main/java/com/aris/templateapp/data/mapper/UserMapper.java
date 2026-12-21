@@ -29,6 +29,8 @@ public final class UserMapper {
                 dto.displayName,
                 dto.email,
                 dto.avatarUrl,
+                dto.coverUrl,
+                dto.bio,
                 UserRole.fromValue(dto.activeMode),
                 dto.onboardingCompleted,
                 roles,

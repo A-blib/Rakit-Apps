@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:indeterminate="true"
             android:visibility="gone"
-            app:indicatorColor="@color/color_primary" />
+            app:indicatorColor="?attr/color_primary" />
 
         <com.airbnb.lottie.LottieAnimationView
             android:id="@+id/animation"
@@ -35,7 +35,7 @@
             android:layout_marginTop="@dimen/space_3"
             android:gravity="center"
             android:textAppearance="@style/TextAppearance.App.Body"
-            android:textColor="@color/color_muted" />
+            android:textColor="?attr/color_muted" />
 
         <Button
             android:id="@+id/retry_button"

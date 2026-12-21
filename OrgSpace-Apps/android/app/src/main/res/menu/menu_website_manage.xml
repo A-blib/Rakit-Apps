@@ -7,10 +7,6 @@
         android:title="@string/project_rename"
         app:showAsAction="never" />
     <item
-        android:id="@+id/action_duplicate"
-        android:title="@string/project_duplicate"
-        app:showAsAction="never" />
-    <item
         android:id="@+id/action_export"
         android:title="@string/website_export"
         app:showAsAction="never" />

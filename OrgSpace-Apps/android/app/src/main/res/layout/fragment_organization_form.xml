@@ -43,7 +43,7 @@
                     android:layout_marginBottom="@dimen/space_6"
                     android:text="@string/org_form_subtitle"
                     android:textAppearance="@style/TextAppearance.App.Body"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/name_layout"
@@ -97,7 +97,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/org_error_level_required"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_error"
+                    android:textColor="?attr/color_error"
                     android:visibility="gone" />
 
                 <TextView
@@ -129,7 +129,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/org_error_category_required"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_error"
+                    android:textColor="?attr/color_error"
                     android:visibility="gone" />
 
                 <com.google.android.material.textfield.TextInputLayout

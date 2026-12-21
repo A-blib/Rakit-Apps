@@ -48,9 +48,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:max="6"
-        app:indicatorColor="@color/color_foreground"
+        app:indicatorColor="?attr/color_foreground"
         app:indicatorTrackGapSize="0dp"
-        app:trackColor="@color/color_border"
+        app:trackColor="?attr/color_border"
         app:trackStopIndicatorSize="0dp"
         app:trackThickness="@dimen/border_width_selected" />
 </LinearLayout>

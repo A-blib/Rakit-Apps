@@ -62,6 +62,7 @@ public enum ErrorCode {
     BACKUP_NOT_FOUND(HttpStatus.NOT_FOUND, "Cadangan tidak ditemukan."),
     LOGO_INVALID(HttpStatus.BAD_REQUEST, "Logo harus gambar PNG atau JPG."),
     AVATAR_INVALID(HttpStatus.BAD_REQUEST, "Foto profil harus gambar PNG atau JPG."),
+    COVER_INVALID(HttpStatus.BAD_REQUEST, "Foto sampul harus gambar PNG atau JPG."),
     ONBOARDING_NEEDS_SPACE(HttpStatus.CONFLICT, "Buat atau gabung ruang kerja dulu."),
     TOO_MANY_ATTEMPTS(HttpStatus.TOO_MANY_REQUESTS, "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi."),
     // Portal web: admin, kritik & saran, dokumentasi (docs/rancangan/portal-web.md)

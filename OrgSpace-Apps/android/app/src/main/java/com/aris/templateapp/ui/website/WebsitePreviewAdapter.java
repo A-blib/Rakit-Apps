@@ -10,12 +10,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.aris.templateapp.core.network.ThumbnailLoader;
 import com.aris.templateapp.data.model.Website;
-import com.aris.templateapp.databinding.ItemProjectSmallBinding;
+import com.aris.templateapp.databinding.ItemWebsitePreviewBinding;
+import com.aris.templateapp.ui.common.AppBarAccount;
 
 import java.util.function.Consumer;
 
-/** Kartu kecil "Lanjutkan" di Beranda yang bisa digeser ke samping (alur-pembuatan-website.md 3.1). */
-public class WebsiteSmallAdapter extends ListAdapter<Website, WebsiteSmallAdapter.Holder> {
+/** Kartu pratinjau "Lanjutkan" di Beranda, digeser ke samping (alur-pembuatan-website.md 3.1; gaya Canva). */
+public class WebsitePreviewAdapter extends ListAdapter<Website, WebsitePreviewAdapter.Holder> {
 
     private static final DiffUtil.ItemCallback<Website> DIFF = new DiffUtil.ItemCallback<>() {
         @Override
@@ -32,7 +33,7 @@ public class WebsiteSmallAdapter extends ListAdapter<Website, WebsiteSmallAdapte
     private final ThumbnailLoader thumbnailLoader;
     private final Consumer<Website> onClick;
 
-    public WebsiteSmallAdapter(ThumbnailLoader thumbnailLoader, Consumer<Website> onClick) {
+    public WebsitePreviewAdapter(ThumbnailLoader thumbnailLoader, Consumer<Website> onClick) {
         super(DIFF);
         this.thumbnailLoader = thumbnailLoader;
         this.onClick = onClick;
@@ -41,13 +42,15 @@ public class WebsiteSmallAdapter extends ListAdapter<Website, WebsiteSmallAdapte
     @NonNull
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new Holder(ItemProjectSmallBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
+        return new Holder(ItemWebsitePreviewBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
     }
 
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         Website website = getItem(position);
         holder.binding.name.setText(website.name);
+        // Huruf depan nama tampil selama website belum punya thumbnail (thumbnail menutupinya).
+        holder.binding.initial.setText(AppBarAccount.initialOf(website.name));
         holder.binding.status.setText(WebsiteUi.compactStatus(holder.itemView.getContext(), website));
         holder.binding.thumbnail.setImageDrawable(null);
         thumbnailLoader.load(website.thumbnailUrl, holder.binding.thumbnail, null);
@@ -55,9 +58,9 @@ public class WebsiteSmallAdapter extends ListAdapter<Website, WebsiteSmallAdapte
     }
 
     static class Holder extends RecyclerView.ViewHolder {
-        final ItemProjectSmallBinding binding;
+        final ItemWebsitePreviewBinding binding;
 
-        Holder(ItemProjectSmallBinding binding) {
+        Holder(ItemWebsitePreviewBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
