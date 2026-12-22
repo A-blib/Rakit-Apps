@@ -76,7 +76,9 @@ Buka `.env`, lalu isi minimal dua nilai ini (tanpa tanda kutip):
 | `JWT_SECRET` | Minimal 32 karakter acak. Linux/macOS/Git Bash: `openssl rand -base64 48` |
 
 Opsional: `GOOGLE_WEB_CLIENT_ID`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (untuk login Google/GitHub; minta ke Aris lewat
-chat pribadi), dan `SEED_DEMO_TEMPLATES` (bawaan `true`: isi data demo provider dan 26 template di galeri). Kalau salah satu nilai wajib lupa diisi, Docker
+chat pribadi), `SEED_DEMO_TEMPLATES` (bawaan `true`: isi data demo provider dan 26 template di galeri), dan
+`MIDTRANS_SERVER_KEY` (demo pembayaran langganan & template premium dengan Midtrans Sandbox, lihat
+`OrgSpace-Apps/docs/rancangan/demo-payment-gateway.md`; kosong = tombol Bayar menjawab "Pembayaran belum disiapkan"). Kalau salah satu nilai wajib lupa diisi, Docker
 langsung berhenti dengan pesan variabel mana yang kosong.
 
 > File `.env` berisi rahasia dan **tidak di-commit** (sudah di `.gitignore`). File `.env` lama di

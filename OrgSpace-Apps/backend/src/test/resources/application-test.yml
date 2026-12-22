@@ -29,6 +29,14 @@ app:
   projects:
     # Gambar website test ditulis ke folder build, bukan ke backend/data/ milik backend dev.
     assets-dir: target/test-project-assets
+  billing:
+    # Test lama membuat banyak website per user; batas 3 website gratis diuji di BillingPaymentIntegrationTest.
+    free-websites: 100000
+    # Job kunci langganan dipanggil langsung oleh test, bukan menunggu jadwal.
+    lock-check-interval: PT24H
+  midtrans:
+    # Nilai palsu: panggilan ke Midtrans diganti mock di test; dipakai untuk menghitung signature_key.
+    server-key: SB-Mid-server-test
   sites:
     domain: localhost:8080
     url-scheme: http

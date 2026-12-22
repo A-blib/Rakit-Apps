@@ -59,7 +59,7 @@ public class DemoGallerySeeder implements ApplicationRunner {
         List<UUID> added = jdbc.sql("""
                         INSERT INTO templates
                         SELECT (jsonb_populate_record(NULL::templates,
-                                jsonb_build_object('comments_enabled', true) || e || jsonb_build_object('provider_id', :owner))).*
+                                jsonb_build_object('comments_enabled', true, 'is_premium', false) || e || jsonb_build_object('provider_id', :owner))).*
                         FROM jsonb_array_elements(CAST(:gallery AS jsonb) -> 'templates') e
                         ON CONFLICT (id) DO NOTHING
                         RETURNING id""")
