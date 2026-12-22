@@ -129,6 +129,7 @@ Template akan muncul di sini.</string>
     <string name="tab_home">Beranda</string>
     <string name="tab_upload">Upload</string>
     <string name="tab_templates">Template</string>
+    <string name="tab_earnings">Pendapatan</string>
     <string name="tab_profile">Profil</string>
 
     <!-- Beranda -->
@@ -155,7 +156,8 @@ Template akan muncul di sini.</string>
     <string name="action_upload_new">Upload template baru</string>
     <string name="action_upload_first">Upload template pertama</string>
     <!-- %1$s = tanggal, %2$d = jumlah download (tooltip grafik) -->
-    <string name="chart_tooltip" tools:ignore="PluralsCandidate">%1$s · %2$d download</string>
+    <string name="chart_tooltip">%1$s · %2$s</string>
+    <string name="chart_downloads" tools:ignore="PluralsCandidate">%1$d download</string>
 
     <!-- Checklist provider baru -->
     <string name="checklist_title">Mulai sebagai kreator template</string>

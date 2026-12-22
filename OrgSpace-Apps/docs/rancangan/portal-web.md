@@ -153,7 +153,7 @@ Semua berprefix `/api`. Contoh lengkap & coba langsung: Swagger UI `http://local
 |---|---|---|
 | `GET /admin/me` | – | `{ id, displayName, email, avatarUrl }` |
 | `GET /admin/system` | – | database, versi skema, uptime, profil, zona waktu |
-| `GET /admin/revenue` | – | pendapatan OrgSpace dari order lunas: `subscriptionCount/Amount`, `templateSales`, `templateGross`, `platformFee`, `providerShare`, `orgspaceIncome`, `feePercent` |
+| `GET /admin/revenue` | – | pendapatan OrgSpace dari order lunas: `subscriptionCount/Amount`, `templateSales`, `templateGross`, `platformFee`, `providerShare`, `orgspaceIncome`, `feePercent`, `activeSubscribers`, `months` (12 bulan), `plans`, `paymentMethods`, `topTemplates` (5), `recentPayments` (10) |
 | `GET /admin/stats/overview` | `period` = 7d/30d/90d | total, angka periode vs periode sebelumnya, DAU/WAU/MAU |
 | `GET /admin/stats/timeseries` | `metric`, `period` | titik harian (hari kosong = 0). `metric`: signups, active_users, new_organizations, new_websites, publishes, template_views, template_downloads, feedback, api_requests, api_errors |
 | `GET /admin/stats/signup-methods` | `period` | `{ email, google, github }` (metode login pertama) |

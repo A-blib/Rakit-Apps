@@ -24,6 +24,7 @@ import com.aris.templateapp.R;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.LongFunction;
 
 /**
  * Grafik area sederhana untuk tren download per hari (alur-provider.md bagian 3.7): garis biru utama,
@@ -83,6 +84,8 @@ public class AreaChartView extends View {
     /** Tampilkan label X setiap n titik (30 hari terlalu rapat jika semua diberi label). */
     private int labelEvery = 1;
     private int selected = -1;
+    private LongFunction<String> axisFormat = String::valueOf;
+    private LongFunction<String> tooltipFormat = value -> getContext().getString(R.string.chart_downloads, value);
     private final int touchSlop;
     private float downX;
     private float downY;
@@ -132,6 +135,13 @@ public class AreaChartView extends View {
         touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
     }
 
+    /** Bawaan: jumlah download. Dipakai grafik lain, mis. rupiah di tab Pendapatan. */
+    public void setValueFormat(LongFunction<String> axis, LongFunction<String> tooltip) {
+        axisFormat = axis;
+        tooltipFormat = tooltip;
+        invalidate();
+    }
+
     public void setPoints(List<Point> points, int labelEvery) {
         this.points = points == null ? new ArrayList<>() : new ArrayList<>(points);
         this.labelEvery = Math.max(1, labelEvery);
@@ -147,8 +157,7 @@ public class AreaChartView extends View {
         }
         long maxValue = niceMax(maxValue());
         float labelHeight = labelPaint.getTextSize();
-        float yLabelWidth = labelPaint.measureText(String.valueOf(maxValue));
-        float left = getPaddingLeft() + yLabelWidth + labelGap;
+        float left = chartLeft(maxValue);
         float right = getWidth() - getPaddingRight() - pointRadius;
         float top = getPaddingTop() + labelHeight;
         float bottom = getHeight() - getPaddingBottom() - labelHeight - labelGap;
@@ -161,11 +170,20 @@ public class AreaChartView extends View {
         }
     }
 
+    /** Tepi kiri area grafik: setelah label sumbu Y yang terlebar ("7,5 rb" bisa lebih lebar dari "10 rb"). */
+    private float chartLeft(long maxValue) {
+        float widest = 0;
+        for (int i = 0; i <= GRID_LINES; i++) {
+            widest = Math.max(widest, labelPaint.measureText(axisFormat.apply(maxValue * i / GRID_LINES)));
+        }
+        return getPaddingLeft() + widest + labelGap;
+    }
+
     private void drawGrid(Canvas canvas, long maxValue, float left, float right, float top, float bottom) {
         for (int i = 0; i <= GRID_LINES; i++) {
             float y = bottom - (bottom - top) * i / GRID_LINES;
             canvas.drawLine(left, y, right, y, gridPaint);
-            String label = String.valueOf(maxValue * i / GRID_LINES);
+            String label = axisFormat.apply(maxValue * i / GRID_LINES);
             canvas.drawText(label, getPaddingLeft(), y + labelPaint.getTextSize() / 3, labelPaint);
         }
     }
@@ -226,7 +244,8 @@ public class AreaChartView extends View {
         canvas.drawLine(x, top, x, bottom, tooltipBorder);
         canvas.drawCircle(x, y, pointRadius * 1.5f, pointPaint);
 
-        String text = getContext().getString(R.string.chart_tooltip, point.detailLabel, point.value);
+        String text = getContext().getString(R.string.chart_tooltip, point.detailLabel,
+                tooltipFormat.apply(point.value));
         float width = tooltipText.measureText(text) + tooltipPadding * 2;
         float height = tooltipText.getTextSize() + tooltipPadding * 2;
         float boxLeft = Math.max(left, Math.min(x - width / 2, right - width));
@@ -269,7 +288,7 @@ public class AreaChartView extends View {
     }
 
     private void select(float x) {
-        float left = getPaddingLeft() + labelPaint.measureText(String.valueOf(niceMax(maxValue()))) + labelGap;
+        float left = chartLeft(niceMax(maxValue()));
         float right = getWidth() - getPaddingRight() - pointRadius;
         float step = points.size() == 1 ? 1 : (right - left) / (points.size() - 1);
         selected = Math.max(0, Math.min(points.size() - 1, Math.round((x - left) / step)));

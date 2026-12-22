@@ -1,6 +1,5 @@
 package com.aris.templateapp.billing;
 
-import com.aris.templateapp.billing.dto.AdminRevenueResponse;
 import com.aris.templateapp.billing.dto.PaymentOrderResponse;
 import com.aris.templateapp.billing.dto.ProviderEarningsResponse;
 import com.aris.templateapp.common.exception.ApiException;
@@ -21,6 +20,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.Clock;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -43,10 +43,12 @@ public class PaymentService {
     private final UserRepository users;
     private final Clock clock;
     private final int feePercent;
+    private final String timezone;
 
     public PaymentService(JdbcClient jdbc, MidtransClient midtrans, BillingService billing,
                           TemplatePackageService templates, UserRepository users, Clock clock,
-                          @Value("${app.billing.platform-fee-percent:10}") int feePercent) {
+                          @Value("${app.billing.platform-fee-percent:10}") int feePercent,
+                          @Value("${app.timezone}") String timezone) {
         this.jdbc = jdbc;
         this.midtrans = midtrans;
         this.billing = billing;
@@ -54,6 +56,7 @@ public class PaymentService {
         this.users = users;
         this.clock = clock;
         this.feePercent = feePercent;
+        this.timezone = timezone;
     }
 
     @Transactional
@@ -103,29 +106,39 @@ public class PaymentService {
 
     @Transactional(readOnly = true)
     public ProviderEarningsResponse earnings(UUID providerId) {
+        List<ProviderEarningsResponse.TemplateEarnings> perTemplate = jdbc.sql("""
+                        SELECT t.id, t.name, count(o.id) AS sales, coalesce(sum(o.amount - o.platform_fee), 0) AS net
+                          FROM templates t
+                          LEFT JOIN payment_orders o ON o.template_id = t.id AND o.type = 'template' AND o.status = 'paid'
+                         WHERE t.provider_id = :p
+                         GROUP BY t.id, t.name, t.is_premium
+                        HAVING t.is_premium OR count(o.id) > 0
+                         ORDER BY net DESC, t.name""")
+                .param("p", providerId)
+                .query((rs, row) -> new ProviderEarningsResponse.TemplateEarnings(rs.getObject("id", UUID.class),
+                        rs.getString("name"), rs.getLong("sales"), rs.getLong("net")))
+                .list();
+        // Bulan tanpa penjualan tetap ada (0) agar grafik tidak meloncati bulan.
+        List<ProviderEarningsResponse.MonthlyEarnings> months = jdbc.sql("""
+                        SELECT to_char(m.month, 'YYYY-MM') AS month, coalesce(sum(o.amount - o.platform_fee), 0) AS net
+                          FROM (SELECT date_trunc('month', now() AT TIME ZONE :zone) - make_interval(months => n) AS month
+                                  FROM generate_series(0, 5) n) m
+                          LEFT JOIN (payment_orders o JOIN templates t ON t.id = o.template_id AND t.provider_id = :p)
+                            ON o.type = 'template' AND o.status = 'paid'
+                           AND date_trunc('month', o.paid_at AT TIME ZONE :zone) = m.month
+                         GROUP BY m.month
+                         ORDER BY m.month""")
+                .param("p", providerId).param("zone", timezone)
+                .query((rs, row) -> new ProviderEarningsResponse.MonthlyEarnings(rs.getString("month"), rs.getLong("net")))
+                .list();
         return jdbc.sql("""
                         SELECT count(*) AS sales, coalesce(sum(o.amount), 0) AS gross, coalesce(sum(o.platform_fee), 0) AS fee
                           FROM payment_orders o JOIN templates t ON t.id = o.template_id
                          WHERE t.provider_id = :p AND o.type = 'template' AND o.status = 'paid'""")
                 .param("p", providerId)
                 .query((rs, row) -> new ProviderEarningsResponse(rs.getLong("sales"), rs.getLong("gross"),
-                        rs.getLong("fee"), rs.getLong("gross") - rs.getLong("fee"), feePercent))
-                .single();
-    }
-
-    @Transactional(readOnly = true)
-    public AdminRevenueResponse revenue() {
-        return jdbc.sql("""
-                        SELECT count(*) FILTER (WHERE type = 'subscription') AS subs,
-                               coalesce(sum(amount) FILTER (WHERE type = 'subscription'), 0) AS subs_amount,
-                               count(*) FILTER (WHERE type = 'template') AS sales,
-                               coalesce(sum(amount) FILTER (WHERE type = 'template'), 0) AS gross,
-                               coalesce(sum(platform_fee) FILTER (WHERE type = 'template'), 0) AS fee
-                          FROM payment_orders WHERE status = 'paid'""")
-                .query((rs, row) -> new AdminRevenueResponse(rs.getLong("subs"), rs.getLong("subs_amount"),
-                        rs.getLong("sales"), rs.getLong("gross"), rs.getLong("fee"),
-                        rs.getLong("gross") - rs.getLong("fee"), rs.getLong("subs_amount") + rs.getLong("fee"),
-                        feePercent))
+                        rs.getLong("fee"), rs.getLong("gross") - rs.getLong("fee"), feePercent,
+                        months, perTemplate))
                 .single();
     }
 

@@ -28,7 +28,7 @@ import com.google.android.material.badge.BadgeDrawable;
 import dagger.hilt.android.AndroidEntryPoint;
 
 /**
- * Shell Dashboard Provider (alur-provider.md bagian 2): app bar + 4 tab di bottom navigation.
+ * Shell Dashboard Provider (alur-provider.md bagian 2): app bar + 5 tab di bottom navigation.
  * <p>
  * Setiap tab adalah Fragment anak di dalam ViewPager2, sehingga tab bisa dipilih lewat bottom navigation atau
  * digeser ke samping. Tab yang sedang tampil berstatus RESUMED, tab lain hanya STARTED, jadi tab memakai
@@ -39,7 +39,8 @@ import dagger.hilt.android.AndroidEntryPoint;
 public class ProviderDashboardFragment extends Fragment {
 
     /** Urutan tab = urutan halaman ViewPager2 = urutan menu bottom navigation. */
-    static final int[] TABS = {R.id.tab_home, R.id.tab_upload, R.id.tab_templates, R.id.tab_profile};
+    static final int[] TABS = {R.id.tab_home, R.id.tab_upload, R.id.tab_templates, R.id.tab_earnings,
+            R.id.tab_profile};
 
     private FragmentProviderDashboardBinding binding;
     private CurrentUserViewModel userViewModel;
@@ -86,7 +87,7 @@ public class ProviderDashboardFragment extends Fragment {
         requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), backToHome);
 
         // Tab bisa dipilih lewat bottom navigation ATAU digeser ke samping (ViewPager2).
-        // Semua tab dibiarkan hidup (offscreenPageLimit = 3) agar isi & posisi scroll tiap tab tetap utuh.
+        // Semua tab dibiarkan hidup (DashboardPager) agar isi & posisi scroll tiap tab tetap utuh.
         binding.pager.setAdapter(new ProviderTabsAdapter(this));
         DashboardPager.enter(this, binding.pager, TABS.length);
         binding.pager.registerOnPageChangeCallback(pageChange);

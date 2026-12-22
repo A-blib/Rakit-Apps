@@ -68,7 +68,7 @@
             app:argType="boolean" />
     </fragment>
 
-    <!-- Shell Dashboard Provider: 4 tab (Beranda, Upload, Template Anda, Profil) adalah Fragment anak di dalamnya. -->
+    <!-- Shell Dashboard Provider: 5 tab (Beranda, Upload, Template Anda, Pendapatan, Profil) adalah Fragment anak di dalamnya. -->
     <!-- Layar Unduh paket template (alur-buat-website-via-template.md bagian 5). -->
     <fragment
         android:id="@+id/templateDownloadFragment"
