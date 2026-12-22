@@ -87,8 +87,10 @@ app:
   # Langganan & template premium (docs/rancangan/demo-payment-gateway.md).
   billing:
     free-websites: ${BILLING_FREE_WEBSITES:3}
-    subscription-price: ${SUBSCRIPTION_PRICE:49000}
-    subscription-days: ${SUBSCRIPTION_DAYS:30}
+    # Harga paket langganan 1 bulan / 3 bulan / 1 tahun (lama paket ada di SubscriptionPlan).
+    price-monthly: ${SUBSCRIPTION_PRICE_MONTHLY:75000}
+    price-quarterly: ${SUBSCRIPTION_PRICE_QUARTERLY:350000}
+    price-yearly: ${SUBSCRIPTION_PRICE_YEARLY:600000}
     platform-fee-percent: ${PLATFORM_FEE_PERCENT:10}
   # Midtrans Snap. Server key kosong = pembuatan pembayaran ditolak dengan pesan jelas (mis. di laptop tanpa akun).
   midtrans:

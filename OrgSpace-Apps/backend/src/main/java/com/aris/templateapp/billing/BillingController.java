@@ -3,6 +3,7 @@ package com.aris.templateapp.billing;
 import com.aris.templateapp.billing.dto.AdminRevenueResponse;
 import com.aris.templateapp.billing.dto.BillingSummaryResponse;
 import com.aris.templateapp.billing.dto.PaymentOrderResponse;
+import com.aris.templateapp.billing.dto.SubscriptionOrderRequest;
 import com.aris.templateapp.billing.dto.ProviderEarningsResponse;
 import com.aris.templateapp.billing.dto.TemplatePricingRequest;
 import com.aris.templateapp.billing.dto.TemplatePricingResponse;
@@ -50,11 +51,15 @@ public class BillingController {
         return billing.summary(currentUser.id());
     }
 
-    @Operation(summary = "Buat pembayaran langganan 1 bulan", description = "Balasan berisi redirectUrl halaman bayar Midtrans.")
+    @Operation(summary = "Buat pembayaran langganan", description = "Body {\"plan\": \"monthly\" | \"quarterly\" | "
+            + "\"yearly\"}; tanpa body = monthly. Balasan berisi redirectUrl halaman bayar Midtrans.")
     @PostMapping("/payments/subscription")
     @ResponseStatus(HttpStatus.CREATED)
-    public PaymentOrderResponse subscribe() {
-        return payments.createSubscription(currentUser.id());
+    public PaymentOrderResponse subscribe(@RequestBody(required = false) SubscriptionOrderRequest request) {
+        String planId = request == null || request.plan() == null ? SubscriptionPlan.MONTHLY.id() : request.plan();
+        SubscriptionPlan plan = SubscriptionPlan.of(planId)
+                .orElseThrow(() -> new ApiException(ErrorCode.VALIDATION_ERROR, "Paket langganan tidak dikenal."));
+        return payments.createSubscription(currentUser.id(), plan);
     }
 
     @Operation(summary = "Buat pembayaran beli template premium")

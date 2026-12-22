@@ -57,8 +57,9 @@ public class PaymentService {
     }
 
     @Transactional
-    public PaymentOrderResponse createSubscription(UUID userId) {
-        return create(userId, "subscription", null, billing.subscriptionPrice(), 0, "Langganan OrgSpace 1 bulan");
+    public PaymentOrderResponse createSubscription(UUID userId, SubscriptionPlan plan) {
+        return create(userId, "subscription", null, billing.price(plan), 0, "Langganan OrgSpace " + plan.label(),
+                plan.days());
     }
 
     @Transactional
@@ -69,7 +70,8 @@ public class PaymentService {
                     ? "Kamu sudah bisa memakai template ini." : "Template ini gratis.");
         }
         int price = template.getPrice();
-        return create(userId, "template", templateId, price, price * feePercent / 100, "Template " + template.getName());
+        return create(userId, "template", templateId, price, price * feePercent / 100, "Template " + template.getName(),
+                null);
     }
 
     /** Status order milik user. Order yang masih pending ditanyakan ke Midtrans dulu. */
@@ -127,14 +129,16 @@ public class PaymentService {
                 .single();
     }
 
-    private PaymentOrderResponse create(UUID userId, String type, UUID templateId, int amount, int fee, String item) {
+    private PaymentOrderResponse create(UUID userId, String type, UUID templateId, int amount, int fee, String item,
+                                        Integer subscriptionDays) {
         User user = users.findById(userId).orElseThrow(() -> new ApiException(ErrorCode.UNAUTHORIZED));
         String code = "OS" + (type.equals("subscription") ? "S" : "T") + "-" + randomCode();
         jdbc.sql("""
-                        INSERT INTO payment_orders (order_code, user_id, type, template_id, amount, platform_fee)
-                        VALUES (:code, :u, :type, :t, :amount, :fee)""")
+                        INSERT INTO payment_orders (order_code, user_id, type, template_id, amount, platform_fee,
+                                                    subscription_days)
+                        VALUES (:code, :u, :type, :t, :amount, :fee, :days)""")
                 .param("code", code).param("u", userId).param("type", type).param("t", templateId)
-                .param("amount", amount).param("fee", fee).update();
+                .param("amount", amount).param("fee", fee).param("days", subscriptionDays).update();
         // Gagal di Midtrans = exception, sehingga baris order di atas ikut batal (rollback).
         MidtransClient.Snap snap = midtrans.createSnap(code, amount, item, user.getDisplayName(), user.getEmail());
         jdbc.sql("UPDATE payment_orders SET redirect_url = :url WHERE order_code = :code")
@@ -186,7 +190,8 @@ public class PaymentService {
             return;
         }
         if ("subscription".equals(order.type())) {
-            billing.extendSubscription(order.userId());
+            billing.extendSubscription(order.userId(),
+                    order.subscriptionDays() == null ? SubscriptionPlan.MONTHLY.days() : order.subscriptionDays());
         } else {
             jdbc.sql("""
                             INSERT INTO template_purchases (user_id, template_id, order_id) VALUES (:u, :t, :o)
@@ -215,7 +220,8 @@ public class PaymentService {
 
     private static Order order(ResultSet rs) throws SQLException {
         return new Order(rs.getObject("id", UUID.class), rs.getObject("user_id", UUID.class), rs.getString("type"),
-                rs.getObject("template_id", UUID.class), rs.getInt("amount"), rs.getString("status"));
+                rs.getObject("template_id", UUID.class), rs.getInt("amount"), rs.getString("status"),
+                rs.getObject("subscription_days", Integer.class));
     }
 
     private static String randomCode() {
@@ -230,6 +236,7 @@ public class PaymentService {
         return value == null ? null : String.valueOf(value);
     }
 
-    private record Order(UUID id, UUID userId, String type, UUID templateId, int amount, String status) {
+    private record Order(UUID id, UUID userId, String type, UUID templateId, int amount, String status,
+                         Integer subscriptionDays) {
     }
 }

@@ -22,6 +22,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.sql.Timestamp;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.HexFormat;
 import java.util.UUID;
 
@@ -112,7 +115,7 @@ class BillingPaymentIntegrationTest {
                 .isInstanceOf(ApiException.class)
                 .extracting(e -> ((ApiException) e).getErrorCode()).isEqualTo(ErrorCode.SUBSCRIPTION_REQUIRED);
 
-        billing.extendSubscription(clientId);
+        billing.extendSubscription(clientId, 30);
         assertThat(billing.claimWebsiteSlot(clientId, null)).isEqualTo(BillingService.PLAN_SUBSCRIPTION);
     }
 
@@ -134,7 +137,7 @@ class BillingPaymentIntegrationTest {
                 .extracting(e -> ((ApiException) e).getErrorCode()).isEqualTo(ErrorCode.SUBSCRIPTION_EXPIRED);
 
         // Diperpanjang: website yang dikunci hidup lagi.
-        billing.extendSubscription(clientId);
+        billing.extendSubscription(clientId, 30);
         assertThat(jdbc.queryForObject("SELECT billing_locked FROM projects WHERE id = ?", Boolean.class, paidProject)).isFalse();
     }
 
@@ -216,13 +219,41 @@ class BillingPaymentIntegrationTest {
                 .andExpect(jsonPath("$.status").value("pending"));
 
         // Tanpa webhook (laptop tanpa tunnel): app menanyakan status, backend bertanya ke Midtrans.
-        doReturn(new MidtransClient.Status("settlement", null, new BigDecimal("49000.00"), "gopay", "tx-2"))
+        doReturn(new MidtransClient.Status("settlement", null, new BigDecimal("75000.00"), "gopay", "tx-2"))
                 .when(midtrans).status(code);
         mockMvc.perform(get("/api/payments/{code}", code).header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
                 .andExpect(jsonPath("$.status").value("paid"));
         mockMvc.perform(get("/api/billing/me").header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
                 .andExpect(jsonPath("$.subscriptionActive").value(true))
                 .andExpect(jsonPath("$.freeLimit").value(3));
+    }
+
+    @Test
+    void yearlyPlanChargesYearlyPriceAndAdds365Days() throws Exception {
+        mockMvc.perform(get("/api/billing/me").header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
+                .andExpect(jsonPath("$.plans[0].id").value("monthly"))
+                .andExpect(jsonPath("$.plans[0].price").value(75000))
+                .andExpect(jsonPath("$.plans[1].price").value(350000))
+                .andExpect(jsonPath("$.plans[2].id").value("yearly"))
+                .andExpect(jsonPath("$.plans[2].price").value(600000));
+        mockMvc.perform(post("/api/payments/subscription").header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"plan\":\"weekly\"}"))
+                .andExpect(status().isBadRequest());
+
+        String order = mockMvc.perform(post("/api/payments/subscription").header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"plan\":\"yearly\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.amount").value(600000))
+                .andReturn().getResponse().getContentAsString();
+        String code = JsonPath.read(order, "$.orderCode");
+        doReturn(new MidtransClient.Status("settlement", null, new BigDecimal("600000.00"), "qris", "tx-y"))
+                .when(midtrans).status(code);
+        mockMvc.perform(get("/api/payments/{code}", code).header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
+                .andExpect(jsonPath("$.status").value("paid"));
+
+        Timestamp end = jdbc.queryForObject("SELECT subscription_end FROM billing_accounts WHERE user_id = ?",
+                Timestamp.class, clientId);
+        assertThat(Duration.between(Instant.now(), end.toInstant()).toDays()).isBetween(364L, 365L);
     }
 
     @Test
@@ -234,7 +265,7 @@ class BillingPaymentIntegrationTest {
 
         // DANA: /v2/{order_id}/status 404 (null); status per token Snap ("token" dari redirectUrl tiruan) yang tahu.
         doReturn(null).when(midtrans).status(code);
-        doReturn(new MidtransClient.Status("settlement", "accept", new BigDecimal("49000.00"), "dana", "tx-dana"))
+        doReturn(new MidtransClient.Status("settlement", "accept", new BigDecimal("75000.00"), "dana", "tx-dana"))
                 .when(midtrans).snapStatus(code, "token");
         mockMvc.perform(get("/api/payments/{code}", code).header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
                 .andExpect(jsonPath("$.status").value("paid"))

@@ -1,6 +1,7 @@
 package com.aris.templateapp.billing.dto;
 
 import java.time.Instant;
+import java.util.List;
 
 /**
  * Status jatah website & langganan akun (layar Langganan di app).
@@ -12,6 +13,5 @@ public record BillingSummaryResponse(
         int freeUsed,
         boolean subscriptionActive,
         Instant subscriptionEnd,
-        int subscriptionPrice,
-        int subscriptionDays) {
+        List<SubscriptionPlanResponse> plans) {
 }

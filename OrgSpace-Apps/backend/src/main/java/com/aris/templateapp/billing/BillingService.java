@@ -1,6 +1,7 @@
 package com.aris.templateapp.billing;
 
 import com.aris.templateapp.billing.dto.BillingSummaryResponse;
+import com.aris.templateapp.billing.dto.SubscriptionPlanResponse;
 import com.aris.templateapp.common.exception.ApiException;
 import com.aris.templateapp.common.exception.ErrorCode;
 import com.aris.templateapp.project.Project;
@@ -15,6 +16,7 @@ import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -34,22 +36,28 @@ public class BillingService {
     private final JdbcClient jdbc;
     private final Clock clock;
     private final int freeWebsites;
-    private final int subscriptionPrice;
-    private final int subscriptionDays;
+    private final Map<SubscriptionPlan, Integer> prices;
 
     public BillingService(JdbcClient jdbc, Clock clock,
                           @Value("${app.billing.free-websites:3}") int freeWebsites,
-                          @Value("${app.billing.subscription-price:49000}") int subscriptionPrice,
-                          @Value("${app.billing.subscription-days:30}") int subscriptionDays) {
+                          @Value("${app.billing.price-monthly:75000}") int priceMonthly,
+                          @Value("${app.billing.price-quarterly:350000}") int priceQuarterly,
+                          @Value("${app.billing.price-yearly:600000}") int priceYearly) {
         this.jdbc = jdbc;
         this.clock = clock;
         this.freeWebsites = freeWebsites;
-        this.subscriptionPrice = subscriptionPrice;
-        this.subscriptionDays = subscriptionDays;
+        this.prices = Map.of(SubscriptionPlan.MONTHLY, priceMonthly, SubscriptionPlan.QUARTERLY, priceQuarterly,
+                SubscriptionPlan.YEARLY, priceYearly);
     }
 
-    public int subscriptionPrice() {
-        return subscriptionPrice;
+    public int price(SubscriptionPlan plan) {
+        return prices.get(plan);
+    }
+
+    public List<SubscriptionPlanResponse> plans() {
+        return Arrays.stream(SubscriptionPlan.values())
+                .map(p -> new SubscriptionPlanResponse(p.id(), p.months(), p.days(), price(p)))
+                .toList();
     }
 
     @Transactional(readOnly = true)
@@ -59,7 +67,7 @@ public class BillingService {
                 .query((rs, row) -> new Account(rs.getInt("free_used"), instant(rs.getTimestamp("subscription_end"))))
                 .optional().orElse(new Account(0, null));
         return new BillingSummaryResponse(freeWebsites, account.freeUsed(), account.active(clock.instant()),
-                account.subscriptionEnd(), subscriptionPrice, subscriptionDays);
+                account.subscriptionEnd(), plans());
     }
 
     /**
@@ -87,7 +95,7 @@ public class BillingService {
         }
         throw new ApiException(ErrorCode.SUBSCRIPTION_REQUIRED,
                 "Jatah " + freeWebsites + " website gratis sudah habis. Berlangganan untuk membuat website lagi.")
-                .withDetails(Map.of("freeLimit", freeWebsites, "subscriptionPrice", subscriptionPrice));
+                .withDetails(Map.of("freeLimit", freeWebsites));
     }
 
     /** Template premium hanya boleh dipakai pembelinya dan provider pemiliknya. */
@@ -121,13 +129,13 @@ public class BillingService {
     public void requireNotLocked(Project project) {
         if (project.isBillingLocked()) {
             throw new ApiException(ErrorCode.SUBSCRIPTION_EXPIRED)
-                    .withDetails(Map.of("freeLimit", freeWebsites, "subscriptionPrice", subscriptionPrice));
+                    .withDetails(Map.of("freeLimit", freeWebsites));
         }
     }
 
     /** Pembayaran langganan lunas: perpanjang dari tanggal habis (atau dari sekarang jika sudah lewat), lalu buka kunci. */
     @Transactional
-    public void extendSubscription(UUID userId) {
+    public void extendSubscription(UUID userId, int days) {
         jdbc.sql("""
                         INSERT INTO billing_accounts (user_id, subscription_end) VALUES (:u, :end)
                         ON CONFLICT (user_id) DO UPDATE
@@ -136,8 +144,8 @@ public class BillingService {
                                updated_at = now()""")
                 .param("u", userId)
                 .param("now", Timestamp.from(clock.instant()))
-                .param("end", Timestamp.from(clock.instant().plus(Duration.ofDays(subscriptionDays))))
-                .param("days", subscriptionDays)
+                .param("end", Timestamp.from(clock.instant().plus(Duration.ofDays(days))))
+                .param("days", days)
                 .update();
         List<UUID> unlocked = jdbc.sql("""
                         UPDATE projects SET billing_locked = false
