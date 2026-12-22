@@ -186,7 +186,7 @@ Pertanyaan terbuka bagian 2 memakai usulan default, kecuali yang ditandai **beda
 |---|---|
 | 1–5, 7 | Sesuai usulan: kuota per akun (`projects.created_by`), langganan lagi menghidupkan website yang dikunci, hapus website tidak mengembalikan jatah gratis (`billing_accounts.free_used`), Rp49.000 / 30 hari, fee 10%, template premium sekali beli untuk semua website. Semua angka bisa diubah lewat `.env` (`SUBSCRIPTION_PRICE`, `SUBSCRIPTION_DAYS`, `PLATFORM_FEE_PERCENT`, `BILLING_FREE_WEBSITES`) |
 | 6 | **Beda:** website yang dikunci dimatikan (`sites.status = offline`, Hosting menampilkan halaman "sedang dinonaktifkan") dan tidak bisa diterbitkan/diaktifkan/dibangun ulang. Editor **tidak** dijadikan hanya-baca: draf tetap bisa diubah, hanya tidak bisa tayang |
-| 8 | **Beda:** belum ada saldo & pencairan. Provider melihat ringkasan penjualan (jumlah, pendapatan bersih setelah fee) yang dihitung langsung dari `payment_orders` lunas. Tabel `provider_ledger` dan endpoint admin `POST /api/admin/payouts/{providerId}` **belum dibuat** |
+| 8 | **Beda:** belum ada saldo & pencairan. Provider melihat ringkasan penjualan (jumlah, pendapatan bersih setelah fee) yang dihitung langsung dari `payment_orders` lunas. Tabel `provider_ledger` dan endpoint admin `POST /api/admin/payouts/{providerId}` **belum dibuat**. Admin melihat pendapatan OrgSpace (langganan + fee) dan total hak provider di `GET /api/admin/revenue` / dashboard **Pendapatan** |
 
 Bedanya dengan bagian 4: tabel `subscriptions` diganti satu baris per user di `billing_accounts` (`free_used`,
 `subscription_end`); website yang dikunci ditandai `projects.billing_locked`. Pengunci berjalan tiap 10 menit

@@ -2606,6 +2606,7 @@ Kenapa begini:
 | `GET` | `/api/payments/{orderCode}` | Pemilik order | Status order |
 | `POST` | `/api/payments/midtrans/notification` | Publik + signature | Webhook Midtrans |
 | `GET` | `/api/providers/me/earnings` | Provider aktif | Jumlah penjualan, kotor, fee, bersih |
+| `GET` | `/api/admin/revenue` | Admin (`is_admin`) | Pendapatan OrgSpace dari order lunas: langganan, penjualan template (kotor, fee, hak provider), total `orgspaceIncome` = langganan + fee. Tampil di dashboard web **Pendapatan** (`/dashboard/revenue`) |
 | `PATCH` | `/api/providers/me/templates/{id}/pricing` | Provider pemilik | `{ premium, price }` |
 
 `GET /api/templates/{id}` kini membawa `premium`, `price`, dan `canUse`; `GET /api/templates/{id}/package` membalas
@@ -2639,6 +2640,8 @@ signature salah/benar/dobel, nominal tidak cocok, bayar tanpa webhook).
 |---|---|
 | Pengaturan → Langganan → Bayar Rp49.000 → GoPay → GoPay Simulator **Pay** → tutup tab | Lulus. App langsung menampilkan "Pembayaran berhasil."; order `paid` (`gopay`), langganan aktif 30 hari, lembar Langganan berubah jadi "Langganan aktif sampai …" |
 | Galeri: template premium berlabel "Premium Rp25.000" → Beli → bayar → kembali | Lulus. Order `paid`, fee Rp2.500 tercatat, `template_purchases` terisi, lalu app langsung mengunduh template dan membuka editor. `GET /providers/me/earnings` = 1 penjualan, bersih Rp22.500 |
+| Fee admin OrgSpace (22 Des): `dummy4` membeli template yang sama (order `OST-RWSNLRW3J57X`, GoPay) | Lulus. Fee Rp2.500 tercatat lagi. `GET /api/admin/revenue` (admin `dummy1`): 2 penjualan, kotor Rp50.000, fee Rp5.000, hak provider Rp45.000, pendapatan OrgSpace Rp54.000 (langganan Rp49.000 + fee). Angka sama dengan earnings provider, dan halaman dashboard **Pendapatan** menampilkannya. Akun non-admin ditolak 403 |
+| Paket premium milik akun lain di HP yang sama | **Bug, sudah diperbaiki.** Paket yang sudah diunduh `dummy3` langsung terbuka di editor untuk `dummy4` tanpa beli, karena cache paket berlaku per HP. Sekarang paket yang ada di HP tetap dicek ke server (`TemplateDownloadViewModel.start`): premium yang belum dibeli menampilkan kartu Beli. Saat offline paket tetap dibuka. Server sudah aman sejak awal: terbit website dari template premium tetap ditolak tanpa pembelian |
 
 Catatan dari uji: Chrome di HP Aris dikunci *Kunci Aplikasi* realme, jadi halaman bayar pertama kali meminta PIN
 privasi HP. Sekali waktu `adb reverse` hilang saat kembali dari browser sehingga app menampilkan "Koneksi internetmu

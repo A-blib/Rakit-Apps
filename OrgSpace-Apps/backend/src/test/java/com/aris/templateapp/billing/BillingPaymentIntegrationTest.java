@@ -187,6 +187,16 @@ class BillingPaymentIntegrationTest {
         mockMvc.perform(get("/api/providers/me/earnings").header(HttpHeaders.AUTHORIZATION, "Bearer " + providerToken))
                 .andExpect(jsonPath("$.sales").value(1))
                 .andExpect(jsonPath("$.netAmount").value(22500));
+        // Fee 10% tercatat sebagai pendapatan OrgSpace; endpoint ini khusus admin.
+        mockMvc.perform(get("/api/admin/revenue").header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
+                .andExpect(status().isForbidden());
+        jdbc.update("UPDATE users SET is_admin = true WHERE id = ?", clientId);
+        mockMvc.perform(get("/api/admin/revenue").header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
+                .andExpect(jsonPath("$.templateSales").value(1))
+                .andExpect(jsonPath("$.templateGross").value(25000))
+                .andExpect(jsonPath("$.platformFee").value(2500))
+                .andExpect(jsonPath("$.providerShare").value(22500))
+                .andExpect(jsonPath("$.orgspaceIncome").value(2500));
         // Sudah dibeli: tidak bisa membuat order kedua.
         mockMvc.perform(post("/api/payments/templates/{id}", templateId).header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
                 .andExpect(status().isConflict());

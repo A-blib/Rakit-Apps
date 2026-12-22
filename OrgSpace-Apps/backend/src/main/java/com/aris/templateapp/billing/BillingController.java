@@ -1,5 +1,6 @@
 package com.aris.templateapp.billing;
 
+import com.aris.templateapp.billing.dto.AdminRevenueResponse;
 import com.aris.templateapp.billing.dto.BillingSummaryResponse;
 import com.aris.templateapp.billing.dto.PaymentOrderResponse;
 import com.aris.templateapp.billing.dto.ProviderEarningsResponse;
@@ -82,6 +83,12 @@ public class BillingController {
         UUID userId = currentUser.id();
         providerAccess.requireActive(userId);
         return payments.earnings(userId);
+    }
+
+    @Operation(summary = "Admin: pendapatan OrgSpace (langganan + fee template premium)")
+    @GetMapping("/admin/revenue")
+    public AdminRevenueResponse revenue() {
+        return payments.revenue();
     }
 
     @Operation(summary = "Jadikan template milik sendiri gratis atau premium")

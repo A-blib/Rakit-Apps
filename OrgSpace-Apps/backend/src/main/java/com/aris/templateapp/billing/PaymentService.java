@@ -1,5 +1,6 @@
 package com.aris.templateapp.billing;
 
+import com.aris.templateapp.billing.dto.AdminRevenueResponse;
 import com.aris.templateapp.billing.dto.PaymentOrderResponse;
 import com.aris.templateapp.billing.dto.ProviderEarningsResponse;
 import com.aris.templateapp.common.exception.ApiException;
@@ -107,6 +108,22 @@ public class PaymentService {
                 .param("p", providerId)
                 .query((rs, row) -> new ProviderEarningsResponse(rs.getLong("sales"), rs.getLong("gross"),
                         rs.getLong("fee"), rs.getLong("gross") - rs.getLong("fee"), feePercent))
+                .single();
+    }
+
+    @Transactional(readOnly = true)
+    public AdminRevenueResponse revenue() {
+        return jdbc.sql("""
+                        SELECT count(*) FILTER (WHERE type = 'subscription') AS subs,
+                               coalesce(sum(amount) FILTER (WHERE type = 'subscription'), 0) AS subs_amount,
+                               count(*) FILTER (WHERE type = 'template') AS sales,
+                               coalesce(sum(amount) FILTER (WHERE type = 'template'), 0) AS gross,
+                               coalesce(sum(platform_fee) FILTER (WHERE type = 'template'), 0) AS fee
+                          FROM payment_orders WHERE status = 'paid'""")
+                .query((rs, row) -> new AdminRevenueResponse(rs.getLong("subs"), rs.getLong("subs_amount"),
+                        rs.getLong("sales"), rs.getLong("gross"), rs.getLong("fee"),
+                        rs.getLong("gross") - rs.getLong("fee"), rs.getLong("subs_amount") + rs.getLong("fee"),
+                        feePercent))
                 .single();
     }
 
