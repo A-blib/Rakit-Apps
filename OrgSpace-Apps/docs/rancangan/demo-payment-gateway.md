@@ -115,13 +115,15 @@ Aplikasi DANA, GoPay, atau m-banking asli **tidak bisa** membayar transaksi sand
 
 1. Di app, tekan **Bayar**. Halaman Snap Midtrans terbuka di browser.
 2. Pilih **QRIS** atau **GoPay**.
-3. **QRIS:** salin URL gambar QR, buka `https://simulator.sandbox.midtrans.com/openapi/qris/index`, tempel URL-nya, lalu klik **Scan QR** dan bayar.
-4. **GoPay di HP:** browser langsung diarahkan ke GoPay Simulator. Bayar dengan PIN uji `123456`.
-5. Kembali ke app. Status order berubah menjadi **Pembayaran berhasil** setelah webhook masuk.
+3. **QRIS:** salin URL gambar QR, buka `https://simulator.sandbox.midtrans.com/v2/qris/index`, tempel URL-nya, lalu bayar.
+4. **GoPay di HP:** browser langsung diarahkan ke GoPay Simulator; ikuti petunjuk di halaman itu. Di laptop, GoPay menampilkan QR yang dibayar lewat simulator QRIS di atas.
+5. Kembali ke app. Status dicek otomatis (app bertanya ke backend, backend bertanya ke Midtrans), jadi webhook tidak wajib saat uji di laptop.
 
 Khusus build **debug**, app menampilkan tombol **"Salin link pembayaran"** supaya link Snap bisa dibuka di browser lain atau dibagikan ke penguji.
 
-> Akun sandbox yang dibuat sebelum 4 November 2024 memakai alamat simulator versi lama (lihat dokumentasi Midtrans).
+> Akun sandbox versi lama (sebelum 4 November 2024) memakai simulator lama: `https://simulator.sandbox.midtrans.com/qris/index`
+> dan `https://simulator.sandbox.midtrans.com/gopay/ui/index`. Sumber: docs.midtrans.com "Testing Payment on Sandbox"
+> (dicek 22 Desember 2026).
 
 ---
 
