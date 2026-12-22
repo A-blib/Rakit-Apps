@@ -71,6 +71,10 @@ const dateTime = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeSty
 const date = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", timeZone: "UTC" });
 
 export const formatNumber = (value: number) => number.format(value);
+export const formatRupiah = (value: number) => `Rp${number.format(value)}`;
+const compact = new Intl.NumberFormat("id-ID", { notation: "compact", maximumFractionDigits: 1 });
+/** Untuk sumbu grafik: "500", "20 rb", "1,5 jt". */
+export const formatCompact = (value: number) => compact.format(value);
 export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
 /** Tanggal "2026-10-12" → "12 Okt". */
 export const formatDay = (isoDate: string) => date.format(new Date(`${isoDate}T00:00:00Z`));
@@ -97,3 +101,25 @@ export const updateImageSrc = (update: PortalUpdate) =>
 const longDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 /** "2026-10-27T..." → "27 Oktober 2026". */
 export const formatDate = (iso: string) => longDate.format(new Date(iso));
+
+const monthShort = new Intl.DateTimeFormat("id-ID", { month: "short", timeZone: "UTC" });
+const monthLong = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric", timeZone: "UTC" });
+const monthDate = (month: string) => new Date(`${month}-01T00:00:00Z`);
+/** "2026-12" → "Des" dan "Desember 2026". */
+export const formatMonthShort = (month: string) => monthShort.format(monthDate(month));
+export const formatMonth = (month: string) => monthLong.format(monthDate(month));
+
+const PAYMENT_TYPE_LABEL: Record<string, string> = {
+  gopay: "GoPay",
+  dana: "DANA",
+  qris: "QRIS",
+  shopeepay: "ShopeePay",
+  ovo: "OVO",
+  bank_transfer: "Transfer bank",
+  echannel: "Mandiri Bill",
+  credit_card: "Kartu kredit",
+  cstore: "Minimarket",
+  lainnya: "Lainnya",
+};
+/** Metode bayar dari Midtrans; nilai yang belum dikenal ditampilkan apa adanya. */
+export const paymentTypeLabel = (type: string | null) => PAYMENT_TYPE_LABEL[type ?? "lainnya"] ?? type ?? "Lainnya";
