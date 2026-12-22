@@ -32,6 +32,7 @@ import com.aris.templateapp.data.model.Workspace;
 import com.aris.templateapp.data.model.WorkspaceRole;
 import com.aris.templateapp.databinding.FragmentWebsiteManageBinding;
 import com.aris.templateapp.databinding.ItemMenuRowBinding;
+import com.aris.templateapp.ui.billing.BillingDialogs;
 import com.aris.templateapp.ui.common.ErrorMessages;
 import com.aris.templateapp.ui.common.StatusBannerView;
 import com.aris.templateapp.ui.creator.ProjectUi;
@@ -143,7 +144,10 @@ public class WebsiteManageFragment extends Fragment {
         });
         viewModel.getFailure().observe(getViewLifecycleOwner(), event -> {
             ApiError error = event.getContentIfNotHandled();
-            if (error != null) {
+            if (error != null && BillingDialogs.SUBSCRIPTION_REQUIRED.equals(error.getCode())) {
+                // Website dikunci karena langganan habis: tawarkan perpanjang, lalu situsnya hidup lagi sendiri.
+                BillingDialogs.askSubscribe(this, error.getMessage());
+            } else if (error != null) {
                 String text = "CONFIRM_NAME_MISMATCH".equals(error.getCode())
                         ? getString(R.string.error_website_name_mismatch)
                         : ErrorMessages.forError(requireContext(), error);

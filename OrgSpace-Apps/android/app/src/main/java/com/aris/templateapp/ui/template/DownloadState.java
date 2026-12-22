@@ -18,7 +18,9 @@ final class DownloadState {
         DOWNLOADING,
         EXTRACTING,
         /** Unduhan/ekstrak gagal; detail tetap tampil dengan tombol Coba lagi. */
-        FAILED
+        FAILED,
+        /** Template premium yang belum dibeli akun ini: tampil tombol Beli. */
+        NEEDS_PURCHASE
     }
 
     final Phase phase;
@@ -56,6 +58,10 @@ final class DownloadState {
 
     static DownloadState extracting(GalleryTemplateDetailDto detail) {
         return new DownloadState(Phase.EXTRACTING, detail, 0, 0, null);
+    }
+
+    static DownloadState needsPurchase(GalleryTemplateDetailDto detail) {
+        return new DownloadState(Phase.NEEDS_PURCHASE, detail, 0, 0, null);
     }
 
     static DownloadState failed(GalleryTemplateDetailDto detail, ApiError error) {

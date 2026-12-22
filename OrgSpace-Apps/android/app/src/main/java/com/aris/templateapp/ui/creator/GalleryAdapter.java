@@ -72,6 +72,10 @@ public class GalleryAdapter extends ListAdapter<GalleryTemplateDto, GalleryAdapt
         Context context = holder.binding.getRoot().getContext();
         String creator = context.getString(R.string.gallery_by_creator, item.creatorName);
         String category = TemplateUi.categoryLabel(item.category);
+        if (item.premium && item.price != null) {
+            category = context.getString(R.string.premium_badge,
+                    com.aris.templateapp.ui.billing.Rupiah.format(item.price)) + " · " + category;
+        }
         String categoryAndDownloads = context.getString(R.string.template_status_with_count, category,
                 context.getString(R.string.gallery_downloads, TemplateUi.count(item.downloads)));
         List<String> tags = CategoryLabels.contentTags(item.contentTags);
@@ -124,7 +128,8 @@ public class GalleryAdapter extends ListAdapter<GalleryTemplateDto, GalleryAdapt
             return Objects.equals(a.name, b.name) && Objects.equals(a.creatorName, b.creatorName)
                     && Objects.equals(a.category, b.category) && a.downloads == b.downloads
                     && Objects.equals(a.contentTags, b.contentTags)
-                    && a.commentsEnabled == b.commentsEnabled && a.commentCount == b.commentCount;
+                    && a.commentsEnabled == b.commentsEnabled && a.commentCount == b.commentCount
+                    && a.premium == b.premium && Objects.equals(a.price, b.price);
         }
     };
 

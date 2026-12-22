@@ -23,6 +23,8 @@ import com.aris.templateapp.data.model.CategoryLabels;
 import com.aris.templateapp.data.remote.dto.GalleryTemplateDetailDto;
 import com.aris.templateapp.data.repository.TemplatePackageRepository;
 import com.aris.templateapp.databinding.FragmentTemplateDownloadBinding;
+import com.aris.templateapp.ui.billing.PaymentSheet;
+import com.aris.templateapp.ui.billing.Rupiah;
 import com.aris.templateapp.ui.common.ErrorMessages;
 import com.aris.templateapp.ui.editor.EditorNav;
 import com.aris.templateapp.ui.provider.TemplateUi;
@@ -80,6 +82,9 @@ public class TemplateDownloadFragment extends Fragment {
                 EditorNav.openNewFromPackage(this, entity.templateId, entity.version, entity.name);
             }
         });
+        // Template premium lunas dibayar: muat ulang detail (sekarang boleh dipakai) lalu unduh.
+        getChildFragmentManager().setFragmentResultListener(PaymentSheet.RESULT_PAID, getViewLifecycleOwner(),
+                (key, result) -> viewModel.retryDetail(isMetered()));
         viewModel.start(args.getString(TemplateNav.ARG_TEMPLATE_ID, ""), isMetered());
     }
 
@@ -104,6 +109,12 @@ public class TemplateDownloadFragment extends Fragment {
         if (state.detail != null) {
             bindDetail(state.detail);
         }
+        if (state.phase == DownloadState.Phase.NEEDS_PURCHASE && state.detail != null) {
+            showPurchase(state.detail);
+            return;
+        }
+        binding.retry.setText(R.string.action_retry);
+        binding.retry.setOnClickListener(v -> viewModel.startDownload());
         boolean failed = state.phase == DownloadState.Phase.FAILED;
         boolean missing = failed && state.error != null
                 && TemplatePackageRepository.PACKAGE_MISSING.equals(state.error.getCode());
@@ -148,6 +159,17 @@ public class TemplateDownloadFragment extends Fragment {
         if (binding.thumbnail.getTag() == null) {
             thumbnailLoader.load(detail.thumbnailUrl, binding.thumbnail, null);
         }
+    }
+
+    private void showPurchase(GalleryTemplateDetailDto detail) {
+        int price = detail.price == null ? 0 : detail.price;
+        binding.progress.setVisibility(View.GONE);
+        binding.progressText.setText(getString(R.string.premium_badge, Rupiah.format(price)));
+        binding.progressBody.setText(R.string.premium_needs_purchase);
+        binding.progressBody.setTextColor(requireContext().getColor(R.color.color_muted));
+        binding.retry.setVisibility(View.VISIBLE);
+        binding.retry.setText(getString(R.string.premium_buy, Rupiah.format(price)));
+        binding.retry.setOnClickListener(v -> PaymentSheet.showTemplate(this, detail.id, detail.name, price));
     }
 
     private void showProgress(long downloaded, long total) {

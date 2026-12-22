@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Langganan & template premium (docs/rancangan/demo-payment-gateway.md). -->
+<resources>
+    <string name="payment_subscription_title">Langganan OrgSpace</string>
+    <string name="payment_subscription_body">Jatah website gratis: %1$d dari %2$d terpakai. Dengan berlangganan, kamu bisa membuat website sebanyak apa pun selama %3$d hari.</string>
+    <string name="payment_subscription_active_body">Langganan aktif sampai %1$s. Jatah website gratis: %2$d dari %3$d terpakai. Perpanjang untuk menambah %4$d hari.</string>
+    <string name="payment_template_title">Beli template premium</string>
+    <string name="payment_template_body">%1$s adalah template premium. Sekali beli, bisa dipakai untuk semua websitemu.</string>
+    <string name="payment_pay">Bayar %1$s</string>
+    <string name="payment_open_again">Buka halaman bayar lagi</string>
+    <string name="payment_try_again">Bayar ulang</string>
+    <string name="payment_done">Selesai</string>
+    <string name="payment_check_status">Cek status pembayaran</string>
+    <string name="payment_copy_link">Salin link pembayaran (debug)</string>
+    <string name="payment_link_copied">Link pembayaran disalin</string>
+    <string name="payment_waiting">Selesaikan pembayaran di halaman Midtrans, lalu kembali ke app. Status dicek otomatis.</string>
+    <string name="payment_still_pending">Pembayaran belum diterima. Kalau sudah bayar, tunggu sebentar lalu cek lagi.</string>
+    <string name="payment_paid">Pembayaran berhasil.</string>
+    <string name="payment_expired">Pembayaran kedaluwarsa atau dibatalkan. Silakan bayar ulang.</string>
+    <string name="payment_no_browser">Tidak ada browser untuk membuka halaman pembayaran.</string>
+
+    <string name="billing_limit_title">Jatah website gratis habis</string>
+    <string name="billing_subscribe">Langganan</string>
+    <string name="settings_subscription">Langganan</string>
+
+    <string name="premium_badge">Premium %1$s</string>
+    <string name="premium_buy">Beli %1$s</string>
+    <string name="premium_needs_purchase">Template premium. Beli dulu untuk mengunduh dan memakainya.</string>
+
+    <string name="pricing_title">Harga template</string>
+    <string name="pricing_premium_switch">Template premium (berbayar)</string>
+    <string name="pricing_price_hint">Harga (Rp)</string>
+    <string name="pricing_save">Simpan harga</string>
+    <string name="pricing_saved">Harga template disimpan</string>
+    <string name="pricing_invalid">Isi harga antara Rp1.000 dan Rp10.000.000</string>
+    <string name="earnings_summary">Penjualan template premium: %1$d · Pendapatan bersih %2$s (setelah fee OrgSpace %3$d%%)</string>
+</resources>

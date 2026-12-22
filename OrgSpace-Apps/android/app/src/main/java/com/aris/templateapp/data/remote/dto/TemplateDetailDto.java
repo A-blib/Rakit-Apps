@@ -19,6 +19,9 @@ public class TemplateDetailDto {
     public CheckDto latestCheck;
     public boolean commentsEnabled = true;
     public long commentCount;
+    /** Template premium; price rupiah (null jika gratis). */
+    public boolean premium;
+    public Integer price;
 
     public static class CheckDto {
         public int version;

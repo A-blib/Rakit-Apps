@@ -172,6 +172,66 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- Template gratis/premium dan ringkasan penjualan (docs/rancangan/demo-payment-gateway.md). -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_4">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/pricing_title"
+                            android:textAppearance="@style/TextAppearance.App.Title" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/premium_switch"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:text="@string/pricing_premium_switch" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/price_layout"
+                            style="@style/Widget.App.TextInputLayout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:hint="@string/pricing_price_hint">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/price_input"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="number"
+                                android:maxLength="8" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <Button
+                            android:id="@+id/save_price_button"
+                            style="@style/Widget.App.Button.Outlined"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_3"
+                            android:text="@string/pricing_save" />
+
+                        <TextView
+                            android:id="@+id/earnings"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_3"
+                            android:textAppearance="@style/TextAppearance.App.BodySmall"
+                            android:textColor="?attr/color_muted"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- Aksi Upload: "Upload file perbaikan" (tidak lolos) atau "Lanjutkan draft" (draft). -->
                 <Button
                     android:id="@+id/upload_action_button"

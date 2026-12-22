@@ -1,5 +1,6 @@
 package com.aris.templateapp.ui.provider;
 
+import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -11,6 +12,9 @@ import com.aris.templateapp.data.model.ApiError;
 import com.aris.templateapp.data.remote.dto.CommentSettingsDto;
 import com.aris.templateapp.data.remote.dto.TemplateDetailDto;
 import com.aris.templateapp.data.remote.dto.DraftDto;
+import com.aris.templateapp.data.remote.dto.ProviderEarningsDto;
+import com.aris.templateapp.data.remote.dto.TemplatePricingDto;
+import com.aris.templateapp.data.repository.BillingRepository;
 import com.aris.templateapp.data.repository.ProviderRepository;
 import com.aris.templateapp.data.repository.TemplateCommentRepository;
 import com.aris.templateapp.data.repository.UploadRepository;
@@ -26,7 +30,10 @@ public class TemplateDetailViewModel extends ViewModel {
     private final ProviderRepository repository;
     private final UploadRepository uploadRepository;
     private final TemplateCommentRepository commentRepository;
+    private final BillingRepository billingRepository;
     private final AppExecutors executors;
+    private final MutableLiveData<ProviderEarningsDto> earnings = new MutableLiveData<>();
+    private final MutableLiveData<Event<Resource<TemplatePricingDto>>> pricingSaved = new MutableLiveData<>();
     private final MutableLiveData<Resource<TemplateDetailDto>> detail = new MutableLiveData<>();
     private final MutableLiveData<Event<ApiError>> settingsError = new MutableLiveData<>();
     private final MutableLiveData<Event<Boolean>> settingsUpdated = new MutableLiveData<>();
@@ -34,10 +41,12 @@ public class TemplateDetailViewModel extends ViewModel {
 
     @Inject
     public TemplateDetailViewModel(ProviderRepository repository, UploadRepository uploadRepository,
-                                   TemplateCommentRepository commentRepository, AppExecutors executors) {
+                                   TemplateCommentRepository commentRepository, BillingRepository billingRepository,
+                                   AppExecutors executors) {
         this.repository = repository;
         this.uploadRepository = uploadRepository;
         this.commentRepository = commentRepository;
+        this.billingRepository = billingRepository;
         this.executors = executors;
     }
 
@@ -51,6 +60,31 @@ public class TemplateDetailViewModel extends ViewModel {
 
     public LiveData<Event<Boolean>> getSettingsUpdated() {
         return settingsUpdated;
+    }
+
+    /** Ringkasan penjualan semua template premium milik provider. */
+    public LiveData<ProviderEarningsDto> getEarnings() {
+        return earnings;
+    }
+
+    public LiveData<Event<Resource<TemplatePricingDto>>> getPricingSaved() {
+        return pricingSaved;
+    }
+
+    /** @param price rupiah; diabaikan server jika gratis */
+    public void savePricing(boolean premium, @Nullable Integer price) {
+        String id = templateId;
+        executors.networkIO().execute(() -> {
+            Resource<TemplatePricingDto> res = billingRepository.updatePricing(id, premium, premium ? price : null);
+            executors.mainThread().execute(() -> {
+                Resource<TemplateDetailDto> current = detail.getValue();
+                if (res.getData() != null && current != null && current.getData() != null) {
+                    current.getData().premium = res.getData().premium;
+                    current.getData().price = res.getData().price;
+                }
+                pricingSaved.setValue(new Event<>(res));
+            });
+        });
     }
 
     public void setCommentsEnabled(boolean enabled) {
@@ -113,6 +147,12 @@ public class TemplateDetailViewModel extends ViewModel {
     public void load() {
         detail.setValue(Resource.loading());
         String id = templateId;
-        executors.networkIO().execute(() -> detail.postValue(repository.template(id)));
+        executors.networkIO().execute(() -> {
+            detail.postValue(repository.template(id));
+            Resource<ProviderEarningsDto> sales = billingRepository.earnings();
+            if (sales.getData() != null) {
+                earnings.postValue(sales.getData());
+            }
+        });
     }
 }

@@ -84,6 +84,8 @@ public class TemplateDownloadViewModel extends ViewModel {
         GalleryTemplateDetailDto detail = result.getData();
         if (result.getStatus() != Resource.Status.SUCCESS || detail == null) {
             state.postValue(DownloadState.detailError(result.getError()));
+        } else if (detail.premium && !detail.canUse) {
+            state.postValue(DownloadState.needsPurchase(detail));
         } else if (detail.packageSizeBytes == null) {
             state.postValue(DownloadState.failed(detail, ApiError.of(TemplatePackageRepository.PACKAGE_MISSING)));
         } else if (metered && detail.packageSizeBytes > MOBILE_CONFIRM_BYTES) {

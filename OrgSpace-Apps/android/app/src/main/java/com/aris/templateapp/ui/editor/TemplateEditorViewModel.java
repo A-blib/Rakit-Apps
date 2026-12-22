@@ -704,27 +704,32 @@ public class TemplateEditorViewModel extends ViewModel {
         public final DirectPublishResponseDto result;
         @Nullable
         public final String errorMessage;
+        /** Kode error server, mis. SUBSCRIPTION_REQUIRED (jatah website gratis habis). */
+        @Nullable
+        public final String errorCode;
 
-        private PublishState(PublishPhase phase, @Nullable DirectPublishResponseDto result, @Nullable String errorMessage) {
+        private PublishState(PublishPhase phase, @Nullable DirectPublishResponseDto result, @Nullable String errorMessage,
+                             @Nullable String errorCode) {
             this.phase = phase;
             this.result = result;
             this.errorMessage = errorMessage;
+            this.errorCode = errorCode;
         }
 
         public static PublishState idle() {
-            return new PublishState(PublishPhase.IDLE, null, null);
+            return new PublishState(PublishPhase.IDLE, null, null, null);
         }
 
         public static PublishState publishing() {
-            return new PublishState(PublishPhase.PUBLISHING, null, null);
+            return new PublishState(PublishPhase.PUBLISHING, null, null, null);
         }
 
         public static PublishState success(DirectPublishResponseDto res) {
-            return new PublishState(PublishPhase.SUCCESS, res, null);
+            return new PublishState(PublishPhase.SUCCESS, res, null, null);
         }
 
-        public static PublishState failed(String error) {
-            return new PublishState(PublishPhase.FAILED, null, error);
+        public static PublishState failed(String error, @Nullable String code) {
+            return new PublishState(PublishPhase.FAILED, null, error, code);
         }
     }
 
@@ -849,7 +854,7 @@ public class TemplateEditorViewModel extends ViewModel {
             } else {
                 String errorMsg = res.getError() != null && res.getError().getMessage() != null
                         ? res.getError().getMessage() : "Gagal menerbitkan website ke server.";
-                publish.postValue(PublishState.failed(errorMsg));
+                publish.postValue(PublishState.failed(errorMsg, res.getError() != null ? res.getError().getCode() : null));
             }
         });
     }

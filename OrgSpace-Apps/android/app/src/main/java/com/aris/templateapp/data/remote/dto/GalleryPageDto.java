@@ -23,5 +23,8 @@ public class GalleryPageDto {
         public List<String> contentTags;
         public boolean commentsEnabled = true;
         public long commentCount;
+        /** Template premium; price rupiah (null jika gratis). */
+        public boolean premium;
+        public Integer price;
     }
 }
