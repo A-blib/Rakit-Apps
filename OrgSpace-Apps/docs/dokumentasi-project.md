@@ -2639,7 +2639,8 @@ situs yang sudah pernah terbit.
 
 **Mencoba di laptop:** isi `MIDTRANS_SERVER_KEY` (Server Key dari dashboard.sandbox.midtrans.com → Settings → Access
 Keys) di `.env` root, lalu `docker compose up -d`. Kosong = tombol Bayar menjawab "Pembayaran belum disiapkan". Cara
-bayar di simulator: rancangan bagian 7. Test: `BillingPaymentIntegrationTest` (jatah 3 gratis, pengunci, webhook
+bayar di simulator: rancangan bagian 7. Key Midtrans, jatah gratis, harga paket, dan fee diteruskan dari `.env` root ke
+backend oleh `docker-compose.yml` dan `docker-compose.prod.yml`. Test: `BillingPaymentIntegrationTest` (jatah 3 gratis, pengunci, webhook
 signature salah/benar/dobel, nominal tidak cocok, bayar tanpa webhook).
 
 **Uji di HP (22 Desember 2026, akun Midtrans Sandbox sungguhan, realme RMX3151):**
