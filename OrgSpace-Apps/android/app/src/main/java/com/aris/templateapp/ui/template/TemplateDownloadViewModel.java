@@ -66,8 +66,16 @@ public class TemplateDownloadViewModel extends ViewModel {
         executors.diskIO().execute(() -> {
             TemplatePackageEntity installed = repository.installed(templateId);
             if (installed != null) {
-                repository.markUsed(installed);
-                openEditor.postValue(new Event<>(installed));
+                // Paket di HP bisa hasil unduhan akun lain di HP yang sama: template premium tetap dicek ke server.
+                // shortcut: saat offline (detail gagal) paket tetap dibuka; simpan pemilik paket jika perlu lebih ketat.
+                Resource<GalleryTemplateDetailDto> result = repository.detail(templateId);
+                GalleryTemplateDetailDto detail = result.getData();
+                if (result.getStatus() == Resource.Status.SUCCESS && detail != null && detail.premium && !detail.canUse) {
+                    state.postValue(DownloadState.needsPurchase(detail));
+                } else {
+                    repository.markUsed(installed);
+                    openEditor.postValue(new Event<>(installed));
+                }
             } else {
                 loadDetail(metered);
             }
