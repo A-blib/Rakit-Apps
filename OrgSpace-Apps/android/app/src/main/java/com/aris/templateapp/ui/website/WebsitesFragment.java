@@ -32,6 +32,7 @@ import com.aris.templateapp.data.model.WebsiteQuery;
 import com.aris.templateapp.data.model.Workspace;
 import com.aris.templateapp.data.model.WorkspaceRole;
 import com.aris.templateapp.databinding.FragmentWebsitesBinding;
+import com.aris.templateapp.ui.billing.BillingDialogs;
 import com.aris.templateapp.ui.common.ErrorMessages;
 import com.aris.templateapp.ui.common.StatusBannerView;
 import com.aris.templateapp.ui.creator.CreatorDashboardFragment;
@@ -89,6 +90,11 @@ public class WebsitesFragment extends Fragment {
         adapter = new WebsiteAdapter(thumbnailLoader, new WebsiteAdapter.Listener() {
             @Override
             public void onOpen(Website website) {
+                if (website.billingLocked) {
+                    // Dialog di dashboard: setelah lunas, dashboard memuat ulang daftar ini (website hidup lagi).
+                    BillingDialogs.askSubscribe(requireParentFragment(), BillingDialogs.SUBSCRIPTION_EXPIRED);
+                    return;
+                }
                 NavHostFragment.findNavController(WebsitesFragment.this)
                         .navigate(R.id.websiteManageFragment, WebsiteArgs.of(website));
             }

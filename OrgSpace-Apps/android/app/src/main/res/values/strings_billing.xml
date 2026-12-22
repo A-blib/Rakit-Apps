@@ -30,12 +30,17 @@
     <string name="billing_subscribe_now">Langganan sekarang</string>
     <string name="billing_renew_now">Perpanjang sekarang</string>
     <string name="billing_later">Nanti dulu</string>
+    <!-- Pop-up saat app dibuka dan langganan sudah habis (ExpiredReminder). -->
+    <string name="billing_ended_title">Yah, langgananmu udah habis nih</string>
+    <string name="billing_ended_body">Website yang kamu bikin selama langganan lagi istirahat dulu. Lanjut langganan lagi yuk, biar semuanya online lagi!</string>
+    <string name="billing_ended_button">Lanjut langganan</string>
     <string name="settings_subscription">Langganan</string>
 
     <!-- Layar Langganan (dialog_subscription): pilih paket 1 bulan / 3 bulan / 1 tahun. -->
     <string name="subscription_title">Langganan</string>
     <string name="subscription_headline">Bikin website tanpa batas</string>
     <string name="subscription_status_free">Jatah website gratis: %1$d dari %2$d terpakai</string>
+    <string name="subscription_status_ended">Langganan berakhir %1$s</string>
     <string name="subscription_status_active">Langganan aktif sampai %1$s</string>
     <string name="subscription_benefit_unlimited">Website baru sebanyak yang kamu mau</string>
     <string name="subscription_benefit_online">Website-mu tetap online selama berlangganan</string>

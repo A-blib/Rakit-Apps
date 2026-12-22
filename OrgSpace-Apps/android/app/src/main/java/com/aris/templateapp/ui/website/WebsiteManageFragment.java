@@ -173,7 +173,7 @@ public class WebsiteManageFragment extends Fragment {
         binding.toolbar.setTitle(website.name);
         binding.toolbar.getMenu().findItem(R.id.action_delete).setVisible(isOwner());
         binding.name.setText(website.name);
-        WebsiteUi.bindStatusBadge(binding.statusBadge, website.status);
+        WebsiteUi.bindStatusBadge(binding.statusBadge, website);
         String address = WebsiteUi.shortAddress(website.siteUrl);
         boolean hasUrl = WebsiteUi.canOpenWebsite(website);
         binding.address.setText(address == null ? getString(R.string.website_not_published) : address);

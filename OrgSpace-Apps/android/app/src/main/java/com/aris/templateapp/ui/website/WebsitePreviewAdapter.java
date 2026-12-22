@@ -52,6 +52,8 @@ public class WebsitePreviewAdapter extends ListAdapter<Website, WebsitePreviewAd
         // Huruf depan nama tampil selama website belum punya thumbnail (thumbnail menutupinya).
         holder.binding.initial.setText(AppBarAccount.initialOf(website.name));
         holder.binding.status.setText(WebsiteUi.compactStatus(holder.itemView.getContext(), website));
+        // Terkunci karena langganan habis: redup seperti di tab Website (WebsiteAdapter).
+        holder.binding.thumbnailFrame.setAlpha(website.billingLocked ? 0.4f : 1f);
         holder.binding.thumbnail.setImageDrawable(null);
         thumbnailLoader.load(website.thumbnailUrl, holder.binding.thumbnail, null);
         holder.itemView.setOnClickListener(v -> onClick.accept(website));

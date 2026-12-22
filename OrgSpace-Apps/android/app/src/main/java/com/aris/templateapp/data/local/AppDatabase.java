@@ -10,12 +10,12 @@ import androidx.room.TypeConverters;
  * riwayat strukturnya tersimpan di {@code app/schemas/}.
  */
 @Database(entities = {ProjectEntity.class, TemplatePackageEntity.class, PendingEventEntity.class,
-        WebsiteEntity.class}, version = 4,
+        WebsiteEntity.class}, version = 5,
         // Versi 2 (editor template mode), 3 (cache tab Website), dan 4 (projects.server_project_id) hanya menambah
         // tabel dan kolom yang boleh kosong, jadi Room bisa membuat migrasinya sendiri dari riwayat di app/schemas/.
-        // Data project lama tetap utuh.
+        // Versi 5 menambah websites.billing_locked (bawaan 0). Data project lama tetap utuh.
         autoMigrations = {@AutoMigration(from = 1, to = 2), @AutoMigration(from = 2, to = 3),
-                @AutoMigration(from = 3, to = 4)})
+                @AutoMigration(from = 3, to = 4), @AutoMigration(from = 4, to = 5)})
 @TypeConverters(Converters.class)
 public abstract class AppDatabase extends RoomDatabase {
 

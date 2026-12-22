@@ -58,11 +58,16 @@ public class WebsiteAdapter extends ListAdapter<Website, WebsiteAdapter.Holder> 
         b.name.setText(website.name);
         // Huruf depan nama tampil di kotak thumbnail selama website belum punya thumbnail (thumbnail menutupinya).
         b.initial.setText(AppBarAccount.initialOf(website.name));
-        WebsiteUi.bindStatusIcon(b.statusIcon, website.status);
+        WebsiteUi.bindStatusIcon(b.statusIcon, website);
         b.meta.setText(b.getRoot().getContext().getString(R.string.website_row_meta,
-                b.getRoot().getContext().getString(WebsiteUi.statusLabel(website.status)),
+                b.getRoot().getContext().getString(WebsiteUi.statusLabel(website)),
                 WebsiteUi.updatedLine(b.getRoot().getContext(), website)));
         b.changed.setVisibility(website.isOnlineWithChanges() ? View.VISIBLE : View.GONE);
+        // Redup = tidak bisa dipakai sampai langganan diperpanjang (tap membuka pop-up perpanjang). Bukan alpha akar
+        // item: animator RecyclerView mengembalikannya ke 1. Menu tetap terang (hapus/ganti nama tetap boleh).
+        float alpha = website.billingLocked ? 0.4f : 1f;
+        b.thumbnailFrame.setAlpha(alpha);
+        b.name.setAlpha(alpha);
 
         boolean locked = website.lockedByName != null;
         b.lock.setVisibility(locked ? View.VISIBLE : View.GONE);

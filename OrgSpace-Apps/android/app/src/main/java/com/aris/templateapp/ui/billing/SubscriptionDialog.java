@@ -114,11 +114,12 @@ public class SubscriptionDialog extends DialogFragment {
     }
 
     private void bind(BillingSummaryDto data) {
-        if (data.subscriptionActive && data.subscriptionEnd != null) {
+        if (data.subscriptionEnd != null) {
             String end = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
                     .withLocale(Locale.forLanguageTag("id-ID"))
                     .format(Instant.parse(data.subscriptionEnd).atZone(ZoneId.systemDefault()));
-            binding.status.setText(getString(R.string.subscription_status_active, end));
+            binding.status.setText(getString(data.subscriptionActive
+                    ? R.string.subscription_status_active : R.string.subscription_status_ended, end));
         } else {
             binding.status.setText(getString(R.string.subscription_status_free,
                     Math.min(data.freeUsed, data.freeLimit), data.freeLimit));

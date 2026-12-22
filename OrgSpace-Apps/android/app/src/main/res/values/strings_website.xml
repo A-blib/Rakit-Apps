@@ -22,6 +22,8 @@
     <string name="website_status_draft">Draft</string>
     <string name="website_status_online">Online</string>
     <string name="website_status_offline">Dimatikan</string>
+    <!-- Langganan pembuatnya habis (projects.billing_locked); hidup lagi setelah langganan diperpanjang. -->
+    <string name="website_status_billing_locked">Terkunci</string>
     <string name="website_status_suspended">Ditangguhkan</string>
     <string name="website_changed">Ada perubahan belum diterbitkan</string>
     <!-- Versi pendek untuk baris tab Website (satu baris di layar 360dp). -->
