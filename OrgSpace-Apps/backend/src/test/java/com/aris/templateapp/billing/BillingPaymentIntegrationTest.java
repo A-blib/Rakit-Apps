@@ -195,7 +195,19 @@ class BillingPaymentIntegrationTest {
                 .andExpect(jsonPath("$.canUse").value(true));
         mockMvc.perform(get("/api/providers/me/earnings").header(HttpHeaders.AUTHORIZATION, "Bearer " + providerToken))
                 .andExpect(jsonPath("$.sales").value(1))
-                .andExpect(jsonPath("$.netAmount").value(22500));
+                .andExpect(jsonPath("$.netAmount").value(22500))
+                .andExpect(jsonPath("$.months.length()").value(6))
+                .andExpect(jsonPath("$.months[5].netAmount").value(22500))
+                .andExpect(jsonPath("$.templates.length()").value(1))
+                .andExpect(jsonPath("$.templates[0].id").value(templateId.toString()))
+                .andExpect(jsonPath("$.templates[0].sales").value(1))
+                .andExpect(jsonPath("$.templates[0].netAmount").value(22500));
+        // Penjualan bulan lalu tetap masuk total, tetapi bukan "bulan ini".
+        jdbc.update("UPDATE payment_orders SET paid_at = now() - interval '1 month' WHERE order_code = ?", code);
+        mockMvc.perform(get("/api/providers/me/earnings").header(HttpHeaders.AUTHORIZATION, "Bearer " + providerToken))
+                .andExpect(jsonPath("$.netAmount").value(22500))
+                .andExpect(jsonPath("$.months[4].netAmount").value(22500))
+                .andExpect(jsonPath("$.months[5].netAmount").value(0));
         // Fee 10% tercatat sebagai pendapatan OrgSpace; endpoint ini khusus admin.
         mockMvc.perform(get("/api/admin/revenue").header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
                 .andExpect(status().isForbidden());
@@ -205,7 +217,28 @@ class BillingPaymentIntegrationTest {
                 .andExpect(jsonPath("$.templateGross").value(25000))
                 .andExpect(jsonPath("$.platformFee").value(2500))
                 .andExpect(jsonPath("$.providerShare").value(22500))
-                .andExpect(jsonPath("$.orgspaceIncome").value(2500));
+                .andExpect(jsonPath("$.orgspaceIncome").value(2500))
+                .andExpect(jsonPath("$.activeSubscribers").value(0))
+                .andExpect(jsonPath("$.months.length()").value(12))
+                // paid_at digeser ke bulan lalu di atas.
+                .andExpect(jsonPath("$.months[10].platformFee").value(2500))
+                .andExpect(jsonPath("$.months[11].platformFee").value(0))
+                .andExpect(jsonPath("$.plans.length()").value(0))
+                .andExpect(jsonPath("$.paymentMethods[0].name").value("qris"))
+                .andExpect(jsonPath("$.topTemplates[0].name").value("Template Premium"))
+                .andExpect(jsonPath("$.topTemplates[0].gross").value(25000))
+                .andExpect(jsonPath("$.recentPayments[0].userName").value("Client"))
+                .andExpect(jsonPath("$.recentPayments[0].income").value(2500));
+        billing.extendSubscription(clientId, 30);
+        jdbc.update("INSERT INTO payment_orders (order_code, user_id, type, amount, status, subscription_days, paid_at) "
+                + "VALUES ('OSS-TEST', ?, 'subscription', 600000, 'paid', 365, now())", clientId);
+        mockMvc.perform(get("/api/admin/revenue").header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
+                .andExpect(jsonPath("$.orgspaceIncome").value(602500))
+                .andExpect(jsonPath("$.activeSubscribers").value(1))
+                .andExpect(jsonPath("$.months[11].subscriptionAmount").value(600000))
+                .andExpect(jsonPath("$.plans[0].name").value("1 tahun"))
+                .andExpect(jsonPath("$.recentPayments[0].item").value("1 tahun"))
+                .andExpect(jsonPath("$.recentPayments[0].income").value(600000));
         // Sudah dibeli: tidak bisa membuat order kedua.
         mockMvc.perform(post("/api/payments/templates/{id}", templateId).header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
                 .andExpect(status().isConflict());

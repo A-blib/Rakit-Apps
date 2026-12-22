@@ -41,6 +41,7 @@ public class BillingController {
 
     private final BillingService billing;
     private final PaymentService payments;
+    private final AdminRevenueQueries adminRevenue;
     private final ProviderAccess providerAccess;
     private final CurrentUser currentUser;
     private final JdbcClient jdbc;
@@ -93,7 +94,7 @@ public class BillingController {
     @Operation(summary = "Admin: pendapatan OrgSpace (langganan + fee template premium)")
     @GetMapping("/admin/revenue")
     public AdminRevenueResponse revenue() {
-        return payments.revenue();
+        return adminRevenue.revenue();
     }
 
     @Operation(summary = "Jadikan template milik sendiri gratis atau premium")

@@ -970,13 +970,14 @@ ProviderDashboardFragment  (shell: app bar + ViewPager2 + bottom navigation, ada
  ├─ ProviderHomeFragment       tab Beranda          ┐
  ├─ ProviderUploadFragment     tab Upload (segera)  │ Fragment ANAK = halaman ViewPager2 (ProviderTabsAdapter),
  ├─ ProviderTemplatesFragment  tab Template Anda    │ bisa digeser ke samping atau dipilih lewat bottom navigation
+ ├─ EarningsFragment           tab Pendapatan       │
  └─ ProviderProfileFragment    tab Profil           ┘
 
 Dibuka DI ATAS shell lewat ProviderNav (tujuan di nav_graph, tombol kembali → tab yang sama):
  templateDetailFragment · guideFragment · providerProfileEditFragment · settingsFragment · linkedMethodsFragment
 ```
 
-**Tab bisa digeser ke samping (permintaan Aris, di luar rancangan).** Tab adalah halaman **ViewPager2** (`ProviderTabsAdapter`, sebuah `FragmentStateAdapter`). `OnPageChangeCallback` menyalakan tab yang sesuai di bottom navigation, dan memilih tab di bottom navigation memanggil `setCurrentItem`. `offscreenPageLimit = 3` membuat keempat tab tetap hidup, jadi isi dan posisi scroll tiap tab tetap utuh. Karena semua tab hidup bersamaan, "tab ini baru dibuka" ditandai oleh **`onResume`**: ViewPager2 hanya membuat halaman yang tampil berstatus RESUMED, sedangkan halaman lain cukup STARTED.
+**Tab bisa digeser ke samping (permintaan Aris, di luar rancangan).** Tab adalah halaman **ViewPager2** (`ProviderTabsAdapter`, sebuah `FragmentStateAdapter`). `OnPageChangeCallback` menyalakan tab yang sesuai di bottom navigation, dan memilih tab di bottom navigation memanggil `setCurrentItem`. `offscreenPageLimit` (diatur `DashboardPager`) membuat semua tab tetap hidup, jadi isi dan posisi scroll tiap tab tetap utuh. Karena semua tab hidup bersamaan, "tab ini baru dibuka" ditandai oleh **`onResume`**: ViewPager2 hanya membuat halaman yang tampil berstatus RESUMED, sedangkan halaman lain cukup STARTED.
 
 **Geseran yang berebut arah:**
 - Grafik memegang geseran sejak jari menempel. Geser mendatar = memilih titik (bukan pindah tab); begitu geseran ternyata tegak, grafik melepasnya ke ScrollView.
@@ -2608,7 +2609,7 @@ Kenapa begini:
 | `POST` | `/api/payments/templates/{id}` | Login | Order template premium (409 jika gratis / sudah dibeli / milik sendiri) |
 | `GET` | `/api/payments/{orderCode}` | Pemilik order | Status order |
 | `POST` | `/api/payments/midtrans/notification` | Publik + signature | Webhook Midtrans |
-| `GET` | `/api/providers/me/earnings` | Provider aktif | Jumlah penjualan, kotor, fee, bersih |
+| `GET` | `/api/providers/me/earnings` | Provider aktif | Jumlah penjualan, kotor, fee, bersih, bersih per bulan selama 6 bulan terakhir (`months`), dan rincian per template (`templates`) |
 | `GET` | `/api/admin/revenue` | Admin (`is_admin`) | Pendapatan OrgSpace dari order lunas: langganan, penjualan template (kotor, fee, hak provider), total `orgspaceIncome` = langganan + fee. Tampil di dashboard web **Pendapatan** (`/dashboard/revenue`) |
 | `PATCH` | `/api/providers/me/templates/{id}/pricing` | Provider pemilik | `{ premium, price }` |
 
@@ -2635,6 +2636,7 @@ situs yang sudah pernah terbit.
 | Pengingat langganan habis | Setiap kali app dibuka (proses baru), dashboard mengecek `/billing/me` sekali per akun. Kalau akun pernah berlangganan dan masa aktifnya sudah lewat, muncul pop-up robot "Yah, langgananmu udah habis nih" + "Website yang kamu bikin selama langganan lagi istirahat dulu. Lanjut langganan lagi yuk…", tombol **Lanjut langganan** (membuka layar Langganan) / **Nanti dulu**. Layar Langganan menulis "Langganan berakhir {tanggal}" untuk akun seperti ini | `ui/billing/ExpiredReminder`, `BillingDialogs.remindEnded`, `CreatorDashboardFragment` |
 | Website terkunci | Di tab Website dan kartu "Lanjutkan" Beranda: thumbnail dan nama diredupkan, status "Terkunci" dengan ikon gembok. Tap kartu → pop-up "langgananmu sudah berakhir" → layar Langganan (menu ⋮ tetap bisa dipakai, mis. hapus). Setelah lunas, dashboard memuat ulang daftar website dan Beranda, jadi kartunya langsung kembali Online. Cache Room naik ke versi 5 (`websites.billing_locked`, auto-migration) | `WebsiteAdapter`, `WebsitePreviewAdapter`, `WebsiteUi`, `WebsitesFragment`, `CreatorHomeFragment`, `AppDatabase` |
 | Galeri & unduh template | Label "Premium Rp…"; template premium yang belum dibeli menampilkan tombol **Beli** alih-alih mengunduh | `GalleryAdapter`, `TemplateDownloadFragment`, `DownloadState.NEEDS_PURCHASE` |
+| Tab **Pendapatan** provider | Tab ke-4 di bottom navigation provider: total bersih, bulan ini, grafik pendapatan bersih 6 bulan terakhir (`AreaChartView` dengan format rupiah, ketuk titik untuk nominalnya), penjualan kotor, fee OrgSpace, dan rincian per template premium (termasuk yang belum terjual; tap → detail template) | `ui/provider/EarningsFragment`, `EarningsViewModel`, `fragment_earnings.xml` |
 | Detail template provider | Saklar **Template premium** + harga + Simpan; ringkasan penjualan & pendapatan bersih | `TemplateDetailFragment`, `fragment_template_detail.xml` |
 
 **Mencoba di laptop:** isi `MIDTRANS_SERVER_KEY` (Server Key dari dashboard.sandbox.midtrans.com → Settings → Access
@@ -2666,6 +2668,18 @@ karena status selalu ditanyakan ulang ke Midtrans). Webhook tidak dipakai saat u
 provider belum dicoba di HP (sudah tercakup integration test). Pop-up jatah habis sudah dicoba di HP dengan akun
 `dummy4` (3 website gratis, tanpa langganan): terbit website ke-4 ditolak, pop-up robot muncul, dan tombol
 Langganan membuka lembar bayar.
+
+### Dashboard admin web: pantau pendapatan & tiga tema (22 Desember 2026)
+
+- **Pendapatan** (`/dashboard/revenue`): total bersih, bulan ini, pelanggan aktif, hak provider, grafik batang 12 bulan
+  (langganan + fee template), paket langganan, metode pembayaran, 5 template terlaris, dan 10 pembayaran terbaru.
+  Datanya dari `GET /api/admin/revenue` (`AdminRevenueQueries`). Ringkasan (`/dashboard`) memuat grafik yang sama.
+- **Tema** (`/dashboard/settings`): Terang, Gelap biru, Gelap monokrom, dengan palet yang sama seperti app. Paletnya di
+  `src/app/dashboard/(panel)/panel.css` dan hanya berlaku di dalam `[data-panel]`, jadi landing page tidak ikut berubah.
+  Kalau palet app berubah, ubah juga file itu. Terang/gelap disimpan di localStorage `orgspace_theme` (dipakai bersama
+  halaman publik); gaya gelapnya di cookie `orgspace_dark_style` supaya server langsung merender warna yang benar.
+- Kartu status infrastruktur di Ringkasan dihapus karena isinya teks tetap, bukan hasil pengecekan. Status asli ada di
+  `/dashboard/system`.
 
 ## 33ah. Splash tanpa lambang + ikon di menu ⋮ (21 Desember 2026)
 
