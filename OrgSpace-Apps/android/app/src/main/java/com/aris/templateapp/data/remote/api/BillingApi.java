@@ -5,6 +5,8 @@ import com.aris.templateapp.data.remote.dto.PaymentOrderDto;
 import com.aris.templateapp.data.remote.dto.ProviderEarningsDto;
 import com.aris.templateapp.data.remote.dto.TemplatePricingDto;
 
+import java.util.Map;
+
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
@@ -18,8 +20,9 @@ public interface BillingApi {
     @GET("billing/me")
     Call<BillingSummaryDto> summary();
 
+    /** Body {"plan": "monthly" | "quarterly" | "yearly"}. */
     @POST("payments/subscription")
-    Call<PaymentOrderDto> subscribe();
+    Call<PaymentOrderDto> subscribe(@Body Map<String, String> body);
 
     @POST("payments/templates/{id}")
     Call<PaymentOrderDto> buyTemplate(@Path("id") String templateId);

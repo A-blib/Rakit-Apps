@@ -137,7 +137,9 @@ MIDTRANS_SERVER_KEY=SB-Mid-server-xxxxxxxx   # dari dashboard sandbox Midtrans
 MIDTRANS_CLIENT_KEY=SB-Mid-client-xxxxxxxx
 MIDTRANS_IS_PRODUCTION=false
 PLATFORM_FEE_PERCENT=10
-SUBSCRIPTION_PRICE=49000
+SUBSCRIPTION_PRICE_MONTHLY=75000
+SUBSCRIPTION_PRICE_QUARTERLY=350000
+SUBSCRIPTION_PRICE_YEARLY=600000
 ```
 
 Webhook butuh alamat publik, karena backend hanya ada di `localhost:8080`:
@@ -184,7 +186,7 @@ Pertanyaan terbuka bagian 2 memakai usulan default, kecuali yang ditandai **beda
 
 | # | Hasil |
 |---|---|
-| 1–5, 7 | Sesuai usulan: kuota per akun (`projects.created_by`), langganan lagi menghidupkan website yang dikunci, hapus website tidak mengembalikan jatah gratis (`billing_accounts.free_used`), Rp49.000 / 30 hari, fee 10%, template premium sekali beli untuk semua website. Semua angka bisa diubah lewat `.env` (`SUBSCRIPTION_PRICE`, `SUBSCRIPTION_DAYS`, `PLATFORM_FEE_PERCENT`, `BILLING_FREE_WEBSITES`) |
+| 1–5, 7 | Sesuai usulan: kuota per akun (`projects.created_by`), langganan lagi menghidupkan website yang dikunci, hapus website tidak mengembalikan jatah gratis (`billing_accounts.free_used`), langganan sekarang tiga paket (1 bulan Rp75.000, 3 bulan Rp350.000, 1 tahun Rp600.000; keputusan Aris 22 Des 2026, sebelumnya Rp49.000 / 30 hari), fee 10%, template premium sekali beli untuk semua website. Semua angka bisa diubah lewat `.env` (`SUBSCRIPTION_PRICE_MONTHLY/QUARTERLY/YEARLY`, `PLATFORM_FEE_PERCENT`, `BILLING_FREE_WEBSITES`) |
 | 6 | **Beda:** website yang dikunci dimatikan (`sites.status = offline`, Hosting menampilkan halaman "sedang dinonaktifkan") dan tidak bisa diterbitkan/diaktifkan/dibangun ulang. Editor **tidak** dijadikan hanya-baca: draf tetap bisa diubah, hanya tidak bisa tayang |
 | 8 | **Beda:** belum ada saldo & pencairan. Provider melihat ringkasan penjualan (jumlah, pendapatan bersih setelah fee) yang dihitung langsung dari `payment_orders` lunas. Tabel `provider_ledger` dan endpoint admin `POST /api/admin/payouts/{providerId}` **belum dibuat**. Admin melihat pendapatan OrgSpace (langganan + fee) dan total hak provider di `GET /api/admin/revenue` / dashboard **Pendapatan** |
 

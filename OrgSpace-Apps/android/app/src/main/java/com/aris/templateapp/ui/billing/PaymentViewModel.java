@@ -46,7 +46,7 @@ public class PaymentViewModel extends ViewModel {
     private final BillingRepository repository;
     private final AppExecutors executors;
     private final MutableLiveData<State> state = new MutableLiveData<>(new State(Phase.IDLE, null, null, false));
-    private final MutableLiveData<BillingSummaryDto> summary = new MutableLiveData<>();
+    private final MutableLiveData<Resource<BillingSummaryDto>> summary = new MutableLiveData<>();
     private final MutableLiveData<Event<String>> openUrl = new MutableLiveData<>();
 
     @Inject
@@ -59,7 +59,7 @@ public class PaymentViewModel extends ViewModel {
         return state;
     }
 
-    LiveData<BillingSummaryDto> getSummary() {
+    LiveData<Resource<BillingSummaryDto>> getSummary() {
         return summary;
     }
 
@@ -68,16 +68,12 @@ public class PaymentViewModel extends ViewModel {
     }
 
     void loadSummary() {
-        executors.networkIO().execute(() -> {
-            Resource<BillingSummaryDto> result = repository.summary();
-            if (result.getData() != null) {
-                summary.postValue(result.getData());
-            }
-        });
+        summary.setValue(Resource.loading());
+        executors.networkIO().execute(() -> summary.postValue(repository.summary()));
     }
 
-    /** @param templateId null = langganan */
-    void pay(@Nullable String templateId) {
+    /** @param templateId null = langganan paket {@code plan} */
+    void pay(@Nullable String templateId, @Nullable String plan) {
         State current = state.getValue();
         if (current != null && current.phase == Phase.WAITING && current.order != null && current.order.redirectUrl != null) {
             openUrl.setValue(new Event<>(current.order.redirectUrl));
@@ -85,7 +81,7 @@ public class PaymentViewModel extends ViewModel {
         }
         state.setValue(new State(Phase.WORKING, null, null, false));
         executors.networkIO().execute(() -> {
-            Resource<PaymentOrderDto> result = repository.createOrder(templateId);
+            Resource<PaymentOrderDto> result = repository.createOrder(templateId, plan);
             PaymentOrderDto order = result.getData();
             if (order == null || order.redirectUrl == null) {
                 state.postValue(new State(Phase.FAILED, null, result.getError(), false));

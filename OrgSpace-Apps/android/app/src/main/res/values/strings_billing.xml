@@ -2,8 +2,7 @@
 <!-- Langganan & template premium (docs/rancangan/demo-payment-gateway.md). -->
 <resources>
     <string name="payment_subscription_title">Langganan OrgSpace</string>
-    <string name="payment_subscription_body">Jatah website gratis: %1$d dari %2$d terpakai. Dengan berlangganan, kamu bisa membuat website sebanyak apa pun selama %3$d hari.</string>
-    <string name="payment_subscription_active_body">Langganan aktif sampai %1$s. Jatah website gratis: %2$d dari %3$d terpakai. Perpanjang untuk menambah %4$d hari.</string>
+    <string name="payment_subscription_plan_body">Paket %1$s: bikin website tanpa batas selama %2$d hari.</string>
     <string name="payment_template_title">Beli template premium</string>
     <string name="payment_template_body">%1$s adalah template premium. Sekali beli, bisa dipakai untuk semua websitemu.</string>
     <string name="payment_pay">Bayar %1$s</string>
@@ -32,6 +31,26 @@
     <string name="billing_renew_now">Perpanjang sekarang</string>
     <string name="billing_later">Nanti dulu</string>
     <string name="settings_subscription">Langganan</string>
+
+    <!-- Layar Langganan (dialog_subscription): pilih paket 1 bulan / 3 bulan / 1 tahun. -->
+    <string name="subscription_title">Langganan</string>
+    <string name="subscription_headline">Bikin website tanpa batas</string>
+    <string name="subscription_status_free">Jatah website gratis: %1$d dari %2$d terpakai</string>
+    <string name="subscription_status_active">Langganan aktif sampai %1$s</string>
+    <string name="subscription_benefit_unlimited">Website baru sebanyak yang kamu mau</string>
+    <string name="subscription_benefit_online">Website-mu tetap online selama berlangganan</string>
+    <string name="subscription_benefit_pay">Bayar lewat GoPay, DANA, QRIS, atau transfer bank</string>
+    <string name="subscription_choose_plan">Pilih paket</string>
+    <string name="subscription_name_months">%1$d Bulan</string>
+    <string name="subscription_name_years">%1$d Tahun</string>
+    <string name="subscription_label_months">%1$d bulan</string>
+    <string name="subscription_label_years">%1$d tahun</string>
+    <string name="subscription_detail_single">%1$d hari</string>
+    <string name="subscription_detail_multi">≈ %1$s/bulan</string>
+    <string name="subscription_badge_save">Hemat %1$d%%</string>
+    <string name="subscription_cta">Langganan %1$s · %2$s</string>
+    <string name="subscription_cta_renew">Perpanjang %1$s · %2$s</string>
+    <string name="subscription_fine_print">Sekali bayar, tidak diperpanjang otomatis. Pembayaran diproses Midtrans.</string>
 
     <string name="premium_badge">Premium %1$s</string>
     <string name="premium_buy">Beli %1$s</string>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar Langganan (layar penuh): status jatah, keuntungan, tiga paket (1 bulan / 3 bulan / 1 tahun) dari server,
+    lalu tombol bayar di bawah yang selalu terlihat. Dibuka dari Pengaturan dan dari pop-up jatah habis.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/color_background"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/app_bar_height"
+        app:navigationContentDescription="@string/cd_close"
+        app:navigationIcon="@drawable/ic_close"
+        app:title="@string/subscription_title" />
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/screen_padding_horizontal"
+                android:paddingVertical="@dimen/space_6">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_subscribe_hero"
+                    android:paddingVertical="@dimen/space_3">
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/subscribe_robot_height"
+                        android:layout_gravity="center"
+                        android:adjustViewBounds="true"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ill_robot_happy" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:gravity="center"
+                    android:text="@string/subscription_headline"
+                    android:textAppearance="@style/TextAppearance.App.Headline" />
+
+                <TextView
+                    android:id="@+id/status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_2"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.App.Body"
+                    android:textColor="?attr/color_muted"
+                    tools:text="Jatah website gratis: 3 dari 3 terpakai" />
+
+                <TextView
+                    style="@style/Widget.App.SubscribeBenefit"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:text="@string/subscription_benefit_unlimited" />
+
+                <TextView
+                    style="@style/Widget.App.SubscribeBenefit"
+                    android:text="@string/subscription_benefit_online" />
+
+                <TextView
+                    style="@style/Widget.App.SubscribeBenefit"
+                    android:text="@string/subscription_benefit_pay" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_6"
+                    android:text="@string/subscription_choose_plan"
+                    android:textAppearance="@style/TextAppearance.App.Label"
+                    android:textColor="?attr/color_muted" />
+
+                <LinearLayout
+                    android:id="@+id/plans"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <com.aris.templateapp.ui.common.StateView
+            android:id="@+id/state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_padding_horizontal"
+        android:paddingVertical="@dimen/space_4">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/subscribe_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            app:icon="@drawable/ic_payment"
+            app:iconGravity="textStart"
+            tools:text="Langganan 1 tahun · Rp600.000" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:gravity="center"
+            android:text="@string/subscription_fine_print"
+            android:textAppearance="@style/TextAppearance.App.BodySmall"
+            android:textColor="?attr/color_muted" />
+    </LinearLayout>
+</LinearLayout>

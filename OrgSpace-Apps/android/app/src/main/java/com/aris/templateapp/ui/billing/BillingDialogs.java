@@ -43,7 +43,7 @@ public final class BillingDialogs {
                 .show();
         binding.subscribeButton.setOnClickListener(v -> {
             dialog.dismiss();
-            PaymentSheet.showSubscription(host);
+            SubscriptionDialog.show(host);
         });
         binding.laterButton.setOnClickListener(v -> dialog.dismiss());
     }

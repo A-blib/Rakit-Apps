@@ -19,16 +19,9 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.aris.templateapp.BuildConfig;
 import com.aris.templateapp.R;
-import com.aris.templateapp.data.remote.dto.BillingSummaryDto;
 import com.aris.templateapp.databinding.SheetPaymentBinding;
 import com.aris.templateapp.ui.common.ErrorMessages;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
-
-import java.time.Instant;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.time.format.FormatStyle;
-import java.util.Locale;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -47,17 +40,30 @@ public class PaymentSheet extends BottomSheetDialogFragment {
     private static final String ARG_TEMPLATE_ID = "template_id";
     private static final String ARG_TEMPLATE_NAME = "template_name";
     private static final String ARG_AMOUNT = "amount";
+    private static final String ARG_PLAN = "plan";
+    private static final String ARG_PLAN_LABEL = "plan_label";
+    private static final String ARG_PLAN_DAYS = "plan_days";
 
     private SheetPaymentBinding binding;
     private PaymentViewModel viewModel;
     @Nullable
     private String templateId;
+    @Nullable
+    private String plan;
     private boolean resultSent;
     private boolean openedBrowser;
 
-    /** Langganan bulanan. Harga ditampilkan dari server (GET /billing/me). */
-    public static void showSubscription(Fragment host) {
-        show(host, new Bundle());
+    /**
+     * Langganan paket yang sudah dipilih di layar Langganan ({@link SubscriptionDialog}); halaman bayar langsung
+     * dibuka tanpa tombol konfirmasi lagi.
+     */
+    public static void showSubscription(Fragment host, String plan, String planLabel, int days, int price) {
+        Bundle args = new Bundle();
+        args.putString(ARG_PLAN, plan);
+        args.putString(ARG_PLAN_LABEL, planLabel);
+        args.putInt(ARG_PLAN_DAYS, days);
+        args.putInt(ARG_AMOUNT, price);
+        show(host, args);
     }
 
     public static void showTemplate(Fragment host, String templateId, String templateName, int price) {
@@ -88,24 +94,25 @@ public class PaymentSheet extends BottomSheetDialogFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         Bundle args = requireArguments();
         templateId = args.getString(ARG_TEMPLATE_ID);
+        plan = args.getString(ARG_PLAN);
         viewModel = new ViewModelProvider(this).get(PaymentViewModel.class);
 
         if (templateId == null) {
             binding.title.setText(R.string.payment_subscription_title);
-            viewModel.getSummary().observe(getViewLifecycleOwner(), this::bindSummary);
-            viewModel.loadSummary();
+            binding.body.setText(getString(R.string.payment_subscription_plan_body,
+                    args.getString(ARG_PLAN_LABEL, ""), args.getInt(ARG_PLAN_DAYS)));
         } else {
             binding.title.setText(R.string.payment_template_title);
             binding.body.setText(getString(R.string.payment_template_body, args.getString(ARG_TEMPLATE_NAME, "")));
-            setAmount(args.getInt(ARG_AMOUNT));
         }
+        setAmount(args.getInt(ARG_AMOUNT));
 
         binding.payButton.setOnClickListener(v -> {
             PaymentViewModel.State state = viewModel.getState().getValue();
             if (state != null && state.phase == PaymentViewModel.Phase.PAID) {
                 dismiss();
             } else {
-                viewModel.pay(templateId);
+                viewModel.pay(templateId, plan);
             }
         });
         binding.checkButton.setOnClickListener(v -> viewModel.check(true));
@@ -117,6 +124,9 @@ public class PaymentSheet extends BottomSheetDialogFragment {
                 openPaymentPage(url);
             }
         });
+        if (templateId == null && savedInstanceState == null) {
+            viewModel.pay(null, plan);
+        }
     }
 
     @Override
@@ -125,23 +135,6 @@ public class PaymentSheet extends BottomSheetDialogFragment {
         // Kembali dari halaman bayar: tanyakan status tanpa menunggu user menekan tombol.
         if (openedBrowser) {
             viewModel.check(false);
-        }
-    }
-
-    private void bindSummary(@Nullable BillingSummaryDto summary) {
-        if (summary == null) {
-            return;
-        }
-        setAmount(summary.subscriptionPrice);
-        if (summary.subscriptionActive && summary.subscriptionEnd != null) {
-            String end = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-                    .withLocale(Locale.forLanguageTag("id-ID"))
-                    .format(Instant.parse(summary.subscriptionEnd).atZone(ZoneId.systemDefault()));
-            binding.body.setText(getString(R.string.payment_subscription_active_body, end,
-                    Math.min(summary.freeUsed, summary.freeLimit), summary.freeLimit, summary.subscriptionDays));
-        } else {
-            binding.body.setText(getString(R.string.payment_subscription_body,
-                    Math.min(summary.freeUsed, summary.freeLimit), summary.freeLimit, summary.subscriptionDays));
         }
     }
 

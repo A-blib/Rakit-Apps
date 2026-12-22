@@ -12,6 +12,7 @@ import com.aris.templateapp.data.remote.dto.ProviderEarningsDto;
 import com.aris.templateapp.data.remote.dto.TemplatePricingDto;
 
 import java.io.IOException;
+import java.util.Collections;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -37,10 +38,15 @@ public class BillingRepository {
         return execute(api.summary());
     }
 
-    /** @param templateId null = langganan; selain itu beli template premium */
+    /**
+     * @param templateId null = langganan; selain itu beli template premium
+     * @param plan       paket langganan (monthly / quarterly / yearly); diabaikan untuk template
+     */
     @WorkerThread
-    public Resource<PaymentOrderDto> createOrder(@Nullable String templateId) {
-        return execute(templateId == null ? api.subscribe() : api.buyTemplate(templateId));
+    public Resource<PaymentOrderDto> createOrder(@Nullable String templateId, @Nullable String plan) {
+        return execute(templateId == null
+                ? api.subscribe(Collections.singletonMap("plan", plan))
+                : api.buyTemplate(templateId));
     }
 
     @WorkerThread

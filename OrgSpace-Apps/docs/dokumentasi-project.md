@@ -2561,8 +2561,11 @@ form editor). Keempatnya kini dibungkus group seperti ikon lain. Ikon Material S
 Rancangan: `docs/rancangan/demo-payment-gateway.md` (bagian 11 mencatat bedanya dengan yang dibangun). Semua uangnya
 palsu (Midtrans **Sandbox**); pindah ke production cukup ganti `.env`.
 
-**Aturan.** Tiap akun boleh membuat **3 website gratis**. Website ke-4 dan seterusnya butuh **langganan** (Rp49.000 /
-30 hari). Saat langganan habis, website yang dibuat **selama berlangganan** dimatikan; 3 website gratis tetap hidup.
+**Aturan.** Tiap akun boleh membuat **3 website gratis**. Website ke-4 dan seterusnya butuh **langganan**, dengan tiga
+paket: **1 bulan Rp75.000** (30 hari), **3 bulan Rp350.000** (90 hari), **1 tahun Rp600.000** (365 hari). Harga diatur
+lewat `.env` (`SUBSCRIPTION_PRICE_MONTHLY`, `SUBSCRIPTION_PRICE_QUARTERLY`, `SUBSCRIPTION_PRICE_YEARLY`); lama paket ada
+di `SubscriptionPlan`. Lama paket disimpan di order (`payment_orders.subscription_days`, migrasi V45), jadi mengubah
+harga tidak mengubah order yang sudah dibuat. Saat langganan habis, website yang dibuat **selama berlangganan** dimatikan; 3 website gratis tetap hidup.
 Provider bisa menjadikan templatenya **premium** dengan harga Rp1.000–Rp10.000.000; pembeli membayar sekali lalu bisa
 memakainya di semua websitenya. OrgSpace mengambil fee 10% per penjualan.
 
@@ -2600,8 +2603,8 @@ Kenapa begini:
 
 | Method | Path | Akses | Fungsi |
 |---|---|---|---|
-| `GET` | `/api/billing/me` | Login | Jatah gratis terpakai, status & tanggal habis langganan, harga |
-| `POST` | `/api/payments/subscription` | Login | Order langganan → `redirectUrl` |
+| `GET` | `/api/billing/me` | Login | Jatah gratis terpakai, status & tanggal habis langganan, daftar paket `plans` (`id`, `months`, `days`, `price`) |
+| `POST` | `/api/payments/subscription` | Login | Body `{"plan": "monthly" \| "quarterly" \| "yearly"}` (tanpa body = monthly; paket lain → 400) → `redirectUrl` |
 | `POST` | `/api/payments/templates/{id}` | Login | Order template premium (409 jika gratis / sudah dibeli / milik sendiri) |
 | `GET` | `/api/payments/{orderCode}` | Pemilik order | Status order |
 | `POST` | `/api/payments/midtrans/notification` | Publik + signature | Webhook Midtrans |
@@ -2625,7 +2628,7 @@ diterbitkan atau sedang dinonaktifkan" untuk situs offline, jadi tidak ada perub
 |---|---|---|
 | Lembar bayar | Judul, harga, tombol **Bayar** → Custom Tab Midtrans; saat kembali status dicek otomatis; tombol "Cek status"; khusus debug "Salin link pembayaran". Lunas → kirim Fragment Result `payment_paid` ke layar induk | `ui/billing/PaymentSheet`, `PaymentViewModel`, `sheet_payment.xml` |
 | Pop-up ajakan langganan | Kartu gradasi berisi **robot lucu** (alis "yah…", pipi merona, tangan melambai, baterai lemah di dada), judul, copy singkat, 3 poin keuntungan, tombol **Langganan sekarang / Nanti dulu**. Dua versi: `SUBSCRIPTION_REQUIRED` → "Yah, jatah gratismu sudah habis!", `SUBSCRIPTION_EXPIRED` → "Yah, langgananmu sudah berakhir" (tombol "Perpanjang sekarang"). Muncul di dialog Terbitkan (setelah lunas langsung terbit ulang) dan di halaman kelola website. Robot digambar sebagai vector dengan warna token tema, jadi biru-kuning di tema Terang/Gelap biru dan abu-putih di Gelap monokrom. Ukurannya dipas agar muat tanpa digulir di HP 6 inci (dicoba di realme 8i) | `BillingDialogs`, `dialog_subscribe_prompt.xml`, `ill_robot_subscribe.xml`, `bg_subscribe_hero.xml`, `ExportDialog`, `WebsiteManageFragment` |
-| Pengaturan → Langganan | Membuka lembar bayar langganan berisi jatah terpakai dan tanggal habis | `SettingsFragment`, `fragment_settings.xml` |
+| Layar Langganan | Layar penuh mirip halaman langganan di aplikasi lain: robot senang, status (jatah terpakai / "Langganan aktif sampai …"), 3 poin keuntungan, tiga kartu paket dari server (paket paling hemat terpilih otomatis dan diberi badge "Hemat X%"; badge hanya muncul kalau memang lebih murah dari bayar bulanan berulang), tombol bawah "Langganan/Perpanjang {paket} · {harga}", dan catatan "sekali bayar, tidak diperpanjang otomatis". Tombol membuka lembar bayar yang langsung membuka Midtrans. Hasil lunas diteruskan ke layar pembuka, sehingga dialog Terbitkan tetap terbit ulang otomatis. Dibuka dari **Pengaturan → Langganan** dan dari tombol pop-up jatah habis/langganan berakhir | `ui/billing/SubscriptionDialog`, `dialog_subscription.xml`, `item_subscription_plan.xml`, `ill_robot_happy.xml`, `SettingsFragment`, `BillingDialogs` |
 | Galeri & unduh template | Label "Premium Rp…"; template premium yang belum dibeli menampilkan tombol **Beli** alih-alih mengunduh | `GalleryAdapter`, `TemplateDownloadFragment`, `DownloadState.NEEDS_PURCHASE` |
 | Detail template provider | Saklar **Template premium** + harga + Simpan; ringkasan penjualan & pendapatan bersih | `TemplateDetailFragment`, `fragment_template_detail.xml` |
 
@@ -2643,6 +2646,8 @@ signature salah/benar/dobel, nominal tidak cocok, bayar tanpa webhook).
 | Fee admin OrgSpace (22 Des): `dummy4` membeli template yang sama (order `OST-RWSNLRW3J57X`, GoPay) | Lulus. Fee Rp2.500 tercatat lagi. `GET /api/admin/revenue` (admin `dummy1`): 2 penjualan, kotor Rp50.000, fee Rp5.000, hak provider Rp45.000, pendapatan OrgSpace Rp54.000 (langganan Rp49.000 + fee). Angka sama dengan earnings provider, dan halaman dashboard **Pendapatan** menampilkannya. Akun non-admin ditolak 403 |
 | Paket premium milik akun lain di HP yang sama | **Bug, sudah diperbaiki.** Paket yang sudah diunduh `dummy3` langsung terbuka di editor untuk `dummy4` tanpa beli, karena cache paket berlaku per HP. Sekarang paket yang ada di HP tetap dicek ke server (`TemplateDownloadViewModel.start`): premium yang belum dibeli menampilkan kartu Beli. Saat offline paket tetap dibuka. Server sudah aman sejak awal: terbit website dari template premium tetap ditolak tanpa pembelian |
 | Langganan bayar pakai **DANA** (`dummy4`, order `OSS-F9W5LH3F2MMM`) | **Bug, sudah diperbaiki.** Halaman Midtrans menyatakan "Payment successful", tapi app tetap menunggu. Penyebabnya, DANA (Snap Open API) dicatat Midtrans dengan `order_id` miliknya sendiri, jadi `GET /v2/{order_id}/status` menjawab 404. Sekarang kalau 404, `MidtransClient.snapStatus` bertanya status lewat token Snap (`/snap/v1/transactions/{token}/status`). Server memastikan `order_id` di jawaban itu sama dengan order kita. Setelah diperbaiki: lunas lewat `dana`, langganan aktif, dan website yang tertunda langsung terbit. Catatan: endpoint status per token ini tidak ada di referensi API publik Midtrans |
+| Paket langganan (22 Des): `dummy4` (aktif) → Pengaturan → Langganan | Lulus. Layar menampilkan "Langganan aktif sampai 21 Jan 2027", 3 kartu paket (1 tahun terpilih otomatis, badge "Hemat 33%"), tombol "Perpanjang 1 tahun · Rp600.000". Setelah memilih 3 Bulan, tombol berubah jadi "Perpanjang 3 bulan · Rp350.000", lalu langsung ke halaman Midtrans dan dibayar dengan DANA. Order `OSS-XF6G8N6XR8JC`: Rp350.000, 90 hari, `paid`. Langganan bertambah jadi 21 Apr 2027 |
+| Pop-up jatah habis → layar Langganan: `dummy6` (jatah gratis diset 3/3 di DB lokal) terbitkan "English Club Hub" | Lulus. Pop-up robot muncul. "Langganan sekarang" membuka layar Langganan ("Jatah website gratis: 3 dari 3 terpakai", tombol "Langganan …"). Pilih 1 Bulan lalu bayar GoPay (order `OSS-HXC6RQZMLKDU`, Rp75.000, 30 hari, `paid`), dan website `english-club-hub` langsung terbit otomatis (Online, `created_with_plan = subscription`) |
 
 Catatan dari uji: Chrome di HP Aris dikunci *Kunci Aplikasi* realme, jadi halaman bayar pertama kali meminta PIN
 privasi HP. Sekali waktu `adb reverse` hilang saat kembali dari browser sehingga app menampilkan "Koneksi internetmu
