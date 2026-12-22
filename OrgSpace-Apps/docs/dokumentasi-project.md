@@ -2556,6 +2556,93 @@ Rakit sendiri" lengkap dengan penjelasannya tetap ada di sheet tombol +.
 terlihat: kotak Panduan di Beranda, serta tombol bantuan/undo/redo/bagian di toolbar editor Tandai (dan tombol undo di
 form editor). Keempatnya kini dibungkus group seperti ikon lain. Ikon Material Symbols baru wajib memakai group yang sama.
 
+## 33ag. Demo pembayaran: langganan & template premium (22 Desember 2026)
+
+Rancangan: `docs/rancangan/demo-payment-gateway.md` (bagian 11 mencatat bedanya dengan yang dibangun). Semua uangnya
+palsu (Midtrans **Sandbox**); pindah ke production cukup ganti `.env`.
+
+**Aturan.** Tiap akun boleh membuat **3 website gratis**. Website ke-4 dan seterusnya butuh **langganan** (Rp49.000 /
+30 hari). Saat langganan habis, website yang dibuat **selama berlangganan** dimatikan; 3 website gratis tetap hidup.
+Provider bisa menjadikan templatenya **premium** dengan harga Rp1.000–Rp10.000.000; pembeli membayar sekali lalu bisa
+memakainya di semua websitenya. OrgSpace mengambil fee 10% per penjualan.
+
+**Alur bayar (sama untuk langganan dan template):**
+
+```
+App: Bayar → POST /api/payments/subscription  (atau /api/payments/templates/{id})
+  Backend: simpan payment_orders (pending) → Midtrans Snap → balas redirectUrl
+App: buka redirectUrl di Custom Tab → penguji bayar di simulator Midtrans
+Midtrans → POST /api/payments/midtrans/notification (webhook, publik)
+  Backend: cek signature_key → tanya ulang status ke Midtrans → cek nominal → order paid
+           langganan: perpanjang billing_accounts.subscription_end + hidupkan website yang dikunci
+           template : catat template_purchases
+App kembali dari browser → GET /api/payments/{orderCode} → "Pembayaran berhasil"
+```
+
+Kenapa begini:
+
+- **Status lunas hanya dari Midtrans.** Tidak ada endpoint "saya sudah bayar" dari app, dan isi webhook tidak dipercaya
+  begitu saja: setelah signature cocok, backend tetap bertanya `GET /v2/{order_id}/status` ke Midtrans. Nominal juga
+  dicocokkan dengan `payment_orders.amount`, dan nominal itu selalu diambil backend dari database (harga langganan /
+  harga template), bukan dari app.
+- **Webhook boleh datang berkali-kali.** Order dikunci `SELECT ... FOR UPDATE`; order yang sudah tidak `pending`
+  dilewati, jadi efek lunas hanya jalan sekali walau webhook dan app bertanya bersamaan.
+- **Tanpa tunnel pun jalan.** Laptop tidak bisa menerima webhook (backend hanya `localhost`). Karena itu
+  `GET /api/payments/{orderCode}` ikut bertanya ke Midtrans selama order masih `pending`. App memanggilnya otomatis
+  saat user kembali dari browser.
+- **Jatah gratis tidak bisa diakali.** `billing_accounts.free_used` hanya bertambah; menghapus website tidak
+  mengembalikannya. Website lama sebelum fitur ini dihitung sebagai jatah gratis pemiliknya (migrasi V44).
+
+**Tabel (V44):** `templates.is_premium` + `price`; `projects.created_with_plan` (`free`/`subscription`) +
+`billing_locked`; `billing_accounts` (satu baris per user); `payment_orders`; `template_purchases`.
+
+**Endpoint baru:**
+
+| Method | Path | Akses | Fungsi |
+|---|---|---|---|
+| `GET` | `/api/billing/me` | Login | Jatah gratis terpakai, status & tanggal habis langganan, harga |
+| `POST` | `/api/payments/subscription` | Login | Order langganan → `redirectUrl` |
+| `POST` | `/api/payments/templates/{id}` | Login | Order template premium (409 jika gratis / sudah dibeli / milik sendiri) |
+| `GET` | `/api/payments/{orderCode}` | Pemilik order | Status order |
+| `POST` | `/api/payments/midtrans/notification` | Publik + signature | Webhook Midtrans |
+| `GET` | `/api/providers/me/earnings` | Provider aktif | Jumlah penjualan, kotor, fee, bersih |
+| `PATCH` | `/api/providers/me/templates/{id}/pricing` | Provider pemilik | `{ premium, price }` |
+
+`GET /api/templates/{id}` kini membawa `premium`, `price`, dan `canUse`; `GET /api/templates/{id}/package` membalas
+**402 `TEMPLATE_NOT_PURCHASED`** untuk template premium yang belum dibeli. Website baru (terbit pertama, duplikat)
+yang melewati jatah gratis tanpa langganan dibalas **402 `SUBSCRIPTION_REQUIRED`**; kode yang sama dipakai saat
+website yang dikunci coba diterbitkan, diaktifkan, atau dibangun ulang.
+
+**Pengunci langganan habis:** `BillingService.lockExpired()` (`@Scheduled`, tiap 10 menit) menandai
+`billing_locked = true` dan mematikan situsnya (`sites.status = offline`). Hosting sudah menampilkan halaman "belum
+diterbitkan atau sedang dinonaktifkan" untuk situs offline, jadi tidak ada perubahan di OrgSpace-Hosting.
+
+**Android:**
+
+| Layar | Isi | File |
+|---|---|---|
+| Lembar bayar | Judul, harga, tombol **Bayar** → Custom Tab Midtrans; saat kembali status dicek otomatis; tombol "Cek status"; khusus debug "Salin link pembayaran". Lunas → kirim Fragment Result `payment_paid` ke layar induk | `ui/billing/PaymentSheet`, `PaymentViewModel`, `sheet_payment.xml` |
+| Pop-up jatah habis | Muncul saat server membalas `SUBSCRIPTION_REQUIRED` di dialog Terbitkan (setelah lunas langsung terbit ulang) dan di halaman kelola website | `BillingDialogs`, `ExportDialog`, `WebsiteManageFragment` |
+| Pengaturan → Langganan | Membuka lembar bayar langganan berisi jatah terpakai dan tanggal habis | `SettingsFragment`, `fragment_settings.xml` |
+| Galeri & unduh template | Label "Premium Rp…"; template premium yang belum dibeli menampilkan tombol **Beli** alih-alih mengunduh | `GalleryAdapter`, `TemplateDownloadFragment`, `DownloadState.NEEDS_PURCHASE` |
+| Detail template provider | Saklar **Template premium** + harga + Simpan; ringkasan penjualan & pendapatan bersih | `TemplateDetailFragment`, `fragment_template_detail.xml` |
+
+**Mencoba di laptop:** isi `MIDTRANS_SERVER_KEY` (Server Key dari dashboard.sandbox.midtrans.com → Settings → Access
+Keys) di `.env` root, lalu `docker compose up -d`. Kosong = tombol Bayar menjawab "Pembayaran belum disiapkan". Cara
+bayar di simulator: rancangan bagian 7. Test: `BillingPaymentIntegrationTest` (jatah 3 gratis, pengunci, webhook
+signature salah/benar/dobel, nominal tidak cocok, bayar tanpa webhook).
+
+**Belum ada:** saldo & pencairan ke provider (admin payout), riwayat pembayaran di app, dan uji dengan akun Sandbox
+sungguhan di HP.
+
+## 33ah. Splash tanpa lambang + ikon di menu ⋮ (21 Desember 2026)
+
+Keputusan Aris: splash Android 12+ tidak lagi menampilkan lambang (`windowSplashScreenAnimatedIcon` transparan;
+`ic_splash*.xml` dihapus) karena logo sudah tampil di layar pembuka `StartupFragment`. Splash tidak dibuang, sebab
+tanpa tema splash Android 12+ justru menampilkan ikon launcher. Menu ⋮ kartu website dan halaman kelola website kini
+berikon (ubah nama, export, hapus): `PopupMenu` AndroidX dengan `setForceShowIcon`, dan menu toolbar lewat
+`MenuBuilder.setOptionalIconsVisible` (belum ada API publik untuk itu).
+
 ## 34. Glosarium
 
 | Istilah | Arti singkat |
