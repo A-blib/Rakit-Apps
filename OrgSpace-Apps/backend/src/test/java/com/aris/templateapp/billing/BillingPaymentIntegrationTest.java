@@ -120,7 +120,7 @@ class BillingPaymentIntegrationTest {
     }
 
     @Test
-    void expiredSubscriptionLocksOnlySubscriptionWebsites() {
+    void expiredSubscriptionLocksOnlySubscriptionWebsites() throws Exception {
         UUID org = UUID.randomUUID();
         jdbc.update("INSERT INTO organizations (id, type, name, created_by) VALUES (?, 'personal', 'Pribadi', ?)", org, clientId);
         UUID freeProject = project(org, "free");
@@ -132,6 +132,12 @@ class BillingPaymentIntegrationTest {
         assertThat(billing.lockExpired()).isEqualTo(1);
         assertThat(siteStatus(freeProject)).isEqualTo("online");
         assertThat(siteStatus(paidProject)).isEqualTo("offline");
+        // Kartu tab Website memberi tahu app mana yang terkunci (tampil "Terkunci" + pop-up perpanjang).
+        jdbc.update("INSERT INTO organization_members (organization_id, user_id, role) VALUES (?, ?, 'owner')", org, clientId);
+        mockMvc.perform(get("/api/organizations/{org}/websites", org).header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[?(@.name == 'Web subscription')].billingLocked").value(true))
+                .andExpect(jsonPath("$.items[?(@.name == 'Web free')].billingLocked").value(false));
         // Terbit/aktifkan ulang website yang dikunci ditolak dengan kode khusus (app: pop-up "perpanjang langganan").
         assertThatThrownBy(() -> billing.requireNotLocked(projects.findById(paidProject).orElseThrow()))
                 .extracting(e -> ((ApiException) e).getErrorCode()).isEqualTo(ErrorCode.SUBSCRIPTION_EXPIRED);

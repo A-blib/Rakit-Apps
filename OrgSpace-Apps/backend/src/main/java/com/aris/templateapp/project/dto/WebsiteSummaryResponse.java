@@ -25,7 +25,9 @@ public record WebsiteSummaryResponse(
         Instant createdAt,
         Instant updatedAt,
         String updatedByName,
-        LockHolder lockedBy) {
+        LockHolder lockedBy,
+        // Langganan pembuatnya habis: situs dimatikan dan baru bisa online lagi setelah langganan diperpanjang.
+        boolean billingLocked) {
 
     public record LockHolder(String name, Instant expiresAt) {
     }
