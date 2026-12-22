@@ -49,6 +49,10 @@ class TemplateCommentIntegrationTest {
         jdbc.update("DELETE FROM template_comments");
         jdbc.update("DELETE FROM templates");
         jdbc.update("DELETE FROM provider_profiles");
+        // Test lain (mis. SitePublishIntegrationTest) meninggalkan ruang kerja yang masih merujuk users.
+        jdbc.update("DELETE FROM sites");
+        jdbc.update("DELETE FROM projects");
+        jdbc.update("DELETE FROM organizations");
         jdbc.update("DELETE FROM users");
 
         AuthUser clientA = registerUser("clienta@test.local", "Client Satu");

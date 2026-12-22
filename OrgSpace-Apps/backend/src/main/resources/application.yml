@@ -84,6 +84,18 @@ app:
     token: ${VERCEL_TOKEN:}
     project-id: ${VERCEL_PROJECT_ID:}
     team-id: ${VERCEL_TEAM_ID:}
+  # Langganan & template premium (docs/rancangan/demo-payment-gateway.md).
+  billing:
+    free-websites: ${BILLING_FREE_WEBSITES:3}
+    # Harga paket langganan 1 bulan / 3 bulan / 1 tahun (lama paket ada di SubscriptionPlan).
+    price-monthly: ${SUBSCRIPTION_PRICE_MONTHLY:75000}
+    price-quarterly: ${SUBSCRIPTION_PRICE_QUARTERLY:350000}
+    price-yearly: ${SUBSCRIPTION_PRICE_YEARLY:600000}
+    platform-fee-percent: ${PLATFORM_FEE_PERCENT:10}
+  # Midtrans Snap. Server key kosong = pembuatan pembayaran ditolak dengan pesan jelas (mis. di laptop tanpa akun).
+  midtrans:
+    server-key: ${MIDTRANS_SERVER_KEY:}
+    production: ${MIDTRANS_IS_PRODUCTION:false}
   # Gambar hero landing page portal web yang diunggah admin (data/ sudah di .gitignore). Di VPS mis. /srv/orgspace/landing.
   landing:
     image-dir: ${LANDING_IMAGE_DIR:./data/landing}

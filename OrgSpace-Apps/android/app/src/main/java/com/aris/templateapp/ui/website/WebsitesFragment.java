@@ -11,9 +11,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.PopupMenu;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
@@ -32,6 +32,7 @@ import com.aris.templateapp.data.model.WebsiteQuery;
 import com.aris.templateapp.data.model.Workspace;
 import com.aris.templateapp.data.model.WorkspaceRole;
 import com.aris.templateapp.databinding.FragmentWebsitesBinding;
+import com.aris.templateapp.ui.billing.BillingDialogs;
 import com.aris.templateapp.ui.common.ErrorMessages;
 import com.aris.templateapp.ui.common.StatusBannerView;
 import com.aris.templateapp.ui.creator.CreatorDashboardFragment;
@@ -89,6 +90,11 @@ public class WebsitesFragment extends Fragment {
         adapter = new WebsiteAdapter(thumbnailLoader, new WebsiteAdapter.Listener() {
             @Override
             public void onOpen(Website website) {
+                if (website.billingLocked) {
+                    // Dialog di dashboard: setelah lunas, dashboard memuat ulang daftar ini (website hidup lagi).
+                    BillingDialogs.askSubscribe(requireParentFragment(), BillingDialogs.SUBSCRIPTION_EXPIRED);
+                    return;
+                }
                 NavHostFragment.findNavController(WebsitesFragment.this)
                         .navigate(R.id.websiteManageFragment, WebsiteArgs.of(website));
             }
@@ -252,11 +258,11 @@ public class WebsitesFragment extends Fragment {
         PopupMenu popup = new PopupMenu(requireContext(), anchor);
         Menu menu = popup.getMenu();
         // Duplikat sengaja tidak ditawarkan (keputusan Aris, 21 Des 2026).
-        menu.add(Menu.NONE, R.string.project_rename, 0, R.string.project_rename);
-        menu.add(Menu.NONE, R.string.website_export, 1, R.string.website_export);
+        menu.add(Menu.NONE, R.string.project_rename, 0, R.string.project_rename).setIcon(R.drawable.ic_edit);
+        menu.add(Menu.NONE, R.string.website_export, 1, R.string.website_export).setIcon(R.drawable.ic_download);
         // Hapus hanya untuk Pemilik (G3); backend tetap menolak peran lain.
         if (workspace != null && workspace.getRole() == WorkspaceRole.OWNER) {
-            menu.add(Menu.NONE, R.string.project_delete, 2, R.string.project_delete);
+            menu.add(Menu.NONE, R.string.project_delete, 2, R.string.project_delete).setIcon(R.drawable.ic_delete);
         }
         popup.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
@@ -275,6 +281,7 @@ public class WebsitesFragment extends Fragment {
             }
             return true;
         });
+        popup.setForceShowIcon(true);
         popup.show();
     }
 

@@ -52,6 +52,8 @@ public class SecurityConfig {
                         .requestMatchers(PUBLIC_PATHS).permitAll()
                         // Event dilihat/didownload juga dikirim tamu (dihitung lewat install_id, alur-provider.md 3.5).
                         .requestMatchers(HttpMethod.POST, "/api/templates/*/events").permitAll()
+                        // Webhook Midtrans: tidak membawa token; keasliannya dicek lewat signature_key.
+                        .requestMatchers(HttpMethod.POST, "/api/payments/midtrans/notification").permitAll()
                         // Galeri template boleh dilihat tamu (alur-pembuatan-website.md 6.2).
                         .requestMatchers(HttpMethod.GET, "/api/templates").permitAll()
                         // Artikel Panduan pengecekan upload (alur-fitur-upload.md 5.11) bisa dibaca siapa saja.

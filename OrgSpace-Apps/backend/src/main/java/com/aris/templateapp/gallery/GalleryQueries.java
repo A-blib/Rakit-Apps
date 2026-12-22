@@ -62,7 +62,7 @@ public class GalleryQueries {
     private final AppProperties properties;
 
     private static final String CARD_COLUMNS = """
-            SELECT t.id, t.name, t.category, t.thumbnail_url, t.published_at, t.comments_enabled,
+            SELECT t.id, t.name, t.category, t.thumbnail_url, t.published_at, t.comments_enabled, t.is_premium, t.price,
                    p.creator_name, t.content_tags,
                    (SELECT count(*) FROM template_events e
                      WHERE e.template_id = t.id AND e.type = 'download') AS downloads,
@@ -149,7 +149,9 @@ public class GalleryQueries {
                 contentTags(rs.getArray("content_tags")),
                 properties.sites().previewUrlOf(id),
                 rs.getBoolean("comments_enabled"),
-                rs.getLong("comment_count"));
+                rs.getLong("comment_count"),
+                rs.getBoolean("is_premium"),
+                rs.getObject("price", Integer.class));
     }
 
     private static List<String> contentTags(Array array) throws SQLException {

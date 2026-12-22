@@ -20,6 +20,8 @@ import com.aris.templateapp.core.network.ThumbnailLoader;
 import com.aris.templateapp.data.model.WebsiteQuery;
 import com.aris.templateapp.data.model.Workspace;
 import com.aris.templateapp.databinding.FragmentCreatorDashboardBinding;
+import com.aris.templateapp.ui.billing.ExpiredReminder;
+import com.aris.templateapp.ui.billing.PaymentSheet;
 import com.aris.templateapp.ui.common.AppBarAccount;
 import com.aris.templateapp.ui.common.CurrentUserViewModel;
 import com.aris.templateapp.ui.common.DashboardPager;
@@ -102,6 +104,9 @@ public class CreatorDashboardFragment extends Fragment {
         homeViewModel.getHome().observe(getViewLifecycleOwner(), home -> bindInbox());
         userViewModel.getUser().observe(getViewLifecycleOwner(), user -> {
             AppBarAccount.bind(binding.account, user);
+            if (user != null) {
+                ExpiredReminder.check(this, user.getId());
+            }
             bindWorkspace(user == null ? null : workspaceViewModel.getActive().getValue());
             bindInbox();
         });
@@ -115,6 +120,12 @@ public class CreatorDashboardFragment extends Fragment {
                 }
             }
         });
+        // Langganan dari pop-up dashboard / kartu website terkunci lunas: server sudah menghidupkan lagi websitenya.
+        getChildFragmentManager().setFragmentResultListener(PaymentSheet.RESULT_PAID, getViewLifecycleOwner(),
+                (key, result) -> {
+                    new ViewModelProvider(this).get(WebsitesViewModel.class).refresh();
+                    homeViewModel.load();
+                });
         workspaceViewModel.getNeedsWorkspace().observe(getViewLifecycleOwner(), event -> {
             if (event.getContentIfNotHandled() != null) {
                 // User lama tanpa ruang kerja: tampilkan layar pilihan yang sama dengan onboarding (bagian 5).

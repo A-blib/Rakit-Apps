@@ -66,8 +66,16 @@ public class TemplateDownloadViewModel extends ViewModel {
         executors.diskIO().execute(() -> {
             TemplatePackageEntity installed = repository.installed(templateId);
             if (installed != null) {
-                repository.markUsed(installed);
-                openEditor.postValue(new Event<>(installed));
+                // Paket di HP bisa hasil unduhan akun lain di HP yang sama: template premium tetap dicek ke server.
+                // shortcut: saat offline (detail gagal) paket tetap dibuka; simpan pemilik paket jika perlu lebih ketat.
+                Resource<GalleryTemplateDetailDto> result = repository.detail(templateId);
+                GalleryTemplateDetailDto detail = result.getData();
+                if (result.getStatus() == Resource.Status.SUCCESS && detail != null && detail.premium && !detail.canUse) {
+                    state.postValue(DownloadState.needsPurchase(detail));
+                } else {
+                    repository.markUsed(installed);
+                    openEditor.postValue(new Event<>(installed));
+                }
             } else {
                 loadDetail(metered);
             }
@@ -84,6 +92,8 @@ public class TemplateDownloadViewModel extends ViewModel {
         GalleryTemplateDetailDto detail = result.getData();
         if (result.getStatus() != Resource.Status.SUCCESS || detail == null) {
             state.postValue(DownloadState.detailError(result.getError()));
+        } else if (detail.premium && !detail.canUse) {
+            state.postValue(DownloadState.needsPurchase(detail));
         } else if (detail.packageSizeBytes == null) {
             state.postValue(DownloadState.failed(detail, ApiError.of(TemplatePackageRepository.PACKAGE_MISSING)));
         } else if (metered && detail.packageSizeBytes > MOBILE_CONFIRM_BYTES) {

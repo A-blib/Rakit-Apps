@@ -34,6 +34,7 @@ import com.aris.templateapp.data.model.WorkspaceRole;
 import com.aris.templateapp.databinding.FragmentCreatorHomeBinding;
 import com.aris.templateapp.databinding.ItemRowBinding;
 import com.aris.templateapp.databinding.ViewHomeActionBinding;
+import com.aris.templateapp.ui.billing.BillingDialogs;
 import com.aris.templateapp.ui.comment.TemplateCommentsSheet;
 import com.aris.templateapp.ui.common.CurrentUserViewModel;
 import com.aris.templateapp.ui.common.PagerAwareSwipe;
@@ -269,6 +270,11 @@ public class CreatorHomeFragment extends Fragment {
      * fase T4, jadi sementara ini membuka halaman kelola website.
      */
     private void open(Website website) {
+        if (website.billingLocked) {
+            // Dialog di dashboard: setelah lunas, dashboard memuat ulang Beranda (website hidup lagi).
+            BillingDialogs.askSubscribe(requireParentFragment(), BillingDialogs.SUBSCRIPTION_EXPIRED);
+            return;
+        }
         NavHostFragment.findNavController(this).navigate(R.id.websiteManageFragment, WebsiteArgs.of(website));
     }
 

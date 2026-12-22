@@ -16,6 +16,7 @@
     android:paddingVertical="@dimen/space_2">
 
     <FrameLayout
+        android:id="@+id/thumbnail_frame"
         android:layout_width="@dimen/website_row_thumbnail_size"
         android:layout_height="@dimen/website_row_thumbnail_size"
         android:background="@drawable/bg_website_preview">

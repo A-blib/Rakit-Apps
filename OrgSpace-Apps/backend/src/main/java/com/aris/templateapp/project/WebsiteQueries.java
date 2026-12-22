@@ -91,7 +91,7 @@ public class WebsiteQueries {
 
     private static final String COLUMNS = """
             SELECT p.id, p.name, p.mode, p.missing_count, p.thumbnail_asset_id, p.source_template_id,
-                   p.created_at, p.updated_at, u.display_name AS updated_by_name,
+                   p.billing_locked, p.created_at, p.updated_at, u.display_name AS updated_by_name,
                    s.slug, s.status AS site_status, sd.hostname AS custom_domain,
                    (s.id IS NOT NULL AND r.id IS NOT NULL AND p.content_updated_at > r.created_at) AS changed,
                    l.user_id AS lock_user_id, l.expires_at AS lock_expires_at, lu.display_name AS lock_name,
@@ -231,7 +231,8 @@ public class WebsiteQueries {
                 toInstant(rs.getTimestamp("created_at")),
                 toInstant(rs.getTimestamp("updated_at")),
                 rs.getString("updated_by_name"),
-                lock);
+                lock,
+                rs.getBoolean("billing_locked"));
     }
 
     private static String searchSql(String search) {

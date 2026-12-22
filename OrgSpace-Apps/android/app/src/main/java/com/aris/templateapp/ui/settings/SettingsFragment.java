@@ -94,6 +94,8 @@ public class SettingsFragment extends Fragment {
         binding.personalWorkspaceItem.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.personalSpaceFragment));
         binding.signOutItem.setOnClickListener(v -> profileViewModel.signOut());
+        binding.subscriptionItem.setOnClickListener(v ->
+                com.aris.templateapp.ui.billing.SubscriptionDialog.show(this));
         profileViewModel.isLoading().observe(getViewLifecycleOwner(), loading -> binding.signOutItem.setEnabled(!loading));
         profileViewModel.getSignedOut().observe(getViewLifecycleOwner(), event -> {
             if (event.getContentIfNotHandled() != null) {

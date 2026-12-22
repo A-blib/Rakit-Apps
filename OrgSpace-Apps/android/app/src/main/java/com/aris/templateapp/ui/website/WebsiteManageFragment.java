@@ -1,10 +1,12 @@
 package com.aris.templateapp.ui.website;
 
+import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -12,6 +14,7 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -29,6 +32,7 @@ import com.aris.templateapp.data.model.Workspace;
 import com.aris.templateapp.data.model.WorkspaceRole;
 import com.aris.templateapp.databinding.FragmentWebsiteManageBinding;
 import com.aris.templateapp.databinding.ItemMenuRowBinding;
+import com.aris.templateapp.ui.billing.BillingDialogs;
 import com.aris.templateapp.ui.common.ErrorMessages;
 import com.aris.templateapp.ui.common.StatusBannerView;
 import com.aris.templateapp.ui.creator.ProjectUi;
@@ -75,6 +79,7 @@ public class WebsiteManageFragment extends Fragment {
         binding.toolbar.setTitle(WebsiteArgs.name(this));
         binding.toolbar.setNavigationOnClickListener(v -> NavHostFragment.findNavController(this).navigateUp());
         binding.toolbar.inflateMenu(R.menu.menu_website_manage);
+        showMenuIcons(binding.toolbar.getMenu());
         binding.toolbar.setOnMenuItemClickListener(item -> {
             onMenu(item.getItemId());
             return true;
@@ -139,7 +144,10 @@ public class WebsiteManageFragment extends Fragment {
         });
         viewModel.getFailure().observe(getViewLifecycleOwner(), event -> {
             ApiError error = event.getContentIfNotHandled();
-            if (error != null) {
+            if (error != null && BillingDialogs.needsSubscription(error.getCode())) {
+                // Website dikunci karena langganan habis: tawarkan perpanjang, lalu situsnya hidup lagi sendiri.
+                BillingDialogs.askSubscribe(this, error.getCode());
+            } else if (error != null) {
                 String text = "CONFIRM_NAME_MISMATCH".equals(error.getCode())
                         ? getString(R.string.error_website_name_mismatch)
                         : ErrorMessages.forError(requireContext(), error);
@@ -165,7 +173,7 @@ public class WebsiteManageFragment extends Fragment {
         binding.toolbar.setTitle(website.name);
         binding.toolbar.getMenu().findItem(R.id.action_delete).setVisible(isOwner());
         binding.name.setText(website.name);
-        WebsiteUi.bindStatusBadge(binding.statusBadge, website.status);
+        WebsiteUi.bindStatusBadge(binding.statusBadge, website);
         String address = WebsiteUi.shortAddress(website.siteUrl);
         boolean hasUrl = WebsiteUi.canOpenWebsite(website);
         binding.address.setText(address == null ? getString(R.string.website_not_published) : address);
@@ -283,6 +291,14 @@ public class WebsiteManageFragment extends Fragment {
             return;
         }
         EditorNav.openWebsiteEditor(this, detail);
+    }
+
+    @SuppressLint("RestrictedApi")
+    private static void showMenuIcons(Menu menu) {
+        // Menu ⋮ toolbar menyembunyikan ikon secara bawaan, dan belum ada API publik untuk menampilkannya.
+        if (menu instanceof MenuBuilder) {
+            ((MenuBuilder) menu).setOptionalIconsVisible(true);
+        }
     }
 
     private void onMenu(int itemId) {

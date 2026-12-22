@@ -75,6 +75,7 @@
     <style name="Widget.App.Card" parent="Widget.Material3.CardView.Outlined">
         <item name="cardBackgroundColor">?attr/color_surface</item>
         <item name="strokeColor">@color/selector_card_stroke</item>
+        <item name="cardForegroundColor">@color/selector_card_foreground</item>
         <item name="strokeWidth">@dimen/border_width</item>
         <item name="cardElevation">0dp</item>
         <item name="cardCornerRadius">@dimen/radius_medium</item>
@@ -449,5 +450,17 @@
     <style name="ShapeAppearance.App.Pill" parent="ShapeAppearance.Material3.LargeComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Baris keuntungan di pop-up langganan: ikon centang hijau + teks. -->
+    <style name="Widget.App.SubscribeBenefit" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_2</item>
+        <item name="android:drawableStart">@drawable/ic_check_circle</item>
+        <item name="android:drawableTint">?attr/color_success</item>
+        <item name="android:drawablePadding">@dimen/space_3</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.BodySmall</item>
     </style>
 </resources>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Langganan & template premium (docs/rancangan/demo-payment-gateway.md). -->
+<resources>
+    <string name="payment_subscription_title">Langganan OrgSpace</string>
+    <string name="payment_subscription_plan_body">Paket %1$s: bikin website tanpa batas selama %2$d hari.</string>
+    <string name="payment_template_title">Beli template premium</string>
+    <string name="payment_template_body">%1$s adalah template premium. Sekali beli, bisa dipakai untuk semua websitemu.</string>
+    <string name="payment_pay">Bayar %1$s</string>
+    <string name="payment_open_again">Buka halaman bayar lagi</string>
+    <string name="payment_try_again">Bayar ulang</string>
+    <string name="payment_done">Selesai</string>
+    <string name="payment_check_status">Cek status pembayaran</string>
+    <string name="payment_copy_link">Salin link pembayaran (debug)</string>
+    <string name="payment_link_copied">Link pembayaran disalin</string>
+    <string name="payment_waiting">Selesaikan pembayaran di halaman Midtrans, lalu kembali ke app. Status dicek otomatis.</string>
+    <string name="payment_still_pending">Pembayaran belum diterima. Kalau sudah bayar, tunggu sebentar lalu cek lagi.</string>
+    <string name="payment_paid">Pembayaran berhasil.</string>
+    <string name="payment_expired">Pembayaran kedaluwarsa atau dibatalkan. Silakan bayar ulang.</string>
+    <string name="payment_no_browser">Tidak ada browser untuk membuka halaman pembayaran.</string>
+
+    <!-- Pop-up ajakan langganan (dialog_subscribe_prompt): jatah gratis habis / langganan berakhir. -->
+    <string name="billing_limit_title">Yah, jatah gratismu sudah habis!</string>
+    <string name="billing_limit_body">Yuk langganan, biar organisasimu bisa terus bikin website baru!</string>
+    <string name="billing_expired_title">Yah, langgananmu sudah berakhir</string>
+    <string name="billing_expired_body">Website ini lagi istirahat karena langgananmu berakhir. Yuk perpanjang biar online lagi!</string>
+    <string name="billing_benefit_unlimited">Bikin website baru tanpa batas</string>
+    <string name="billing_benefit_free_safe">Website gratismu tetap online</string>
+    <string name="billing_benefit_unlock">Website-mu langsung online lagi</string>
+    <string name="billing_benefit_easy_pay">Bayar mudah lewat e-wallet</string>
+    <string name="billing_subscribe_now">Langganan sekarang</string>
+    <string name="billing_renew_now">Perpanjang sekarang</string>
+    <string name="billing_later">Nanti dulu</string>
+    <!-- Pop-up saat app dibuka dan langganan sudah habis (ExpiredReminder). -->
+    <string name="billing_ended_title">Yah, langgananmu udah habis nih</string>
+    <string name="billing_ended_body">Website yang kamu bikin selama langganan lagi istirahat dulu. Lanjut langganan lagi yuk, biar semuanya online lagi!</string>
+    <string name="billing_ended_button">Lanjut langganan</string>
+    <string name="settings_subscription">Langganan</string>
+
+    <!-- Layar Langganan (dialog_subscription): pilih paket 1 bulan / 3 bulan / 1 tahun. -->
+    <string name="subscription_title">Langganan</string>
+    <string name="subscription_headline">Bikin website tanpa batas</string>
+    <string name="subscription_status_free">Jatah website gratis: %1$d dari %2$d terpakai</string>
+    <string name="subscription_status_ended">Langganan berakhir %1$s</string>
+    <string name="subscription_status_active">Langganan aktif sampai %1$s</string>
+    <string name="subscription_benefit_unlimited">Website baru sebanyak yang kamu mau</string>
+    <string name="subscription_benefit_online">Website-mu tetap online selama berlangganan</string>
+    <string name="subscription_benefit_pay">Bayar lewat GoPay, DANA, QRIS, atau transfer bank</string>
+    <string name="subscription_choose_plan">Pilih paket</string>
+    <string name="subscription_name_months">%1$d Bulan</string>
+    <string name="subscription_name_years">%1$d Tahun</string>
+    <string name="subscription_label_months">%1$d bulan</string>
+    <string name="subscription_label_years">%1$d tahun</string>
+    <string name="subscription_detail_single">%1$d hari</string>
+    <string name="subscription_detail_multi">≈ %1$s/bulan</string>
+    <string name="subscription_badge_save">Hemat %1$d%%</string>
+    <string name="subscription_cta">Langganan %1$s · %2$s</string>
+    <string name="subscription_cta_renew">Perpanjang %1$s · %2$s</string>
+    <string name="subscription_fine_print">Sekali bayar, tidak diperpanjang otomatis. Pembayaran diproses Midtrans.</string>
+
+    <string name="premium_badge">Premium %1$s</string>
+    <string name="premium_buy">Beli %1$s</string>
+    <string name="premium_needs_purchase">Template premium. Beli dulu untuk mengunduh dan memakainya.</string>
+
+    <string name="pricing_title">Harga template</string>
+    <string name="pricing_premium_switch">Template premium (berbayar)</string>
+    <string name="pricing_price_hint">Harga (Rp)</string>
+    <string name="pricing_save">Simpan harga</string>
+    <string name="pricing_saved">Harga template disimpan</string>
+    <string name="pricing_invalid">Isi harga antara Rp1.000 dan Rp10.000.000</string>
+    <string name="earnings_summary">Penjualan template premium: %1$d · Pendapatan bersih %2$s (setelah fee OrgSpace %3$d%%)</string>
+</resources>

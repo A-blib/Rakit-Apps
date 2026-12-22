@@ -108,7 +108,8 @@ public class ProviderTemplateService {
         return new TemplateDetailResponse(template.getId(), template.getName(), template.getCategory(),
                 template.getThumbnailUrl(), template.getStatus(), template.getWarningCount(), totals[0], totals[1],
                 template.getCreatedAt(), template.getUpdatedAt(), template.getPublishedAt(), latestCheckOf(templateId),
-                template.isCommentsEnabled(), commentRepository.countByTemplateId(templateId));
+                template.isCommentsEnabled(), commentRepository.countByTemplateId(templateId),
+                template.isPremium(), template.getPrice());
     }
 
     /** GET /templates/{id}/checks/latest: hanya pemilik template yang boleh melihat. */

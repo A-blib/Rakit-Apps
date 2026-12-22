@@ -97,6 +97,15 @@ public enum ErrorCode {
     DOMAIN_DNS_NOT_READY(HttpStatus.CONFLICT, "DNS domain belum mengarah ke server atau belum terpropagasi."),
     DOMAIN_TXT_MISMATCH(HttpStatus.CONFLICT, "Record verifikasi TXT tidak cocok."),
     DOMAIN_NOT_FOUND(HttpStatus.NOT_FOUND, "Domain tidak ditemukan."),
+    // Langganan & template premium (docs/rancangan/demo-payment-gateway.md)
+    SUBSCRIPTION_REQUIRED(HttpStatus.PAYMENT_REQUIRED, "Jatah website gratis sudah habis. Berlangganan untuk membuat website lagi."),
+    // Website dari masa langganan yang dikunci karena langganan habis (app menampilkan pop-up "perpanjang").
+    SUBSCRIPTION_EXPIRED(HttpStatus.PAYMENT_REQUIRED, "Langganan habis. Perpanjang langganan untuk mengaktifkan website ini lagi."),
+    TEMPLATE_NOT_PURCHASED(HttpStatus.PAYMENT_REQUIRED, "Template ini premium. Beli dulu untuk memakainya."),
+    ALREADY_PURCHASED(HttpStatus.CONFLICT, "Kamu sudah membeli template ini."),
+    PAYMENT_NOT_CONFIGURED(HttpStatus.SERVICE_UNAVAILABLE, "Pembayaran belum disiapkan di server."),
+    PAYMENT_GATEWAY_FAILED(HttpStatus.BAD_GATEWAY, "Layanan pembayaran sedang bermasalah. Coba lagi beberapa saat."),
+    INVALID_SIGNATURE(HttpStatus.UNAUTHORIZED, "Tanda tangan notifikasi pembayaran tidak valid."),
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "Silakan masuk terlebih dahulu."),
     NOT_FOUND(HttpStatus.NOT_FOUND, "Data tidak ditemukan."),
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Terjadi kesalahan di server.");

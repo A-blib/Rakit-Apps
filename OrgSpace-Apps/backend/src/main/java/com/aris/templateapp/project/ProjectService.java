@@ -1,5 +1,6 @@
 package com.aris.templateapp.project;
 
+import com.aris.templateapp.billing.BillingService;
 import com.aris.templateapp.common.exception.ApiException;
 import com.aris.templateapp.common.exception.ErrorCode;
 import com.aris.templateapp.config.AppProperties;
@@ -55,6 +56,7 @@ public class ProjectService {
     private final ProjectAssetStorage assetStorage;
     private final OrgLogoStorage logoStorage;
     private final ActivityService activityService;
+    private final BillingService billing;
     private final AppProperties properties;
     private final JdbcClient jdbc;
     private final JsonMapper jsonMapper;
@@ -76,6 +78,7 @@ public class ProjectService {
         String base = requestedName == null || requestedName.isBlank() ? template.getName() : requestedName.strip();
         Project project = new Project(organizationId, websiteService.uniqueName(organizationId, base),
                 ProjectMode.TEMPLATE, userId);
+        project.setCreatedWithPlan(billing.claimWebsiteSlot(userId, templateId));
         project.setSourceTemplateId(templateId);
         project.setTemplateVersion(templateVersion);
         project = projectRepository.saveAndFlush(project);

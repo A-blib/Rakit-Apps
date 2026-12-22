@@ -30,7 +30,7 @@ public final class WebsiteMapper {
     public static Website toModel(String organizationId, WebsiteSummaryDto dto) {
         return new Website(dto.id, organizationId, dto.name, modeOf(dto.mode), WebsiteStatus.fromValue(dto.status),
                 dto.hasUnpublishedChanges, dto.siteUrl, dto.missingCount, dto.thumbnailUrl, millis(dto.createdAt),
-                millis(dto.updatedAt), dto.updatedByName, dto.lockedBy == null ? null : dto.lockedBy.name);
+                millis(dto.updatedAt), dto.updatedByName, dto.lockedBy == null ? null : dto.lockedBy.name, dto.billingLocked);
     }
 
     public static WebsitePage toModel(String organizationId, WebsiteListDto dto) {
@@ -74,6 +74,7 @@ public final class WebsiteMapper {
         entity.updatedAt = website.updatedAt;
         entity.updatedByName = website.updatedByName;
         entity.lockedByName = website.lockedByName;
+        entity.billingLocked = website.billingLocked;
         entity.cachedAt = cachedAt;
         return entity;
     }
@@ -82,7 +83,7 @@ public final class WebsiteMapper {
         return new Website(entity.id, entity.organizationId, entity.name, modeOf(entity.mode),
                 WebsiteStatus.fromValue(entity.status), entity.hasUnpublishedChanges, entity.siteUrl,
                 entity.missingCount, entity.thumbnailUrl, entity.createdAt, entity.updatedAt, entity.updatedByName,
-                entity.lockedByName);
+                entity.lockedByName, entity.billingLocked);
     }
 
     static ProjectMode modeOf(@Nullable String value) {

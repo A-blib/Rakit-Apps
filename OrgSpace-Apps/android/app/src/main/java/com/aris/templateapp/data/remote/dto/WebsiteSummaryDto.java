@@ -18,6 +18,8 @@ public class WebsiteSummaryDto {
     public String updatedAt;
     public String updatedByName;
     public LockHolderDto lockedBy;
+    /** Langganan pembuatnya habis: situs dimatikan sampai langganan diperpanjang. */
+    public boolean billingLocked;
 
     public static class LockHolderDto {
         public String name;

@@ -181,7 +181,9 @@
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
         <!-- Splash digambar sistem tanpa tema app, jadi memakai warna palet mentah. -->
         <item name="windowSplashScreenBackground">@color/palette_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <!-- Sengaja tanpa lambang (keputusan Aris, 21 Des 2026): logo cukup tampil di layar pembuka StartupFragment.
+             Splash tidak dibuang, karena tanpa ini Android 12+ menampilkan ikon launcher di sini. -->
+        <item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>
         <item name="postSplashScreenTheme">@style/Theme.App</item>
     </style>
 </resources>

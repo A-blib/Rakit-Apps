@@ -61,6 +61,9 @@ public class WebsiteEntity {
     @ColumnInfo(name = "locked_by_name")
     public String lockedByName;
 
+    @ColumnInfo(name = "billing_locked", defaultValue = "0")
+    public boolean billingLocked;
+
     /** Kapan baris ini diambil dari server (teks "Data terakhir disimpan ..."). */
     @ColumnInfo(name = "cached_at")
     public long cachedAt;

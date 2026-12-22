@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pop-up ajakan langganan (BillingDialogs): robot di kartu gradasi, copy, keuntungan, dua tombol. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusableInTouchMode="true"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/space_6"
+        android:paddingTop="@dimen/space_6"
+        android:paddingBottom="@dimen/space_4">
+        <!-- focusableInTouchMode: fokus awal jatuh ke wadah ini, bukan ke tombol, jadi dialog tidak tergulir ke bawah. -->
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_subscribe_hero"
+            android:paddingVertical="@dimen/space_3">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/subscribe_robot_height"
+                android:layout_gravity="center"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ill_robot_subscribe" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.App.Headline"
+            tools:text="@string/billing_limit_title" />
+
+        <TextView
+            android:id="@+id/body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.App.Body"
+            android:textColor="?attr/color_muted"
+            tools:text="@string/billing_limit_body" />
+
+        <TextView
+            android:id="@+id/benefit_first"
+            style="@style/Widget.App.SubscribeBenefit"
+            android:layout_marginTop="@dimen/space_4"
+            tools:text="@string/billing_benefit_unlimited" />
+
+        <TextView
+            android:id="@+id/benefit_second"
+            style="@style/Widget.App.SubscribeBenefit"
+            tools:text="@string/billing_benefit_free_safe" />
+
+        <TextView
+            style="@style/Widget.App.SubscribeBenefit"
+            android:text="@string/billing_benefit_easy_pay" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/subscribe_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:text="@string/billing_subscribe_now"
+            app:icon="@drawable/ic_payment"
+            app:iconGravity="textStart" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/later_button"
+            style="@style/Widget.App.Button.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_1"
+            android:text="@string/billing_later" />
+    </LinearLayout>
+</ScrollView>

@@ -60,6 +60,8 @@
     <dimen name="workspace_switcher_logo_size">28dp</dimen>
     <dimen name="illustration_size">200dp</dimen>
     <dimen name="state_illustration_size">120dp</dimen>
+    <!-- Tinggi robot di pop-up langganan; cukup kecil agar pop-up muat tanpa digulir di HP 6 inci. -->
+    <dimen name="subscribe_robot_height">112dp</dimen>
     <dimen name="list_item_min_height">56dp</dimen>
     <dimen name="page_dot_size">6dp</dimen>
     <dimen name="page_dot_active_width">20dp</dimen>
