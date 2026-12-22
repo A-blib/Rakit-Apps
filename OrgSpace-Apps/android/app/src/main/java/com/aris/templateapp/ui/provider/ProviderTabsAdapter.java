@@ -5,7 +5,7 @@ import androidx.fragment.app.Fragment;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 /**
- * Isi 4 tab Dashboard Provider untuk ViewPager2. Urutan halaman = urutan menu bottom navigation
+ * Isi 5 tab Dashboard Provider untuk ViewPager2. Urutan halaman = urutan menu bottom navigation
  * (lihat {@link ProviderDashboardFragment#TABS}).
  */
 class ProviderTabsAdapter extends FragmentStateAdapter {
@@ -25,6 +25,8 @@ class ProviderTabsAdapter extends FragmentStateAdapter {
             case 2:
                 return new ProviderTemplatesFragment();
             case 3:
+                return new EarningsFragment();
+            case 4:
                 return new ProviderProfileFragment();
             case 0:
             default:

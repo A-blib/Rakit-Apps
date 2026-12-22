@@ -68,4 +68,19 @@
     <string name="pricing_saved">Harga template disimpan</string>
     <string name="pricing_invalid">Isi harga antara Rp1.000 dan Rp10.000.000</string>
     <string name="earnings_summary">Penjualan template premium: %1$d · Pendapatan bersih %2$s (setelah fee OrgSpace %3$d%%)</string>
+
+    <!-- Tab Pendapatan provider (fragment_earnings). -->
+    <string name="earnings_chart_title">Pendapatan bersih 6 bulan terakhir</string>
+    <string name="earnings_chart_empty">Belum ada penjualan dalam 6 bulan terakhir.</string>
+    <string name="earnings_summary_title">Rincian</string>
+    <string name="earnings_net_label">Total pendapatan bersih</string>
+    <string name="earnings_month">Bulan ini: %1$s</string>
+    <string name="earnings_gross">Penjualan kotor: %1$s</string>
+    <string name="earnings_sales">%1$d kali terjual</string>
+    <string name="earnings_fee">Fee OrgSpace: %1$s</string>
+    <string name="earnings_fee_detail">%1$d%% per penjualan</string>
+    <string name="earnings_payout_note">Pencairan ke rekening belum tersedia di app.</string>
+    <string name="earnings_templates_title">Per template</string>
+    <string name="earnings_template_detail">%1$s bersih · %2$d kali terjual</string>
+    <string name="earnings_templates_empty">Belum ada template premium. Buka detail template, lalu aktifkan Template premium untuk mulai berjualan.</string>
 </resources>
