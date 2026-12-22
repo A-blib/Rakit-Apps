@@ -3,6 +3,7 @@ package com.aris.templateapp.billing;
 import com.aris.templateapp.TestcontainersConfiguration;
 import com.aris.templateapp.common.exception.ApiException;
 import com.aris.templateapp.common.exception.ErrorCode;
+import com.aris.templateapp.project.ProjectRepository;
 import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -56,6 +57,9 @@ class BillingPaymentIntegrationTest {
 
     @Autowired
     private BillingService billing;
+
+    @Autowired
+    private ProjectRepository projects;
 
     @MockitoSpyBean
     private MidtransClient midtrans;
@@ -125,6 +129,9 @@ class BillingPaymentIntegrationTest {
         assertThat(billing.lockExpired()).isEqualTo(1);
         assertThat(siteStatus(freeProject)).isEqualTo("online");
         assertThat(siteStatus(paidProject)).isEqualTo("offline");
+        // Terbit/aktifkan ulang website yang dikunci ditolak dengan kode khusus (app: pop-up "perpanjang langganan").
+        assertThatThrownBy(() -> billing.requireNotLocked(projects.findById(paidProject).orElseThrow()))
+                .extracting(e -> ((ApiException) e).getErrorCode()).isEqualTo(ErrorCode.SUBSCRIPTION_EXPIRED);
 
         // Diperpanjang: website yang dikunci hidup lagi.
         billing.extendSubscription(clientId);

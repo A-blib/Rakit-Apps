@@ -120,8 +120,7 @@ public class BillingService {
     /** Website yang dikunci karena langganan habis tidak bisa diterbitkan/diaktifkan lagi sebelum langganan diperpanjang. */
     public void requireNotLocked(Project project) {
         if (project.isBillingLocked()) {
-            throw new ApiException(ErrorCode.SUBSCRIPTION_REQUIRED,
-                    "Langganan habis. Perpanjang langganan untuk mengaktifkan website ini lagi.")
+            throw new ApiException(ErrorCode.SUBSCRIPTION_EXPIRED)
                     .withDetails(Map.of("freeLimit", freeWebsites, "subscriptionPrice", subscriptionPrice));
         }
     }
