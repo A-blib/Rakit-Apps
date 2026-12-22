@@ -2,6 +2,7 @@ import { apiFetch } from "./http";
 import type {
   ActivePlatforms,
   AdminMe,
+  AdminRevenue,
   AdminUser,
   DocDetail,
   DocRequest,
@@ -32,6 +33,7 @@ import type {
 export const adminApi = {
   me: (token: string) => apiFetch<AdminMe>("/admin/me", { token }),
   system: (token: string) => apiFetch<SystemInfo>("/admin/system", { token }),
+  revenue: (token: string) => apiFetch<AdminRevenue>("/admin/revenue", { token }),
 
   // ---------- monitoring ----------
   overview: (token: string, period: StatsPeriod) =>

@@ -295,6 +295,19 @@ export interface SystemInfo {
   schemaVersion: string | null;
 }
 
+/** GET /admin/revenue — dari pembayaran lunas. orgspaceIncome = langganan + fee template. */
+export interface AdminRevenue {
+  subscriptionCount: number;
+  subscriptionAmount: number;
+  templateSales: number;
+  templateGross: number;
+  platformFee: number;
+  /** Bagian provider (harga − fee) yang masih harus dicairkan ke mereka. */
+  providerShare: number;
+  orgspaceIncome: number;
+  feePercent: number;
+}
+
 // ---------- Kritik & saran ----------
 
 export type FeedbackStatus = "new" | "in_progress" | "resolved" | "closed";
