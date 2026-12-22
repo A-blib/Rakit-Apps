@@ -1,10 +1,12 @@
 package com.aris.templateapp.ui.website;
 
+import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -12,6 +14,7 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -75,6 +78,7 @@ public class WebsiteManageFragment extends Fragment {
         binding.toolbar.setTitle(WebsiteArgs.name(this));
         binding.toolbar.setNavigationOnClickListener(v -> NavHostFragment.findNavController(this).navigateUp());
         binding.toolbar.inflateMenu(R.menu.menu_website_manage);
+        showMenuIcons(binding.toolbar.getMenu());
         binding.toolbar.setOnMenuItemClickListener(item -> {
             onMenu(item.getItemId());
             return true;
@@ -283,6 +287,14 @@ public class WebsiteManageFragment extends Fragment {
             return;
         }
         EditorNav.openWebsiteEditor(this, detail);
+    }
+
+    @SuppressLint("RestrictedApi")
+    private static void showMenuIcons(Menu menu) {
+        // Menu ⋮ toolbar menyembunyikan ikon secara bawaan, dan belum ada API publik untuk menampilkannya.
+        if (menu instanceof MenuBuilder) {
+            ((MenuBuilder) menu).setOptionalIconsVisible(true);
+        }
     }
 
     private void onMenu(int itemId) {

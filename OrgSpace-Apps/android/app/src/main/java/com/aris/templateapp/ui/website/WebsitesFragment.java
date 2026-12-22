@@ -11,9 +11,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.PopupMenu;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
@@ -252,11 +252,11 @@ public class WebsitesFragment extends Fragment {
         PopupMenu popup = new PopupMenu(requireContext(), anchor);
         Menu menu = popup.getMenu();
         // Duplikat sengaja tidak ditawarkan (keputusan Aris, 21 Des 2026).
-        menu.add(Menu.NONE, R.string.project_rename, 0, R.string.project_rename);
-        menu.add(Menu.NONE, R.string.website_export, 1, R.string.website_export);
+        menu.add(Menu.NONE, R.string.project_rename, 0, R.string.project_rename).setIcon(R.drawable.ic_edit);
+        menu.add(Menu.NONE, R.string.website_export, 1, R.string.website_export).setIcon(R.drawable.ic_download);
         // Hapus hanya untuk Pemilik (G3); backend tetap menolak peran lain.
         if (workspace != null && workspace.getRole() == WorkspaceRole.OWNER) {
-            menu.add(Menu.NONE, R.string.project_delete, 2, R.string.project_delete);
+            menu.add(Menu.NONE, R.string.project_delete, 2, R.string.project_delete).setIcon(R.drawable.ic_delete);
         }
         popup.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
@@ -275,6 +275,7 @@ public class WebsitesFragment extends Fragment {
             }
             return true;
         });
+        popup.setForceShowIcon(true);
         popup.show();
     }
 
