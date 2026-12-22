@@ -113,6 +113,7 @@ public class TemplateDownloadFragment extends Fragment {
             showPurchase(state.detail);
             return;
         }
+        binding.progressTitle.setText(R.string.template_download_preparing);
         binding.retry.setText(R.string.action_retry);
         binding.retry.setOnClickListener(v -> viewModel.startDownload());
         boolean failed = state.phase == DownloadState.Phase.FAILED;
@@ -163,6 +164,7 @@ public class TemplateDownloadFragment extends Fragment {
 
     private void showPurchase(GalleryTemplateDetailDto detail) {
         int price = detail.price == null ? 0 : detail.price;
+        binding.progressTitle.setText(R.string.payment_template_title);
         binding.progress.setVisibility(View.GONE);
         binding.progressText.setText(getString(R.string.premium_badge, Rupiah.format(price)));
         binding.progressBody.setText(R.string.premium_needs_purchase);

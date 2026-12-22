@@ -2632,8 +2632,20 @@ Keys) di `.env` root, lalu `docker compose up -d`. Kosong = tombol Bayar menjawa
 bayar di simulator: rancangan bagian 7. Test: `BillingPaymentIntegrationTest` (jatah 3 gratis, pengunci, webhook
 signature salah/benar/dobel, nominal tidak cocok, bayar tanpa webhook).
 
-**Belum ada:** saldo & pencairan ke provider (admin payout), riwayat pembayaran di app, dan uji dengan akun Sandbox
-sungguhan di HP.
+**Uji di HP (22 Desember 2026, akun Midtrans Sandbox sungguhan, realme RMX3151):**
+
+| Skenario | Hasil |
+|---|---|
+| Pengaturan → Langganan → Bayar Rp49.000 → GoPay → GoPay Simulator **Pay** → tutup tab | Lulus. App langsung menampilkan "Pembayaran berhasil."; order `paid` (`gopay`), langganan aktif 30 hari, lembar Langganan berubah jadi "Langganan aktif sampai …" |
+| Galeri: template premium berlabel "Premium Rp25.000" → Beli → bayar → kembali | Lulus. Order `paid`, fee Rp2.500 tercatat, `template_purchases` terisi, lalu app langsung mengunduh template dan membuka editor. `GET /providers/me/earnings` = 1 penjualan, bersih Rp22.500 |
+
+Catatan dari uji: Chrome di HP Aris dikunci *Kunci Aplikasi* realme, jadi halaman bayar pertama kali meminta PIN
+privasi HP. Sekali waktu `adb reverse` hilang saat kembali dari browser sehingga app menampilkan "Koneksi internetmu
+putus"; setelah `adb reverse` diulang, tombol **Cek status pembayaran** langsung mendapat status lunas (order tetap aman
+karena status selalu ditanyakan ulang ke Midtrans). Webhook tidak dipakai saat uji (backend hanya `localhost`).
+
+**Belum ada:** saldo & pencairan ke provider (admin payout), riwayat pembayaran di app. Saklar premium di layar
+provider dan pop-up "Jatah website gratis habis" belum dicoba di HP (sudah tercakup integration test).
 
 ## 33ah. Splash tanpa lambang + ikon di menu ⋮ (21 Desember 2026)
 

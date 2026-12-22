@@ -1,6 +1,7 @@
 # Demo Payment Gateway (Langganan & Template Premium)
 
-> **Status:** sudah dibangun (backend + Android, 21–22 Desember 2026), belum diuji dengan akun Midtrans Sandbox sungguhan.
+> **Status:** sudah dibangun (backend + Android, 21–22 Desember 2026) dan diuji di HP dengan akun Midtrans Sandbox
+> sungguhan (langganan + beli template premium lewat GoPay Simulator, 22 Desember 2026).
 > Yang berbeda dari rancangan ini dicatat di bagian 11.
 >
 > Dibuat: 21 Desember 2026. Konteks: tugas kuliah. Semua pembayaran memakai **Midtrans Sandbox** (uang palsu).
