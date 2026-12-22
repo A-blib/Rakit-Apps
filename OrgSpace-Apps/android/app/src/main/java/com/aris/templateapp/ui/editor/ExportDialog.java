@@ -303,9 +303,10 @@ public class ExportDialog extends DialogFragment {
             binding.progressText.setText(getString(R.string.publish_direct_failed,
                     state.errorMessage != null ? state.errorMessage : ""));
             binding.progressText.setTextColor(requireContext().getColor(R.color.color_error));
-            if ("SUBSCRIPTION_REQUIRED".equals(state.errorCode) && state != promptedState) {
+            if (com.aris.templateapp.ui.billing.BillingDialogs.needsSubscription(state.errorCode)
+                    && state != promptedState) {
                 promptedState = state;
-                com.aris.templateapp.ui.billing.BillingDialogs.askSubscribe(this, state.errorMessage);
+                com.aris.templateapp.ui.billing.BillingDialogs.askSubscribe(this, state.errorCode);
             }
         } else if (state.phase == TemplateEditorViewModel.PublishPhase.SUCCESS && state.result != null) {
             Fragment editor = requireParentFragment();

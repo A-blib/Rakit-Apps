@@ -19,8 +19,18 @@
     <string name="payment_expired">Pembayaran kedaluwarsa atau dibatalkan. Silakan bayar ulang.</string>
     <string name="payment_no_browser">Tidak ada browser untuk membuka halaman pembayaran.</string>
 
-    <string name="billing_limit_title">Jatah website gratis habis</string>
-    <string name="billing_subscribe">Langganan</string>
+    <!-- Pop-up ajakan langganan (dialog_subscribe_prompt): jatah gratis habis / langganan berakhir. -->
+    <string name="billing_limit_title">Yah, jatah gratismu sudah habis!</string>
+    <string name="billing_limit_body">Yuk langganan, biar organisasimu bisa terus bikin website baru!</string>
+    <string name="billing_expired_title">Yah, langgananmu sudah berakhir</string>
+    <string name="billing_expired_body">Website ini lagi istirahat karena langgananmu berakhir. Yuk perpanjang biar online lagi!</string>
+    <string name="billing_benefit_unlimited">Bikin website baru tanpa batas</string>
+    <string name="billing_benefit_free_safe">Website gratismu tetap online</string>
+    <string name="billing_benefit_unlock">Website-mu langsung online lagi</string>
+    <string name="billing_benefit_easy_pay">Bayar mudah lewat e-wallet</string>
+    <string name="billing_subscribe_now">Langganan sekarang</string>
+    <string name="billing_renew_now">Perpanjang sekarang</string>
+    <string name="billing_later">Nanti dulu</string>
     <string name="settings_subscription">Langganan</string>
 
     <string name="premium_badge">Premium %1$s</string>

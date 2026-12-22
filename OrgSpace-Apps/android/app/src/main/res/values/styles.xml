@@ -450,4 +450,16 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
     </style>
+
+    <!-- Baris keuntungan di pop-up langganan: ikon centang hijau + teks. -->
+    <style name="Widget.App.SubscribeBenefit" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_2</item>
+        <item name="android:drawableStart">@drawable/ic_check_circle</item>
+        <item name="android:drawableTint">?attr/color_success</item>
+        <item name="android:drawablePadding">@dimen/space_3</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.BodySmall</item>
+    </style>
 </resources>

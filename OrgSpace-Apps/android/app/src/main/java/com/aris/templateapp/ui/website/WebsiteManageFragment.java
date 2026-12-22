@@ -144,9 +144,9 @@ public class WebsiteManageFragment extends Fragment {
         });
         viewModel.getFailure().observe(getViewLifecycleOwner(), event -> {
             ApiError error = event.getContentIfNotHandled();
-            if (error != null && BillingDialogs.SUBSCRIPTION_REQUIRED.equals(error.getCode())) {
+            if (error != null && BillingDialogs.needsSubscription(error.getCode())) {
                 // Website dikunci karena langganan habis: tawarkan perpanjang, lalu situsnya hidup lagi sendiri.
-                BillingDialogs.askSubscribe(this, error.getMessage());
+                BillingDialogs.askSubscribe(this, error.getCode());
             } else if (error != null) {
                 String text = "CONFIRM_NAME_MISMATCH".equals(error.getCode())
                         ? getString(R.string.error_website_name_mismatch)

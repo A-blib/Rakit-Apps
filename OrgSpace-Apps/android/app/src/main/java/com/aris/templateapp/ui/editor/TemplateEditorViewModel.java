@@ -704,7 +704,7 @@ public class TemplateEditorViewModel extends ViewModel {
         public final DirectPublishResponseDto result;
         @Nullable
         public final String errorMessage;
-        /** Kode error server, mis. SUBSCRIPTION_REQUIRED (jatah website gratis habis). */
+        /** Kode error server, mis. SUBSCRIPTION_REQUIRED (jatah gratis habis) / SUBSCRIPTION_EXPIRED. */
         @Nullable
         public final String errorCode;
 

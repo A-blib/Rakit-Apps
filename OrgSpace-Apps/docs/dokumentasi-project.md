@@ -2610,8 +2610,9 @@ Kenapa begini:
 
 `GET /api/templates/{id}` kini membawa `premium`, `price`, dan `canUse`; `GET /api/templates/{id}/package` membalas
 **402 `TEMPLATE_NOT_PURCHASED`** untuk template premium yang belum dibeli. Website baru (terbit pertama, duplikat)
-yang melewati jatah gratis tanpa langganan dibalas **402 `SUBSCRIPTION_REQUIRED`**; kode yang sama dipakai saat
-website yang dikunci coba diterbitkan, diaktifkan, atau dibangun ulang.
+yang melewati jatah gratis tanpa langganan dibalas **402 `SUBSCRIPTION_REQUIRED`**. Website yang dikunci karena
+langganan habis lalu coba diterbitkan, diaktifkan, atau dibangun ulang dibalas **402 `SUBSCRIPTION_EXPIRED`**; dua
+kode ini dipisah supaya app bisa menampilkan copy yang tepat ("jatah habis" vs "langganan berakhir").
 
 **Pengunci langganan habis:** `BillingService.lockExpired()` (`@Scheduled`, tiap 10 menit) menandai
 `billing_locked = true` dan mematikan situsnya (`sites.status = offline`). Hosting sudah menampilkan halaman "belum
@@ -2622,7 +2623,7 @@ diterbitkan atau sedang dinonaktifkan" untuk situs offline, jadi tidak ada perub
 | Layar | Isi | File |
 |---|---|---|
 | Lembar bayar | Judul, harga, tombol **Bayar** → Custom Tab Midtrans; saat kembali status dicek otomatis; tombol "Cek status"; khusus debug "Salin link pembayaran". Lunas → kirim Fragment Result `payment_paid` ke layar induk | `ui/billing/PaymentSheet`, `PaymentViewModel`, `sheet_payment.xml` |
-| Pop-up jatah habis | Muncul saat server membalas `SUBSCRIPTION_REQUIRED` di dialog Terbitkan (setelah lunas langsung terbit ulang) dan di halaman kelola website | `BillingDialogs`, `ExportDialog`, `WebsiteManageFragment` |
+| Pop-up ajakan langganan | Kartu gradasi berisi **robot lucu** (alis "yah…", pipi merona, tangan melambai, baterai lemah di dada), judul, copy singkat, 3 poin keuntungan, tombol **Langganan sekarang / Nanti dulu**. Dua versi: `SUBSCRIPTION_REQUIRED` → "Yah, jatah gratismu sudah habis!", `SUBSCRIPTION_EXPIRED` → "Yah, langgananmu sudah berakhir" (tombol "Perpanjang sekarang"). Muncul di dialog Terbitkan (setelah lunas langsung terbit ulang) dan di halaman kelola website. Robot digambar sebagai vector dengan warna token tema, jadi biru-kuning di tema Terang/Gelap biru dan abu-putih di Gelap monokrom. Ukurannya dipas agar muat tanpa digulir di HP 6 inci (dicoba di realme 8i) | `BillingDialogs`, `dialog_subscribe_prompt.xml`, `ill_robot_subscribe.xml`, `bg_subscribe_hero.xml`, `ExportDialog`, `WebsiteManageFragment` |
 | Pengaturan → Langganan | Membuka lembar bayar langganan berisi jatah terpakai dan tanggal habis | `SettingsFragment`, `fragment_settings.xml` |
 | Galeri & unduh template | Label "Premium Rp…"; template premium yang belum dibeli menampilkan tombol **Beli** alih-alih mengunduh | `GalleryAdapter`, `TemplateDownloadFragment`, `DownloadState.NEEDS_PURCHASE` |
 | Detail template provider | Saklar **Template premium** + harga + Simpan; ringkasan penjualan & pendapatan bersih | `TemplateDetailFragment`, `fragment_template_detail.xml` |
@@ -2645,7 +2646,9 @@ putus"; setelah `adb reverse` diulang, tombol **Cek status pembayaran** langsung
 karena status selalu ditanyakan ulang ke Midtrans). Webhook tidak dipakai saat uji (backend hanya `localhost`).
 
 **Belum ada:** saldo & pencairan ke provider (admin payout), riwayat pembayaran di app. Saklar premium di layar
-provider dan pop-up "Jatah website gratis habis" belum dicoba di HP (sudah tercakup integration test).
+provider belum dicoba di HP (sudah tercakup integration test). Pop-up jatah habis sudah dicoba di HP dengan akun
+`dummy4` (3 website gratis, tanpa langganan): terbit website ke-4 ditolak, pop-up robot muncul, dan tombol
+Langganan membuka lembar bayar.
 
 ## 33ah. Splash tanpa lambang + ikon di menu ⋮ (21 Desember 2026)
 
