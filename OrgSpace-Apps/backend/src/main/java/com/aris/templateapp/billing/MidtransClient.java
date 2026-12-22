@@ -90,16 +90,43 @@ public class MidtransClient {
         try {
             Map<String, Object> r = restClient.get().uri(apiUrl + "/v2/{id}/status", orderCode)
                     .retrieve().body(Map.class);
-            if (r == null || r.get("transaction_status") == null) {
-                return null;
-            }
-            return new Status((String) r.get("transaction_status"), (String) r.get("fraud_status"),
-                    new BigDecimal(String.valueOf(r.get("gross_amount"))), (String) r.get("payment_type"),
-                    (String) r.get("transaction_id"));
+            return toStatus(r);
         } catch (RestClientException | NumberFormatException e) {
             log.warn("Gagal cek status Midtrans {}: {}", orderCode, e.getMessage());
             return null;
         }
+    }
+
+    /**
+     * Cadangan saat {@link #status} tidak menemukan transaksi: DANA (Snap Open API) dicatat Midtrans dengan order_id
+     * miliknya sendiri, jadi {@code /v2/{order_id}/status} menjawab 404 walau sudah lunas. Status per token Snap tetap
+     * memakai order_id kita.
+     * shortcut: endpoint ini dipakai halaman Snap dan tidak ada di referensi API publik Midtrans; jika berubah, simpan
+     * transaction_id dari webhook lalu cek {@code /v2/{transaction_id}/status}.
+     */
+    @SuppressWarnings("unchecked")
+    public Status snapStatus(String orderCode, String snapToken) {
+        if (!enabled() || snapToken == null || snapToken.isBlank()) {
+            return null;
+        }
+        try {
+            Map<String, Object> r = restClient.get().uri(snapUrl + "/snap/v1/transactions/{token}/status", snapToken)
+                    .retrieve().body(Map.class);
+            // Token milik order lain tidak boleh melunasi order ini.
+            return r != null && orderCode.equals(r.get("order_id")) ? toStatus(r) : null;
+        } catch (RestClientException | NumberFormatException e) {
+            log.warn("Gagal cek status Snap {}: {}", orderCode, e.getMessage());
+            return null;
+        }
+    }
+
+    private static Status toStatus(Map<String, Object> r) {
+        if (r == null || r.get("transaction_status") == null) {
+            return null;
+        }
+        return new Status((String) r.get("transaction_status"), (String) r.get("fraud_status"),
+                new BigDecimal(String.valueOf(r.get("gross_amount"))), (String) r.get("payment_type"),
+                (String) r.get("transaction_id"));
     }
 
     /** signature_key webhook = SHA512(order_id + status_code + gross_amount + server key). */

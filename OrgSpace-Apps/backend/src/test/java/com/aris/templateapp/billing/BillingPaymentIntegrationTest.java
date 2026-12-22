@@ -225,6 +225,24 @@ class BillingPaymentIntegrationTest {
                 .andExpect(jsonPath("$.freeLimit").value(3));
     }
 
+    @Test
+    void danaPaidFoundThroughSnapTokenStatus() throws Exception {
+        String order = mockMvc.perform(post("/api/payments/subscription").header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        String code = JsonPath.read(order, "$.orderCode");
+
+        // DANA: /v2/{order_id}/status 404 (null); status per token Snap ("token" dari redirectUrl tiruan) yang tahu.
+        doReturn(null).when(midtrans).status(code);
+        doReturn(new MidtransClient.Status("settlement", "accept", new BigDecimal("49000.00"), "dana", "tx-dana"))
+                .when(midtrans).snapStatus(code, "token");
+        mockMvc.perform(get("/api/payments/{code}", code).header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
+                .andExpect(jsonPath("$.status").value("paid"))
+                .andExpect(jsonPath("$.paymentType").value("dana"));
+        mockMvc.perform(get("/api/billing/me").header(HttpHeaders.AUTHORIZATION, "Bearer " + clientToken))
+                .andExpect(jsonPath("$.subscriptionActive").value(true));
+    }
+
     private UUID project(UUID org, String plan) {
         UUID id = UUID.randomUUID();
         jdbc.update("""

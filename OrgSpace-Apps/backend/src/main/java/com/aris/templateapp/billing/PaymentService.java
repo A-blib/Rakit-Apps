@@ -146,6 +146,12 @@ public class PaymentService {
     private void sync(String orderCode) {
         MidtransClient.Status status = midtrans.status(orderCode);
         if (status == null) {
+            String redirectUrl = jdbc.sql("SELECT redirect_url FROM payment_orders WHERE order_code = :c")
+                    .param("c", orderCode).query(String.class).optional().orElse(null);
+            status = redirectUrl == null ? null
+                    : midtrans.snapStatus(orderCode, redirectUrl.substring(redirectUrl.lastIndexOf('/') + 1));
+        }
+        if (status == null) {
             return;
         }
         // FOR UPDATE: webhook dan app bisa menanyakan order yang sama bersamaan; efek lunas hanya boleh jalan sekali.
