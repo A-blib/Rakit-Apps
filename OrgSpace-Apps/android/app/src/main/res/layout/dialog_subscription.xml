@@ -102,10 +102,12 @@
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
+        <!-- Background menutup konten di belakangnya saat memuat/error (pola sama dengan layar lain). -->
         <com.aris.templateapp.ui.common.StateView
             android:id="@+id/state"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:background="?attr/color_background" />
     </FrameLayout>
 
     <com.google.android.material.divider.MaterialDivider
@@ -113,11 +115,13 @@
         android:layout_height="wrap_content" />
 
     <LinearLayout
+        android:id="@+id/bottom_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/screen_padding_horizontal"
-        android:paddingVertical="@dimen/space_4">
+        android:paddingVertical="@dimen/space_4"
+        android:visibility="invisible">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/subscribe_button"

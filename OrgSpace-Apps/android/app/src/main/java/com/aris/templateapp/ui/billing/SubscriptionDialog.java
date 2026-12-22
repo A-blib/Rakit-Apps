@@ -109,6 +109,8 @@ public class SubscriptionDialog extends DialogFragment {
         } else {
             summary = data;
             binding.state.hide();
+            // Tersembunyi sampai paket termuat: tanpa paket tombolnya kosong (hanya ikon).
+            binding.bottomBar.setVisibility(View.VISIBLE);
             bind(data);
         }
     }

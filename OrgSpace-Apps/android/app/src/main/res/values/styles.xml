@@ -75,6 +75,7 @@
     <style name="Widget.App.Card" parent="Widget.Material3.CardView.Outlined">
         <item name="cardBackgroundColor">?attr/color_surface</item>
         <item name="strokeColor">@color/selector_card_stroke</item>
+        <item name="cardForegroundColor">@color/selector_card_foreground</item>
         <item name="strokeWidth">@dimen/border_width</item>
         <item name="cardElevation">0dp</item>
         <item name="cardCornerRadius">@dimen/radius_medium</item>
