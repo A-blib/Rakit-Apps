@@ -51,6 +51,28 @@
 
   /* Shadow sangat ringan */
   --shadow-subtle: 0 1px 2px 0 rgba(12, 46, 91, 0.04);
+
+  /* Token "Ruang Digital Organisasi" (Navbar & Hero 3D) */
+  --hero-bg-start: #F7FAFF;
+  --hero-bg-end: #EAF2FF;
+  --hero-blue: #1677FF;
+  --hero-blue-soft: #8CC2FF;
+  --hero-navy: #0B1B3A;
+  --hero-muted: #52607A;
+  --hero-orange: #FF6A00;
+  --hero-orange-hover: #FF7A1A;
+  --hero-surface: rgba(255, 255, 255, 0.78);
+  --hero-surface-solid: #FFFFFF;
+  --hero-border: rgba(22, 119, 255, 0.14);
+  --hero-border-strong: rgba(22, 119, 255, 0.28);
+  --hero-grid-line: rgba(22, 119, 255, 0.13);
+  --hero-nav-bg: rgba(255, 255, 255, 0.60);
+  --hero-nav-bg-solid: rgba(255, 255, 255, 0.90);
+  --hero-nav-border: rgba(255, 255, 255, 0.80);
+  --hero-nav-border-solid: rgba(11, 27, 58, 0.10);
+  --hero-nav-shadow: 0 10px 30px -12px rgba(11, 27, 58, 0.14);
+  --hero-glow: rgba(22, 119, 255, 0.22);
+  --hero-glow-soft: rgba(140, 194, 255, 0.35);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -87,6 +109,28 @@
     --error: #F87171;
 
     --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+
+    /* Token Hero 3D Mode Gelap */
+    --hero-bg-start: #07101F;
+    --hero-bg-end: #0B1830;
+    --hero-blue: #3B8EFF;
+    --hero-blue-soft: #8CC2FF;
+    --hero-navy: #F2F6FF;
+    --hero-muted: #A9B9D4;
+    --hero-orange: #FF6A00;
+    --hero-orange-hover: #FF8026;
+    --hero-surface: rgba(16, 28, 51, 0.78);
+    --hero-surface-solid: #101C33;
+    --hero-border: rgba(140, 194, 255, 0.18);
+    --hero-border-strong: rgba(140, 194, 255, 0.36);
+    --hero-grid-line: rgba(140, 194, 255, 0.12);
+    --hero-nav-bg: rgba(16, 28, 51, 0.56);
+    --hero-nav-bg-solid: rgba(16, 28, 51, 0.90);
+    --hero-nav-border: rgba(140, 194, 255, 0.16);
+    --hero-nav-border-solid: rgba(140, 194, 255, 0.26);
+    --hero-nav-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
+    --hero-glow: rgba(22, 119, 255, 0.28);
+    --hero-glow-soft: rgba(140, 194, 255, 0.18);
   }
 }
 
@@ -124,6 +168,28 @@
   --error: #F87171;
 
   --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+
+  /* Token Hero 3D Mode Gelap */
+  --hero-bg-start: #07101F;
+  --hero-bg-end: #0B1830;
+  --hero-blue: #3B8EFF;
+  --hero-blue-soft: #8CC2FF;
+  --hero-navy: #F2F6FF;
+  --hero-muted: #A9B9D4;
+  --hero-orange: #FF6A00;
+  --hero-orange-hover: #FF8026;
+  --hero-surface: rgba(16, 28, 51, 0.78);
+  --hero-surface-solid: #101C33;
+  --hero-border: rgba(140, 194, 255, 0.18);
+  --hero-border-strong: rgba(140, 194, 255, 0.36);
+  --hero-grid-line: rgba(140, 194, 255, 0.12);
+  --hero-nav-bg: rgba(16, 28, 51, 0.56);
+  --hero-nav-bg-solid: rgba(16, 28, 51, 0.90);
+  --hero-nav-border: rgba(140, 194, 255, 0.16);
+  --hero-nav-border-solid: rgba(140, 194, 255, 0.26);
+  --hero-nav-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
+  --hero-glow: rgba(22, 119, 255, 0.28);
+  --hero-glow-soft: rgba(140, 194, 255, 0.18);
 }
 
 @theme inline {
@@ -158,6 +224,17 @@
   --color-rakit-cyan-light: #38bdf8;
   --color-rakit-orange: #ff6b00;
   --color-rakit-orange-glow: #ff7a00;
+  --color-hero-bg-start: var(--hero-bg-start);
+  --color-hero-bg-end: var(--hero-bg-end);
+  --color-hero-blue: var(--hero-blue);
+  --color-hero-blue-soft: var(--hero-blue-soft);
+  --color-hero-navy: var(--hero-navy);
+  --color-hero-muted: var(--hero-muted);
+  --color-hero-orange: var(--hero-orange);
+  --color-hero-surface: var(--hero-surface);
+  --color-hero-surface-solid: var(--hero-surface-solid);
+  --color-hero-border: var(--hero-border);
+  --color-hero-border-strong: var(--hero-border-strong);
   --font-sans: var(--font-jakarta);
 
   /* Radius moderat */
@@ -459,11 +536,352 @@ body {
   .animate-pulse-glow,
   .animate-wobble-hover,
   .animate-sheen,
-  .animate-fade-in {
+  .animate-fade-in,
+  .hero-rise,
+  .hero-depth-in,
+  .hero-float-a,
+  .hero-float-b,
+  .hero-float-c,
+  .hero-ring-spin,
+  .hero-intro-progress,
+  .hero-scroll-cue {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
+  .hero-morph {
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
+   TEMA "RUANG DIGITAL ORGANISASI" — NAVBAR MELAYANG & HERO 3D
+   Hanya menganimasikan transform dan opacity agar tetap 60fps.
+   ========================================================================= */
+
+.hero-bg-gradient {
+  background:
+    radial-gradient(62% 56% at 76% 42%, var(--hero-glow-soft) 0%, transparent 70%),
+    radial-gradient(48% 42% at 14% 20%, rgba(140, 194, 255, 0.22) 0%, transparent 72%),
+    linear-gradient(155deg, var(--hero-bg-start) 0%, var(--hero-bg-end) 100%);
+}
+
+.hero-brand-gradient {
+  background-image: linear-gradient(110deg, #0D5BD9 0%, #1677FF 48%, #5AA8FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:where(.dark) .hero-brand-gradient,
+.dark .hero-brand-gradient {
+  background-image: linear-gradient(110deg, #5AA8FF 0%, #8CC2FF 55%, #D6E9FF 100%);
+}
+
+/* Navbar kaca melayang */
+@layer components {
+  .nav-glass {
+    background: var(--hero-nav-bg);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--hero-nav-border);
+    box-shadow: 0 4px 20px -10px rgba(11, 27, 58, 0.08);
+    transition: background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease, transform 260ms ease;
+  }
+
+  .nav-glass-scrolled {
+    background: var(--hero-nav-bg-solid);
+    border-color: var(--hero-nav-border-solid);
+    box-shadow: var(--hero-nav-shadow);
+  }
+
+  /* Tombol hero: sudut 12px, hover naik 2px + bayangan tegas */
+  .hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 12px;
+    background-color: var(--hero-orange);
+    color: #0B1B3A;
+    font-weight: 800;
+    box-shadow: 0 10px 24px -8px rgba(255, 106, 0, 0.48), 0 2px 6px -1px rgba(11, 27, 58, 0.10);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, background-color 200ms ease;
+  }
+
+  .hero-btn-primary:hover {
+    background-color: var(--hero-orange-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -10px rgba(255, 106, 0, 0.62), 0 4px 10px -2px rgba(11, 27, 58, 0.14);
+  }
+
+  .hero-btn-primary:active {
+    transform: translateY(0px);
+  }
+
+  .hero-btn-primary:focus-visible {
+    outline: 2px solid var(--hero-blue);
+    outline-offset: 3px;
+  }
+
+  .hero-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 12px;
+    background-color: var(--hero-surface);
+    color: var(--hero-navy);
+    border: 1.5px solid var(--hero-border-strong);
+    font-weight: 700;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px -10px rgba(11, 27, 58, 0.14);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
+  }
+
+  .hero-btn-secondary:hover {
+    background-color: var(--hero-surface-solid);
+    border-color: var(--hero-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -10px rgba(22, 119, 255, 0.24);
+  }
+
+  .hero-btn-secondary:active {
+    transform: translateY(0px);
+  }
+
+  .hero-btn-secondary:focus-visible {
+    outline: 2px solid var(--hero-blue);
+    outline-offset: 3px;
+  }
+
+  /* Kartu kaca hero (sudut 20px, hover naik 8px & miring halus <= 6deg) */
+  .hero-glass-card {
+    border-radius: 20px;
+    background-color: var(--hero-surface);
+    border: 1px solid var(--hero-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 30px -16px rgba(11, 27, 58, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 280ms ease;
+  }
+
+  :where(.dark) .hero-glass-card,
+  .dark .hero-glass-card {
+    box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(140, 194, 255, 0.14);
+  }
+
+  .hero-feature-card:hover {
+    border-color: var(--hero-border-strong);
+    box-shadow: 0 22px 42px -18px rgba(22, 119, 255, 0.24);
+    transform: perspective(900px) translateY(-8px) rotateX(4deg) rotateY(-4deg);
+  }
+
+  /* Transisi halus antar babak scroll-storytelling (transform & opacity saja) */
+  .hero-morph {
+    transition:
+      transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+  }
+
+  .hero-story-pill {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      box-shadow 220ms ease;
+  }
+}
+
+@keyframes heroIntroBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.hero-intro-progress {
+  transform-origin: left center;
+  animation: heroIntroBar 1050ms linear forwards;
+}
+
+@keyframes heroScrollBounce {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.72; }
+  50% { transform: translate3d(0, 5px, 0); opacity: 1; }
+}
+
+.hero-scroll-cue {
+  animation: heroScrollBounce 1.9s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Animasi transisi BERBEDA untuk tiap tab preview (Dashboard, Template, Preview Desain, Website Live)
+   Hanya transform & opacity, tetap rapi tanpa elemen saling menimpa. */
+@keyframes modeDashboardIn {
+  from { opacity: 0; transform: translate3d(-18px, 8px, 0) scale(0.98); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes modeTemplateIn {
+  from { opacity: 0; transform: perspective(900px) rotateY(-10deg) translate3d(0, 10px, 0) scale(0.95); }
+  to   { opacity: 1; transform: perspective(900px) rotateY(0deg) translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes modePreviewIn {
+  from { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.94); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes modeLiveIn {
+  from { opacity: 0; transform: perspective(900px) rotateX(6deg) translate3d(0, 18px, 0) scale(0.96); }
+  to   { opacity: 1; transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes tileStaggerIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.96); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.anim-mode-dashboard { animation: modeDashboardIn 480ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-mode-templates { animation: modeTemplateIn 540ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-mode-preview   { animation: modePreviewIn 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-mode-live      { animation: modeLiveIn 540ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-tile-in        { animation: tileStaggerIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-mode-dashboard,
+  .anim-mode-templates,
+  .anim-mode-preview,
+  .anim-mode-live,
+  .anim-tile-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Panggung 3D Hero */
+.hero-stage-perspective {
+  perspective: 1300px;
+  perspective-origin: 50% 48%;
+}
+
+.hero-stage-preserve {
+  transform-style: preserve-3d;
+}
+
+/* Lantai grid tipis yang memudar */
+.hero-grid-floor {
+  background-image:
+    linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px);
+  background-size: 46px 46px;
+  transform: rotateX(74deg) translateZ(-90px);
+  transform-origin: center center;
+  -webkit-mask-image: radial-gradient(ellipse 68% 60% at 50% 50%, black 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 68% 60% at 50% 50%, black 18%, transparent 78%);
+}
+
+/* Keyframes masuk (0.6 - 0.9 detik, transform & opacity saja) */
+@keyframes heroRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-rise {
+  animation: heroRiseIn 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroDepthIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, -90px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-depth-in {
+  animation: heroDepthIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Melayang halus 8-12px, siklus 4-6 detik */
+@keyframes heroFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes heroFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -12px, 0); }
+}
+
+@keyframes heroFloatC {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+.hero-float-a {
+  animation: heroFloatA 4.8s ease-in-out infinite;
+}
+
+.hero-float-b {
+  animation: heroFloatB 5.6s ease-in-out infinite;
+}
+
+.hero-float-c {
+  animation: heroFloatC 4.2s ease-in-out infinite;
+}
+
+@keyframes heroRingSpin {
+  from { transform: rotateZ(0deg); }
+  to { transform: rotateZ(360deg); }
+}
+
+.hero-ring-spin {
+  animation: heroRingSpin 28s linear infinite;
+}
+
+/* Hover kartu template 3D: naik 8px dan miring maksimal 6 derajat */
+.hero-tpl-card-inner {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 280ms ease;
+}
+
+.hero-tpl-card-inner:hover {
+  transform: translate3d(0, -8px, 16px) rotateX(5deg) rotateY(-5deg);
+  border-color: var(--hero-border-strong);
+  box-shadow: 0 26px 46px -18px rgba(11, 27, 58, 0.28);
+}
+
+/* Laptop & Phone shadows */
+.hero-device-shadow {
+  box-shadow:
+    0 34px 70px -24px rgba(11, 27, 58, 0.34),
+    0 12px 26px -12px rgba(22, 119, 255, 0.20);
+}
+
+:where(.dark) .hero-device-shadow,
+.dark .hero-device-shadow {
+  box-shadow:
+    0 38px 80px -24px rgba(0, 0, 0, 0.72),
+    0 14px 32px -12px rgba(22, 119, 255, 0.28);
 }
 
 /* 
