@@ -13,11 +13,11 @@ export default async function LandingPage() {
   const [featuredTemplates, latestUpdates] = await Promise.all([getLandingTemplates(), getLatestUpdates()]);
 
   return (
-    <div className="relative overflow-hidden bg-white dark:bg-[#07152B] text-foreground dark:text-white w-full transition-colors duration-300">
+    <div className="relative overflow-x-clip bg-white dark:bg-[#07152B] text-foreground dark:text-white w-full transition-colors duration-300">
       {/* =========================================================================
           1. SHOWCASE MOCKUP SMARTPHONE BERPUTAR & INTERAKTIF (HERO UTAMA)
          ========================================================================= */}
-      <SectionThreeShowcase />
+      <SectionThreeShowcase templates={featuredTemplates} />
 
       {/* =========================================================================
           2. MASIH RIBET KELOLA WEBSITE SENDIRI? (PROBLEM STATEMENT)
