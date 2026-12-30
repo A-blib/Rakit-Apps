@@ -26,4 +26,12 @@ public class GalleryTemplateDetailDto {
     /** Null jika template belum punya paket (tidak bisa dipakai). */
     @Nullable
     public Long packageSizeBytes;
+    public boolean commentsEnabled = true;
+    public long commentCount;
+    /** Template premium berbayar; price dalam rupiah (null jika gratis). */
+    public boolean premium;
+    @Nullable
+    public Integer price;
+    /** false jika premium dan belum dibeli akun ini (tamu selalu false untuk premium). */
+    public boolean canUse = true;
 }

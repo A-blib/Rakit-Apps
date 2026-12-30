@@ -22,7 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAppearance="@style/TextAppearance.App.BodySmall"
-        android:textColor="@color/color_muted"
+        android:textColor="?attr/color_muted"
         android:visibility="gone" />
 
     <LinearLayout
@@ -39,8 +39,8 @@
         android:drawablePadding="@dimen/space_1"
         android:gravity="center_vertical"
         android:textAppearance="@style/TextAppearance.App.BodySmall"
-        android:textColor="@color/color_warning"
+        android:textColor="?attr/color_warning"
         android:visibility="gone"
         app:drawableStartCompat="@drawable/ic_warning"
-        app:drawableTint="@color/color_warning" />
+        app:drawableTint="?attr/color_warning" />
 </LinearLayout>

@@ -45,9 +45,6 @@ public interface WebsiteApi {
     @PATCH("projects/{id}")
     Call<WebsiteDetailDto> rename(@Path("id") String id, @Body WebsiteNameRequestDto body);
 
-    @POST("projects/{id}/duplicate")
-    Call<WebsiteDetailDto> duplicate(@Path("id") String id, @Body WebsiteNameRequestDto body);
-
     /** DELETE dengan body perlu @HTTP karena @DELETE biasa tidak boleh membawa body. */
     @HTTP(method = "DELETE", path = "projects/{id}", hasBody = true)
     Call<Void> delete(@Path("id") String id, @Body ConfirmNameRequestDto body);

@@ -5,17 +5,14 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.navigation.fragment.NavHostFragment;
 
 import com.aris.templateapp.R;
 import com.aris.templateapp.core.network.ThumbnailLoader;
 import com.aris.templateapp.data.model.Workspace;
 import com.aris.templateapp.data.repository.WorkspaceRepository;
 import com.aris.templateapp.databinding.SheetWorkspacePickerBinding;
-import com.aris.templateapp.ui.organization.OrganizationArgs;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.snackbar.Snackbar;
 
@@ -26,8 +23,8 @@ import javax.inject.Inject;
 import dagger.hilt.android.AndroidEntryPoint;
 
 /**
- * Pemilih ruang kerja dari app bar Dashboard Pembuat Website. Memilih ruang kerja lain langsung berlaku di seluruh
- * app lewat {@link WorkspaceRepository#select}.
+ * Pemilih ruang kerja dari app bar Dashboard Pembuat Website: hanya untuk berpindah. Memilih ruang kerja lain langsung
+ * berlaku di seluruh app lewat {@link WorkspaceRepository#select}. Kelola/buat/gabung ada di Pengaturan.
  */
 @AndroidEntryPoint
 public class WorkspacePickerSheet extends BottomSheetDialogFragment {
@@ -51,30 +48,10 @@ public class WorkspacePickerSheet extends BottomSheetDialogFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         workspaceRepository.getWorkspaces().observe(getViewLifecycleOwner(), this::bind);
-        binding.manageItem.setOnClickListener(v -> {
-            Workspace active = workspaceRepository.getActive().getValue();
-            if (active != null) {
-                dismiss();
-                NavHostFragment.findNavController(requireParentFragment())
-                        .navigate(R.id.organizationFragment, OrganizationArgs.of(active.getId()));
-            }
-        });
-        binding.createItem.setOnClickListener(v -> open(R.id.organizationFormFragment));
-        binding.joinItem.setOnClickListener(v -> open(R.id.joinOrganizationFragment));
-        binding.personalItem.setOnClickListener(v -> open(R.id.personalSpaceFragment));
-    }
-
-    /** Form buat/gabung/ruang pribadi langsung, tanpa layar pilihan; setelah selesai kembali ke dashboard. */
-    private void open(@IdRes int destination) {
-        dismiss();
-        NavHostFragment.findNavController(requireParentFragment()).navigate(destination);
     }
 
     private void bind(List<Workspace> workspaces) {
         Workspace active = workspaceRepository.getActive().getValue();
-        // Ruang pribadi juga punya layar kelola (profil, riwayat, hapus), hanya labelnya berbeda.
-        binding.manageItem.setText(active != null && active.isPersonal() ? R.string.workspace_picker_manage_personal
-                : R.string.workspace_picker_manage);
         WorkspaceRows.bind(binding.list, workspaces, active, thumbnailLoader, workspace -> {
             if (active == null || !active.getId().equals(workspace.getId())) {
                 workspaceRepository.select(workspace);
@@ -83,11 +60,6 @@ public class WorkspacePickerSheet extends BottomSheetDialogFragment {
             }
             dismiss();
         });
-        boolean hasPersonal = false;
-        for (Workspace workspace : workspaces) {
-            hasPersonal |= workspace.isPersonal();
-        }
-        binding.personalItem.setVisibility(hasPersonal ? View.GONE : View.VISIBLE);
     }
 
     @Override

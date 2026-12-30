@@ -23,16 +23,13 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 public class WebsiteManageViewModel extends ViewModel {
 
     /** Hasil aksi yang perlu ditangani layar. */
-    public enum Done { RENAMED, DUPLICATED, DELETED, REQUESTED }
+    public enum Done { RENAMED, DELETED, REQUESTED }
 
     public static final class Outcome {
         public final Done kind;
-        /** Nama salinan (DUPLICATED); selain itu null. */
-        @Nullable public final String name;
 
-        Outcome(Done kind, @Nullable String name) {
+        Outcome(Done kind) {
             this.kind = kind;
-            this.name = name;
         }
     }
 
@@ -92,24 +89,19 @@ public class WebsiteManageViewModel extends ViewModel {
         run(() -> repository.rename(organizationId, websiteId, name), result -> {
             detail.postValue(result);
             repository.updateCached(result.getData());
-            return new Outcome(Done.RENAMED, null);
+            return new Outcome(Done.RENAMED);
         });
     }
 
-    public void duplicate() {
-        run(() -> repository.duplicate(organizationId, websiteId),
-                result -> new Outcome(Done.DUPLICATED, result.getData().website.name));
-    }
-
     public void delete(@Nullable String confirmName) {
-        run(() -> repository.delete(websiteId, confirmName), result -> new Outcome(Done.DELETED, null));
+        run(() -> repository.delete(websiteId, confirmName), result -> new Outcome(Done.DELETED));
     }
 
     public void requestPublish(@Nullable String note) {
         run(() -> repository.requestPublish(websiteId, note == null || note.isBlank() ? null : note.trim()),
                 result -> {
                     load();
-                    return new Outcome(Done.REQUESTED, null);
+                    return new Outcome(Done.REQUESTED);
                 });
     }
 

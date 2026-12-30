@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gelembung chat pesan sistem: sudut kiri atas runcing (menunjuk ke avatar), sudut lain bulat. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/color_surface_subtle" />
+    <stroke android:width="@dimen/border_width" android:color="?attr/color_border" />
+    <corners
+        android:bottomLeftRadius="@dimen/radius_medium"
+        android:bottomRightRadius="@dimen/radius_medium"
+        android:topLeftRadius="@dimen/space_1"
+        android:topRightRadius="@dimen/radius_medium" />
+</shape>

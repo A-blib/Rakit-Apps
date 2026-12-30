@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Tangkapan layar" belakang di kotak kategori: kartu polos bergaris tipis agar terlihat bertumpuk. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/color_surface" />
+    <stroke android:width="@dimen/border_width" android:color="?attr/color_border" />
+    <corners android:radius="@dimen/space_1" />
+</shape>

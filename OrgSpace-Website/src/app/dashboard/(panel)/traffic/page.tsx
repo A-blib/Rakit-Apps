@@ -1,11 +1,12 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { AreaChart } from "@/components/AreaChart";
 import { StatCard } from "@/components/StatCard";
 import { adminApi } from "@/lib/api/admin";
 import { adminToken } from "@/lib/auth/session";
 import { formatNumber } from "@/lib/format";
-import { PERIODS, parsePeriod } from "../../period";
+import { parsePeriod } from "../../period";
+import { PageHeader } from "../PageHeader";
+import { PeriodTabs } from "../PeriodTabs";
 
 export const metadata: Metadata = { title: "Lalu lintas API" };
 
@@ -23,34 +24,9 @@ export default async function TrafficPage({ searchParams }: PageProps<"/dashboar
 
   return (
     <div className="space-y-6 max-w-7xl">
-      {/* Header */}
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border/80 pb-4">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-navy dark:text-foreground sm:text-2xl">
-            Lalu Lintas & Kinerja API
-          </h1>
-          <p className="mt-1 text-xs text-muted">
-            Volume pemanggilan endpoint, latensi rata-rata, dan pemantauan error server.
-          </p>
-        </div>
-
-        {/* Segmented Control */}
-        <nav className="inline-flex rounded-field border border-border bg-surface-subtle p-0.5" aria-label="Periode">
-          {PERIODS.map((item) => (
-            <Link
-              key={item.value}
-              href={`?period=${item.value}`}
-              className={`rounded-[6px] px-3 py-1.5 text-xs transition-all ${
-                item.value === period
-                  ? "bg-surface font-semibold text-foreground shadow-xs"
-                  : "text-muted hover:text-foreground"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </header>
+      <PageHeader title="Lalu lintas API" description="Volume pemanggilan endpoint, latensi rata-rata, dan pemantauan error server.">
+        <PeriodTabs period={period} />
+      </PageHeader>
 
       {/* KPI Cards */}
       <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
@@ -69,7 +45,6 @@ export default async function TrafficPage({ searchParams }: PageProps<"/dashboar
           <AreaChart
             points={traffic.days.map((d) => ({ date: d.date, count: d.requests }))}
             label="Request per hari"
-            color="cyan"
           />
         </div>
       </div>

@@ -59,7 +59,7 @@ public class WebsiteQueryTest {
     private static Website website(String id, String name, WebsiteStatus status, boolean changed, long updatedAt,
                                    long createdAt) {
         return new Website(id, "org", name, ProjectMode.TEMPLATE, status, changed, null, 0, null, createdAt,
-                updatedAt, null, null);
+                updatedAt, null, null, false);
     }
 
     private static List<String> ids(List<Website> list) {

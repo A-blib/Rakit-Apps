@@ -12,6 +12,8 @@ import java.util.UUID;
  * @param roles          mode yang dimiliki user: "creator" jika punya profil pembuat website,
  *                       "provider" jika punya profil provider. Kosong sebelum onboarding.
  * @param providerStatus null jika user belum mendaftar sebagai provider
+ * @param coverUrl       foto sampul kartu profil; null = banner biru bawaan
+ * @param bio            deskripsi singkat akun; null jika belum diisi
  * @param lastOrganizationId ruang kerja terakhir yang dibuka; null jika belum punya ruang kerja
  */
 public record UserResponse(
@@ -19,6 +21,8 @@ public record UserResponse(
         String displayName,
         String email,
         String avatarUrl,
+        String coverUrl,
+        String bio,
         ActiveMode activeMode,
         boolean onboardingCompleted,
         List<ActiveMode> roles,

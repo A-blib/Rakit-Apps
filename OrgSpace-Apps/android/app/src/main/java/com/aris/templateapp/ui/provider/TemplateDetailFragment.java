@@ -19,11 +19,13 @@ import com.aris.templateapp.data.remote.dto.TemplateDetailDto;
 import com.aris.templateapp.data.remote.dto.TemplateDetailDto.CheckDto;
 import com.aris.templateapp.data.remote.dto.TemplateDetailDto.IssueDto;
 import com.aris.templateapp.databinding.FragmentTemplateDetailBinding;
+import com.aris.templateapp.ui.comment.TemplateCommentsSheet;
 import com.aris.templateapp.ui.common.ErrorMessages;
 import com.aris.templateapp.ui.upload.IssueListBinder;
 import com.aris.templateapp.ui.upload.ReportIssueDialog;
 import com.aris.templateapp.ui.upload.UploadNav;
 import com.aris.templateapp.ui.upload.ZipPicker;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.Collections;
 import java.util.List;
@@ -47,6 +49,7 @@ public class TemplateDetailFragment extends Fragment {
     private final ZipPicker picker = new ZipPicker(this, (uri, name, size, templateId) ->
             UploadNav.startUpload(this, uri, name, size, templateId));
     private TemplateDetailViewModel viewModel;
+    private boolean bindingCommentsSwitch;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -63,6 +66,53 @@ public class TemplateDetailFragment extends Fragment {
 
         viewModel = new ViewModelProvider(this).get(TemplateDetailViewModel.class);
         viewModel.getDetail().observe(getViewLifecycleOwner(), this::render);
+        viewModel.getSettingsUpdated().observe(getViewLifecycleOwner(), event -> {
+            Boolean enabled = event.getContentIfNotHandled();
+            if (enabled != null) {
+                Snackbar.make(binding.getRoot(),
+                        enabled ? R.string.comments_enabled_notice : R.string.comments_disabled_notice,
+                        Snackbar.LENGTH_SHORT).show();
+            }
+        });
+        viewModel.getSettingsError().observe(getViewLifecycleOwner(), event -> {
+            var error = event.getContentIfNotHandled();
+            if (error != null) {
+                Snackbar.make(binding.getRoot(), ErrorMessages.forError(requireContext(), error),
+                        Snackbar.LENGTH_LONG).show();
+            }
+        });
+        binding.commentsSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (!bindingCommentsSwitch) {
+                viewModel.setCommentsEnabled(isChecked);
+            }
+        });
+        getChildFragmentManager().setFragmentResultListener(TemplateCommentsSheet.RESULT_CHANGED,
+                getViewLifecycleOwner(), (requestKey, result) -> {
+                    long total = result.getLong(TemplateCommentsSheet.RESULT_TOTAL_COUNT, 0);
+                    Resource<TemplateDetailDto> current = viewModel.getDetail().getValue();
+                    if (current != null && current.getData() != null) {
+                        current.getData().commentCount = total;
+                        updateCommentsButton(current.getData());
+                    }
+                });
+        binding.premiumSwitch.setOnCheckedChangeListener((buttonView, isChecked) ->
+                binding.priceLayout.setVisibility(isChecked ? View.VISIBLE : View.GONE));
+        binding.savePriceButton.setOnClickListener(v -> savePricing());
+        viewModel.getPricingSaved().observe(getViewLifecycleOwner(), event -> {
+            Resource<com.aris.templateapp.data.remote.dto.TemplatePricingDto> res = event.getContentIfNotHandled();
+            if (res != null) {
+                binding.savePriceButton.setEnabled(true);
+                Snackbar.make(binding.getRoot(), res.getData() != null ? getString(R.string.pricing_saved)
+                        : ErrorMessages.forError(requireContext(), res.getError()), Snackbar.LENGTH_LONG).show();
+            }
+        });
+        viewModel.getEarnings().observe(getViewLifecycleOwner(), sales -> {
+            binding.earnings.setVisibility(sales == null ? View.GONE : View.VISIBLE);
+            if (sales != null) {
+                binding.earnings.setText(getString(R.string.earnings_summary, (int) sales.sales,
+                        com.aris.templateapp.ui.billing.Rupiah.format(sales.netAmount), sales.feePercent));
+            }
+        });
         viewModel.start(requireArguments().getString(ProviderNav.ARG_TEMPLATE_ID, ""));
     }
 
@@ -135,7 +185,50 @@ public class TemplateDetailFragment extends Fragment {
         };
         IssueListBinder.bind(binding.errorsList, errors, true, actions);
         IssueListBinder.bind(binding.warningsList, warnings, false, actions);
+        bindCommentsSection(detail);
+        bindPricing(detail);
         bindUploadAction(detail);
+    }
+
+    private void bindPricing(TemplateDetailDto detail) {
+        binding.premiumSwitch.setChecked(detail.premium);
+        binding.priceLayout.setVisibility(detail.premium ? View.VISIBLE : View.GONE);
+        binding.priceInput.setText(detail.price == null ? null : String.valueOf(detail.price));
+    }
+
+    private void savePricing() {
+        boolean premium = binding.premiumSwitch.isChecked();
+        Integer price = null;
+        if (premium) {
+            String text = binding.priceInput.getText() == null ? "" : binding.priceInput.getText().toString().trim();
+            try {
+                price = Integer.parseInt(text);
+            } catch (NumberFormatException e) {
+                price = null;
+            }
+            if (price == null || price < 1000 || price > 10_000_000) {
+                binding.priceLayout.setError(getString(R.string.pricing_invalid));
+                return;
+            }
+        }
+        binding.priceLayout.setError(null);
+        binding.savePriceButton.setEnabled(false);
+        viewModel.savePricing(premium, price);
+    }
+
+    private void bindCommentsSection(TemplateDetailDto detail) {
+        bindingCommentsSwitch = true;
+        binding.commentsSwitch.setChecked(detail.commentsEnabled);
+        bindingCommentsSwitch = false;
+        updateCommentsButton(detail);
+        binding.commentsButton.setOnClickListener(v ->
+                TemplateCommentsSheet.showForProvider(this, detail.id, detail.name));
+    }
+
+    private void updateCommentsButton(TemplateDetailDto detail) {
+        binding.commentsButton.setText(detail.commentCount > 0
+                ? getString(R.string.comments_open_button_count, detail.commentCount)
+                : getString(R.string.comments_open_button));
     }
 
     /** Tidak lolos → pilih ZIP perbaikan; draft → lanjutkan wizard di langkah terakhir (alur-fitur-upload.md 3.1 & 5.4). */

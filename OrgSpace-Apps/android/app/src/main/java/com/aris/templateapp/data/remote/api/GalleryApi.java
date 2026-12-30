@@ -1,12 +1,15 @@
 package com.aris.templateapp.data.remote.api;
 
+import com.aris.templateapp.data.remote.dto.CreateCommentRequestDto;
 import com.aris.templateapp.data.remote.dto.GalleryPageDto;
 import com.aris.templateapp.data.remote.dto.GalleryTemplateDetailDto;
+import com.aris.templateapp.data.remote.dto.TemplateCommentsDto;
 import com.aris.templateapp.data.remote.dto.TemplateEventDto;
 
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
@@ -36,4 +39,14 @@ public interface GalleryApi {
     @Streaming
     @GET("templates/{id}/package")
     Call<ResponseBody> templatePackage(@Path("id") String templateId);
+
+    @GET("templates/{id}/comments")
+    Call<TemplateCommentsDto> comments(@Path("id") String templateId);
+
+    @POST("templates/{id}/comments")
+    Call<TemplateCommentsDto.CommentItemDto> createComment(@Path("id") String templateId,
+                                                           @Body CreateCommentRequestDto body);
+
+    @DELETE("templates/{id}/comments/{commentId}")
+    Call<Void> deleteComment(@Path("id") String templateId, @Path("commentId") String commentId);
 }

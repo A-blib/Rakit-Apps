@@ -140,6 +140,7 @@ public class ProviderProfileFragment extends Fragment {
     private void bind(ProviderProfileDto profile) {
         AvatarViews.bind(binding.avatar, binding.avatarPhoto, thumbnailLoader, profile.creatorName, profile.avatarUrl);
         binding.avatar.setContentDescription(getString(R.string.cd_profile_avatar, profile.creatorName));
+        thumbnailLoader.load(profile.coverUrl, binding.cover, null);
         binding.creatorName.setText(profile.creatorName);
         boolean hasBio = profile.bio != null && !profile.bio.trim().isEmpty();
         binding.bio.setText(hasBio ? profile.bio : getString(R.string.profile_no_bio));

@@ -15,7 +15,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/color_background"
+        android:background="?attr/color_background"
         android:orientation="vertical">
 
         <include
@@ -95,7 +95,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:background="@color/color_surface_subtle">
+            android:background="?attr/color_surface_subtle">
 
             <FrameLayout
                 android:id="@+id/web_frame"
@@ -109,7 +109,7 @@
                 android:id="@+id/state"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@color/color_background" />
+                android:background="?attr/color_background" />
 
             <!-- Tur singkat pertama kali -->
             <com.google.android.material.card.MaterialCardView
@@ -159,7 +159,7 @@
             android:paddingHorizontal="@dimen/screen_padding_horizontal"
             android:paddingTop="@dimen/space_2"
             android:textAppearance="@style/TextAppearance.App.BodySmall"
-            android:textColor="@color/color_muted"
+            android:textColor="?attr/color_muted"
             android:visibility="gone" />
 
         <!-- Saran otomatis / peringatan teks mirip (satu baris kecil, tidak menutupi slide) -->

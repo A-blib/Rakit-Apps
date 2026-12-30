@@ -567,8 +567,9 @@ Seeder membuat akun **`demo-provider@templateapp.test`** / **`password123`** ber
 - 4 template berbagai status di wizard Upload (tidak lolos, sedang dicek, draft, dinonaktifkan)
 - hasil pengecekan dan notifikasi
 - ZIP situs contoh sungguhan untuk 3 template yang masih di wizard Upload, jadi tab **Upload** bisa langsung dicoba: "Landing Event" (tidak lolos, bisa diupload ulang), "Organisasi Pemuda" (dicek otomatis saat backend start, lalu menjadi draft), "Instansi Desa" (draft langkah 3)
+- **26 template tayang di galeri** (`DemoGallerySeeder`, 21 Desember 2026): Creative Crew, Pramuka Tunas Rimba, Organisasi Modern, Sinergi BEM, dan lainnya, lengkap dengan thumbnail, paket, dan preview. Ini salinan template yang sungguh lolos Upload + Kirim, disimpan di `backend/src/main/resources/seed/gallery/`. Database lama yang sudah punya akun demo cukup restart backend: template yang belum ada ditambahkan. Cara menambah template ke galeri demo ada di README folder itu.
 
-Template tayang demo lama ("Profil Sekolah", "UMKM Kuliner", "Portofolio Minimal") **tidak dibuat lagi** (19 Oktober 2026): situsnya statis, tanpa modul `data-ws-*`, jadi tidak sesuai aturan modul terbaru. Untuk mengisi galeri, upload template sungguhan sebagai provider, mis. `contoh-template/` dari paket `OrgSpace-Website/contoh-modul-orgspace/` (ZIP-kan isinya lalu upload lewat app).
+Template tayang demo lama ("Profil Sekolah", "UMKM Kuliner", "Portofolio Minimal") **tidak dibuat lagi** (19 Oktober 2026): situsnya statis, tanpa modul `data-ws-*`, jadi tidak sesuai aturan modul terbaru.
 
 Seeder ini hanya ada di profile `dev`, mati secara bawaan, dan tidak dibuat ulang kalau akun demo sudah ada. Akun provider lain tetap kosong.
 

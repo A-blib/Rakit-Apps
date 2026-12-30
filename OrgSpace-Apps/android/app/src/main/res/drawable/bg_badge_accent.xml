@@ -2,5 +2,5 @@
 <!-- Badge sorotan ("Baru", "Segera hadir"): pil kuning aksen tanpa garis. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <corners android:radius="@dimen/radius_pill" />
-    <solid android:color="@color/color_accent" />
+    <solid android:color="?attr/color_accent" />
 </shape>

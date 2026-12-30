@@ -31,8 +31,8 @@ import javax.inject.Inject;
 import dagger.hilt.android.AndroidEntryPoint;
 
 /**
- * "Edit profil" pembuat website (alur-pembuatan-website.md bagian 5.1): memakai layout form onboarding pembuat
- * website yang sama, dengan judul "Edit profil", tanpa tombol "Lewati", dan tombol "Simpan". Bagian foto profil
+ * "Edit profil" pembuat website (alur-pembuatan-website.md bagian 5.1): nama tampilan, deskripsi, dan tombol "Simpan"
+ * yang menempel di bawah layar. Bagian foto profil
  * ({@link AvatarEditSection}) langsung menyimpan foto saat dipilih.
  */
 @AndroidEntryPoint
@@ -47,6 +47,12 @@ public class CreatorProfileEditFragment extends Fragment {
             new ActivityResultContracts.PickVisualMedia(), uri -> {
                 if (uri != null) {
                     avatarViewModel.upload(uri);
+                }
+            });
+    private final ActivityResultLauncher<PickVisualMediaRequest> coverPicker = registerForActivityResult(
+            new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    avatarViewModel.uploadCover(uri);
                 }
             });
 
@@ -68,22 +74,26 @@ public class CreatorProfileEditFragment extends Fragment {
         binding.toolbar.setNavigationOnClickListener(v -> NavHostFragment.findNavController(this).navigateUp());
 
         avatarViewModel = new ViewModelProvider(this).get(AvatarEditViewModel.class);
+        PickVisualMediaRequest imagesOnly = new PickVisualMediaRequest.Builder()
+                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build();
         AvatarEditSection.attach(this, binding.avatarSection, avatarViewModel, thumbnailLoader,
-                () -> avatarPicker.launch(new PickVisualMediaRequest.Builder()
-                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build()));
+                () -> avatarPicker.launch(imagesOnly), () -> coverPicker.launch(imagesOnly));
 
         viewModel = new ViewModelProvider(this).get(CreatorProfileEditViewModel.class);
         viewModel.getInitial().observe(getViewLifecycleOwner(), this::prefill);
-        binding.saveButton.setOnClickListener(v -> viewModel.save(OnboardingUi.text(binding.displayNameInput)));
+        binding.saveButton.setOnClickListener(v -> viewModel.save(OnboardingUi.text(binding.displayNameInput),
+                OnboardingUi.text(binding.bioInput)));
 
-        viewModel.getFormErrors().observe(getViewLifecycleOwner(), errors ->
-                OnboardingUi.showError(binding.displayNameLayout, errors.get(OnboardingFormValidator.Field.DISPLAY_NAME)));
+        viewModel.getFormErrors().observe(getViewLifecycleOwner(), errors -> {
+            OnboardingUi.showError(binding.displayNameLayout, errors.get(OnboardingFormValidator.Field.DISPLAY_NAME));
+            OnboardingUi.showError(binding.bioLayout, errors.get(OnboardingFormValidator.Field.BIO));
+        });
         viewModel.isSaving().observe(getViewLifecycleOwner(), saving -> binding.saveButton.setEnabled(!saving));
         viewModel.getFailure().observe(getViewLifecycleOwner(), event -> {
             var error = event.getContentIfNotHandled();
             if (error != null) {
                 OnboardingUi.showFailure(binding.getRoot(), error,
-                        Map.of("displayName", binding.displayNameLayout),
+                        Map.of("displayName", binding.displayNameLayout, "bio", binding.bioLayout),
                         binding.saveButton::performClick);
             }
         });
@@ -102,6 +112,7 @@ public class CreatorProfileEditFragment extends Fragment {
         }
         prefilled = true;
         binding.displayNameInput.setText(user.getDisplayName());
+        binding.bioInput.setText(user.getBio());
     }
 
     @Override

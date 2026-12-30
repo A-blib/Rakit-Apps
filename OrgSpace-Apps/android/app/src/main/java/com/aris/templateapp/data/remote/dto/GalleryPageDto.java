@@ -21,5 +21,10 @@ public class GalleryPageDto {
         public String publishedAt;
         /** Isi template (kode, mis. profil, struktur, kontak). */
         public List<String> contentTags;
+        public boolean commentsEnabled = true;
+        public long commentCount;
+        /** Template premium; price rupiah (null jika gratis). */
+        public boolean premium;
+        public Integer price;
     }
 }

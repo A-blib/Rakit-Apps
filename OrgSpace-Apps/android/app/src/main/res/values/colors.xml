@@ -2,45 +2,69 @@
 <!--
     Token warna mode TERANG, palet "Biru Semangat" (revisi-fondasi-orgspace.md 7.2; kontras teks ≥ 4.5:1).
     Diperbarui 12 Okt 2026: biru murni (rona ±215°), sebelumnya biru-nila yang terlihat keunguan.
-    Versi gelap ada di values-night/colors.xml dengan nama yang sama; Android memilih otomatis sesuai mode HP.
-    Layout tidak boleh menulis kode warna langsung: selalu @color/color_xxx atau atribut tema (?attr/colorPrimary, dst).
+    Versi gelap biru ada di values-night/colors.xml dengan nama yang sama; Android memilih otomatis sesuai mode.
+
+    Ini nilai palet mentah (palette_X), bukan untuk dipakai langsung. Sejak 21 Des 2026 ada tiga palet (terang,
+    gelap biru, gelap Next.js di colors_mono.xml), jadi warna dibaca lewat tema:
+      - XML (layout, drawable, style): ?attr/color_X  (atribut di attrs_colors.xml, diisi tema di themes.xml)
+      - Java: R.color.color_X  (res/color/color_X.xml → ?attr/color_X, dibaca dengan tema Activity)
+    Kenapa XML tidak memakai @color/color_X: di Android 8–9, android:background berisi warna-selector membuat crash.
 -->
 <resources>
-    <color name="color_background">#F3F7FD</color>
-    <color name="color_surface">#FFFFFF</color>
-    <color name="color_surface_subtle">#E9F1FC</color>
-    <color name="color_foreground">#0B1B33</color>
-    <color name="color_muted">#4A5D7A</color>
-    <color name="color_border">#D3E1F4</color>
-    <color name="color_border_strong">#7C95B8</color>
-    <color name="color_primary">#0B63F6</color>
-    <color name="color_on_primary">#FFFFFF</color>
-    <color name="color_primary_container">#DCEAFF</color>
-    <color name="color_on_primary_container">#003A94</color>
-    <color name="color_accent">#FFC531</color>
-    <color name="color_on_accent">#3D2A00</color>
-    <color name="color_link">#0A58DB</color>
-    <color name="color_success">#16803C</color>
-    <color name="color_warning">#A35200</color>
-    <color name="color_error">#C9252D</color>
+    <color name="palette_background">#F3F7FD</color>
+    <color name="palette_surface">#FFFFFF</color>
+    <color name="palette_surface_subtle">#E9F1FC</color>
+    <color name="palette_foreground">#0B1B33</color>
+    <color name="palette_muted">#4A5D7A</color>
+    <color name="palette_border">#D3E1F4</color>
+    <color name="palette_border_strong">#7C95B8</color>
+    <color name="palette_primary">#0B63F6</color>
+    <color name="palette_on_primary">#FFFFFF</color>
+    <color name="palette_primary_container">#DCEAFF</color>
+    <color name="palette_on_primary_container">#003A94</color>
+    <color name="palette_accent">#FFC531</color>
+    <color name="palette_on_accent">#3D2A00</color>
+    <color name="palette_link">#0A58DB</color>
+    <color name="palette_success">#16803C</color>
+    <color name="palette_warning">#A35200</color>
+    <color name="palette_error">#C9252D</color>
 
     <!-- Latar banner status: warna semantik dengan opasitas sangat rendah (≈6%, alpha 0F). -->
-    <color name="color_success_tint">#0F16803C</color>
-    <color name="color_warning_tint">#0FA35200</color>
-    <color name="color_error_tint">#0FC9252D</color>
-    <color name="color_link_tint">#0F0A58DB</color>
+    <color name="palette_success_tint">#0F16803C</color>
+    <color name="palette_warning_tint">#0FA35200</color>
+    <color name="palette_error_tint">#0FC9252D</color>
+    <color name="palette_link_tint">#0F0A58DB</color>
     <!-- Efek sentuh tombol utama/chip: biru sangat tipis. -->
-    <color name="color_primary_ripple">#1F0B63F6</color>
+    <color name="palette_primary_ripple">#1F0B63F6</color>
 
     <!-- Speed Dial (ala Google Drive): pil tombol melayang dan latar redup -->
-    <color name="color_speed_dial_bg">#0B63F6</color>
-    <color name="color_speed_dial_text">#FFFFFF</color>
-    <color name="color_scrim_overlay">#B30B1B33</color>
+    <color name="palette_speed_dial_bg">#0B63F6</color>
+    <color name="palette_speed_dial_text">#FFFFFF</color>
+    <color name="palette_scrim_overlay">#B30B1B33</color>
 
     <!-- Ikon launcher: sengaja hanya di values/ (tanpa versi gelap) agar ikon app selalu sama. -->
     <color name="color_launcher_background">#0B63F6</color>
     <color name="color_launcher_accent">#FFC531</color>
 
     <!-- Ilustrasi gambar folder besar (ala Google Drive) di kartu mode kisi -->
-    <color name="color_folder_illustration">#C5D6EE</color>
+    <color name="palette_folder_illustration">#C5D6EE</color>
+
+    <!-- Latar pastel kotak "Jelajahi kategori" di tab Template (gaya galeri ala Canva), dipakai bergiliran. -->
+    <color name="palette_tile_1">#E3EEFF</color>
+    <color name="palette_tile_2">#FDE7EF</color>
+    <color name="palette_tile_3">#EFE7FD</color>
+    <color name="palette_tile_4">#FFF2D6</color>
+    <color name="palette_tile_5">#E0F5E9</color>
+    <color name="palette_tile_6">#FFE8DC</color>
+    <!-- Ikon di atas kotak pastel color_tile_N (aksi "Yuk mulai bikin" di Beranda): warna senada yang lebih pekat. -->
+    <color name="palette_tile_icon_1">#1D4ED8</color>
+    <color name="palette_tile_icon_3">#7C3AED</color>
+    <color name="palette_tile_icon_4">#B45309</color>
+    <color name="palette_tile_icon_5">#15803D</color>
+    <!-- Ujung gradasi teks judul Beranda (biru → ungu, seperti judul Beranda Canva). -->
+    <color name="palette_hero_gradient_end">#7C3AED</color>
+    <!-- Kepala halaman bergradasi dua warna yang memudar ke latar (gaya Canva). -->
+    <color name="palette_header_start">#D3F1FF</color>
+    <color name="palette_header_end">#E6DEFF</color>
+    <color name="palette_background_clear">#00F3F7FD</color>
 </resources>

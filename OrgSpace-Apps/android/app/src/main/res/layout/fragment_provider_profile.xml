@@ -36,10 +36,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
 
-                        <View
+                        <!-- Banner biru bawaan sebagai latar; foto sampul (bila ada) digambar di atasnya. -->
+                        <ImageView
+                            android:id="@+id/cover"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/profile_cover_height"
-                            android:background="@drawable/bg_profile_cover" />
+                            android:background="@drawable/bg_profile_cover"
+                            android:contentDescription="@string/cd_profile_cover"
+                            android:scaleType="centerCrop" />
 
                         <!-- Avatar: huruf depan nama di lingkaran kuning bercincin; foto profil (bila ada) digambar di atasnya. -->
                         <FrameLayout
@@ -56,7 +60,7 @@
                                 android:layout_height="match_parent"
                                 android:gravity="center"
                                 android:textAppearance="@style/TextAppearance.App.Headline"
-                                android:textColor="@color/color_on_accent" />
+                                android:textColor="?attr/color_on_accent" />
 
                             <com.google.android.material.imageview.ShapeableImageView
                                 android:id="@+id/avatar_photo"
@@ -125,10 +129,10 @@
                             android:gravity="center_vertical"
                             android:minHeight="@dimen/touch_target_min"
                             android:textAppearance="@style/TextAppearance.App.BodySmall"
-                            android:textColor="@color/color_link"
-                            android:textColorLink="@color/color_link"
+                            android:textColor="?attr/color_link"
+                            android:textColorLink="?attr/color_link"
                             app:drawableStartCompat="@drawable/ic_link"
-                            app:drawableTint="@color/color_link" />
+                            app:drawableTint="?attr/color_link" />
 
                         <com.google.android.material.chip.ChipGroup
                             android:id="@+id/specialties"

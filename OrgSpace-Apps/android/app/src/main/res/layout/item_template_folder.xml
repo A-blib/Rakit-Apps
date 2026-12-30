@@ -25,7 +25,7 @@
             android:importantForAccessibility="no"
             android:padding="@dimen/space_2"
             android:src="@drawable/ic_folder_filled"
-            app:tint="@color/color_on_primary_container" />
+            app:tint="?attr/color_on_primary_container" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -56,6 +56,6 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/cd_folder_menu"
             android:src="@drawable/ic_more_vert"
-            app:tint="@color/color_muted" />
+            app:tint="?attr/color_muted" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

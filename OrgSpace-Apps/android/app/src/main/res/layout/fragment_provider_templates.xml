@@ -33,7 +33,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cd_folder_back"
                 android:src="@drawable/ic_arrow_back"
-                app:tint="@color/color_foreground" />
+                app:tint="?attr/color_foreground" />
 
             <TextView
                 android:id="@+id/folder_title"
@@ -47,7 +47,7 @@
                 android:maxLines="1"
                 android:textAppearance="@style/TextAppearance.App.Title"
                 app:drawableStartCompat="@drawable/ic_folder"
-                app:drawableTint="@color/color_primary" />
+                app:drawableTint="?attr/color_primary" />
 
             <ImageButton
                 android:id="@+id/folder_menu"
@@ -56,7 +56,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cd_folder_menu"
                 android:src="@drawable/ic_more_vert"
-                app:tint="@color/color_muted" />
+                app:tint="?attr/color_muted" />
         </LinearLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -68,7 +68,7 @@
             app:endIconMode="clear_text"
             app:hintEnabled="false"
             app:startIconDrawable="@drawable/ic_search"
-            app:startIconTint="@color/color_muted">
+            app:startIconTint="?attr/color_muted">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/search_input"
@@ -118,7 +118,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cd_view_grid"
                 android:src="@drawable/ic_grid_view"
-                app:tint="@color/color_foreground" />
+                app:tint="?attr/color_foreground" />
         </LinearLayout>
 
         <FrameLayout
@@ -164,7 +164,7 @@
         android:id="@+id/speed_dial_scrim"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/color_scrim_overlay"
+        android:background="?attr/color_scrim_overlay"
         android:clickable="true"
         android:focusable="true"
         android:importantForAccessibility="no"

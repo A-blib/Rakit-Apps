@@ -24,7 +24,7 @@
                 android:layout_height="@dimen/state_illustration_size"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_check_circle"
-                app:tint="@color/color_success" />
+                app:tint="?attr/color_success" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -40,7 +40,7 @@
                 android:layout_marginTop="@dimen/space_2"
                 android:text="@string/publish_success_subtitle"
                 android:textAppearance="@style/TextAppearance.App.Body"
-                android:textColor="@color/color_muted" />
+                android:textColor="?attr/color_muted" />
 
             <!-- Muncul jika ada foto yang filenya hilang dari HP saat terbit (diisi PublishSuccessDialog). -->
             <com.aris.templateapp.ui.common.StatusBannerView
@@ -56,7 +56,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_6"
                 app:cardCornerRadius="@dimen/radius_medium"
-                app:strokeColor="@color/color_border"
+                app:strokeColor="?attr/color_border"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -78,7 +78,7 @@
                             android:layout_weight="1"
                             android:text="@string/publish_success_status_label"
                             android:textAppearance="@style/TextAppearance.App.Label"
-                            android:textColor="@color/color_muted" />
+                            android:textColor="?attr/color_muted" />
 
                         <TextView
                             android:id="@+id/text_status"
@@ -107,7 +107,7 @@
                             android:layout_weight="1"
                             android:text="@string/publish_success_workspace_label"
                             android:textAppearance="@style/TextAppearance.App.Label"
-                            android:textColor="@color/color_muted" />
+                            android:textColor="?attr/color_muted" />
 
                         <TextView
                             android:id="@+id/text_workspace"
@@ -136,14 +136,14 @@
                             android:layout_weight="1"
                             android:text="@string/publish_success_port_label"
                             android:textAppearance="@style/TextAppearance.App.Label"
-                            android:textColor="@color/color_muted" />
+                            android:textColor="?attr/color_muted" />
 
                         <TextView
                             android:id="@+id/text_port"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="@style/TextAppearance.App.BodySmall"
-                            android:textColor="@color/color_primary"
+                            android:textColor="?attr/color_primary"
                             android:textStyle="bold"
                             tools:text="8080" />
                     </LinearLayout>
@@ -159,7 +159,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/publish_success_url_label"
                         android:textAppearance="@style/TextAppearance.App.Label"
-                        android:textColor="@color/color_muted" />
+                        android:textColor="?attr/color_muted" />
 
                     <TextView
                         android:id="@+id/text_url"
@@ -167,7 +167,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_1"
                         android:textAppearance="@style/TextAppearance.App.Body"
-                        android:textColor="@color/color_primary"
+                        android:textColor="?attr/color_primary"
                         android:textStyle="bold"
                         tools:text="http://localhost:8080/sites/web-organisasi/" />
                 </LinearLayout>

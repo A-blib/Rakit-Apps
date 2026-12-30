@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kartu bergradasi di atas pop-up langganan, tempat robot; warnanya sama dengan kepala halaman Beranda. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/radius_large" />
+    <gradient
+        android:angle="315"
+        android:endColor="?attr/color_header_end"
+        android:startColor="?attr/color_header_start" />
+</shape>

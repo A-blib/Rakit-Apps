@@ -95,12 +95,6 @@ public class WebsiteRepository {
                 dto -> WebsiteMapper.toModel(organizationId, dto));
     }
 
-    @WorkerThread
-    public Resource<WebsiteDetail> duplicate(String organizationId, String websiteId) {
-        return execute(() -> api.duplicate(websiteId, new WebsiteNameRequestDto(null)).execute(),
-                dto -> WebsiteMapper.toModel(organizationId, dto));
-    }
-
     /** @param confirmName wajib (nama website) jika website pernah diterbitkan, selain itu null */
     @WorkerThread
     public Resource<Boolean> delete(String websiteId, @Nullable String confirmName) {

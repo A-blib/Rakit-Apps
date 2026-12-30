@@ -1,13 +1,17 @@
 package com.aris.templateapp.data.remote.api;
 
+import com.aris.templateapp.data.remote.dto.CommentSettingsDto;
+import com.aris.templateapp.data.remote.dto.CreateCommentRequestDto;
 import com.aris.templateapp.data.remote.dto.FolderRequestDto;
 import com.aris.templateapp.data.remote.dto.MoveTemplateDto;
 import com.aris.templateapp.data.remote.dto.ProviderDashboardDto;
 import com.aris.templateapp.data.remote.dto.ProviderProfileDto;
 import com.aris.templateapp.data.remote.dto.ProviderProfileUpdateDto;
+import com.aris.templateapp.data.remote.dto.TemplateCommentsDto;
 import com.aris.templateapp.data.remote.dto.TemplateDetailDto;
 import com.aris.templateapp.data.remote.dto.TemplateFolderDto;
 import com.aris.templateapp.data.remote.dto.TemplateListDto;
+import com.aris.templateapp.data.remote.dto.UpdateCommentsSettingsRequestDto;
 
 import java.util.List;
 
@@ -60,4 +64,16 @@ public interface ProviderApi {
 
     @PATCH("providers/me/profile")
     Call<ProviderProfileDto> updateProfile(@Body ProviderProfileUpdateDto body);
+
+    @GET("providers/me/templates/{id}/comments")
+    Call<TemplateCommentsDto> comments(@Path("id") String templateId);
+
+    @POST("providers/me/templates/{id}/comments/{commentId}/replies")
+    Call<TemplateCommentsDto.CommentReplyDto> replyComment(@Path("id") String templateId,
+                                                           @Path("commentId") String commentId,
+                                                           @Body CreateCommentRequestDto body);
+
+    @PATCH("providers/me/templates/{id}/comments-settings")
+    Call<CommentSettingsDto> updateCommentsSettings(@Path("id") String templateId,
+                                                    @Body UpdateCommentsSettingsRequestDto body);
 }

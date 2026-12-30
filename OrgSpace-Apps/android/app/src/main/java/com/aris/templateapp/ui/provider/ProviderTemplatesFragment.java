@@ -35,6 +35,7 @@ import com.aris.templateapp.data.remote.dto.TemplateFolderDto;
 import com.aris.templateapp.data.remote.dto.TemplateListDto.StatusCountsDto;
 import com.aris.templateapp.data.remote.dto.TemplateListDto.TemplateSummaryDto;
 import com.aris.templateapp.databinding.FragmentProviderTemplatesBinding;
+import com.aris.templateapp.ui.comment.TemplateCommentsSheet;
 import com.aris.templateapp.ui.common.ErrorMessages;
 import com.aris.templateapp.ui.guide.Guide;
 import com.google.android.material.button.MaterialButton;
@@ -76,6 +77,8 @@ public class ProviderTemplatesFragment extends Fragment {
     private static final int MENU_DELETE = 2;
     private static final int MENU_MOVE = 3;
     private static final int MENU_MOVE_OUT = 4;
+    private static final int MENU_COMMENTS = 5;
+    private static final int MENU_TOGGLE_COMMENTS = 6;
 
     private FragmentProviderTemplatesBinding binding;
     private ProviderTemplatesViewModel viewModel;
@@ -125,6 +128,8 @@ public class ProviderTemplatesFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         viewModel = new ViewModelProvider(requireActivity()).get(ProviderTemplatesViewModel.class);
+        getChildFragmentManager().setFragmentResultListener(TemplateCommentsSheet.RESULT_CHANGED,
+                getViewLifecycleOwner(), (key, result) -> viewModel.refresh());
 
         folderHeader = new SectionHeaderAdapter(R.string.templates_section_folders);
         folderAdapter = new FolderAdapter(viewModel::openFolder, this::showFolderMenu);
@@ -572,12 +577,23 @@ public class ProviderTemplatesFragment extends Fragment {
 
     private void showTemplateMenu(TemplateSummaryDto template, View anchor) {
         PopupMenu popup = new PopupMenu(requireContext(), anchor);
-        popup.getMenu().add(Menu.NONE, MENU_MOVE, 0, R.string.folder_move);
+        popup.getMenu().add(Menu.NONE, MENU_COMMENTS, 0, template.commentCount > 0
+                ? getString(R.string.comments_menu_open_count, template.commentCount)
+                : getString(R.string.comments_menu_open));
+        popup.getMenu().add(Menu.NONE, MENU_TOGGLE_COMMENTS, 1, template.commentsEnabled
+                ? R.string.comments_menu_disable
+                : R.string.comments_menu_enable);
+        popup.getMenu().add(Menu.NONE, MENU_MOVE, 2, R.string.folder_move);
         if (template.folderId != null) {
-            popup.getMenu().add(Menu.NONE, MENU_MOVE_OUT, 1, R.string.folder_move_out);
+            popup.getMenu().add(Menu.NONE, MENU_MOVE_OUT, 3, R.string.folder_move_out);
         }
         popup.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == MENU_MOVE_OUT) {
+            int id = item.getItemId();
+            if (id == MENU_COMMENTS) {
+                TemplateCommentsSheet.showForProvider(this, template.id, template.name);
+            } else if (id == MENU_TOGGLE_COMMENTS) {
+                viewModel.toggleComments(template);
+            } else if (id == MENU_MOVE_OUT) {
                 viewModel.moveTemplate(template.id, null);
             } else {
                 FolderDialogs.pickFolder(requireContext(), viewModel.getFolders(), template.folderId,

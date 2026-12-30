@@ -46,8 +46,8 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/space_3"
                         android:indeterminate="true"
-                        app:indicatorColor="@color/color_foreground"
-                        app:trackColor="@color/color_border" />
+                        app:indicatorColor="?attr/color_foreground"
+                        app:trackColor="?attr/color_border" />
 
                     <TextView
                         android:id="@+id/status_title"
@@ -61,7 +61,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_2"
                         android:textAppearance="@style/TextAppearance.App.Body"
-                        android:textColor="@color/color_muted" />
+                        android:textColor="?attr/color_muted" />
                 </LinearLayout>
 
                 <TextView
@@ -93,7 +93,7 @@
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
                                 android:src="@drawable/ic_web"
-                                app:tint="@color/color_muted" />
+                                app:tint="?attr/color_muted" />
 
                             <ImageView
                                 android:id="@+id/thumbnail"
@@ -133,7 +133,7 @@
                                 android:ellipsize="end"
                                 android:maxLines="2"
                                 android:textAppearance="@style/TextAppearance.App.BodySmall"
-                                android:textColor="@color/color_muted" />
+                                android:textColor="?attr/color_muted" />
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -158,7 +158,7 @@
                     android:layout_marginTop="@dimen/space_2"
                     android:text="@string/send_info_incomplete"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_error"
+                    android:textColor="?attr/color_error"
                     android:visibility="gone" />
 
                 <Button
@@ -174,7 +174,7 @@
                     android:id="@+id/errors_title"
                     style="@style/Widget.App.SectionTitle"
                     android:layout_marginTop="@dimen/space_6"
-                    android:textColor="@color/color_error" />
+                    android:textColor="?attr/color_error" />
 
                 <LinearLayout
                     android:id="@+id/errors_list"
@@ -186,7 +186,7 @@
                     android:id="@+id/warnings_title"
                     style="@style/Widget.App.SectionTitle"
                     android:layout_marginTop="@dimen/space_6"
-                    android:textColor="@color/color_warning" />
+                    android:textColor="?attr/color_warning" />
 
                 <LinearLayout
                     android:id="@+id/warnings_list"

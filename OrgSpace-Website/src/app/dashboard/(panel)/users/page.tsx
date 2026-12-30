@@ -111,7 +111,7 @@ export default async function UsersPage({ searchParams }: PageProps<"/dashboard/
                                 {user.displayName}
                               </span>
                               {user.admin && (
-                                <span className="rounded px-1.5 py-0.2 bg-navy text-white text-[10px] font-semibold tracking-wider uppercase">
+                                <span className="rounded px-1.5 py-0.2 bg-primary text-on-primary text-[10px] font-semibold tracking-wider uppercase">
                                   Admin
                                 </span>
                               )}

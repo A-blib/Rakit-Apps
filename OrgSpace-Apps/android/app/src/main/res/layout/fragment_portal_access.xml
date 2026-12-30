@@ -38,7 +38,7 @@
                     android:paddingBottom="@dimen/space_4"
                     android:text="@string/portal_access_intro"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
 
                 <com.google.android.material.divider.MaterialDivider
                     android:layout_width="match_parent"
@@ -67,7 +67,7 @@
                     android:paddingTop="@dimen/space_4"
                     android:text="@string/portal_access_note"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
             </LinearLayout>
         </ScrollView>
 

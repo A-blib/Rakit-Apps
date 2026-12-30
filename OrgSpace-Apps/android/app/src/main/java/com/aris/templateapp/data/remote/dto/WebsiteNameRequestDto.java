@@ -1,6 +1,6 @@
 package com.aris.templateapp.data.remote.dto;
 
-/** Body ganti nama (PATCH /projects/{id}) dan duplikat (POST /projects/{id}/duplicate, name boleh null). */
+/** Body ganti nama website (PATCH /projects/{id}). */
 public class WebsiteNameRequestDto {
     public final String name;
 

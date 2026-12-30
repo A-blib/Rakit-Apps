@@ -1,5 +1,6 @@
 package com.aris.templateapp.gallery;
 
+import com.aris.templateapp.comment.TemplateCommentRepository;
 import com.aris.templateapp.common.exception.ApiException;
 import com.aris.templateapp.common.exception.ErrorCode;
 import com.aris.templateapp.gallery.dto.TemplateDetailResponse;
@@ -32,10 +33,12 @@ public class TemplatePackageService {
     private final TemplateRepository templateRepository;
     private final ProviderProfileRepository providerProfileRepository;
     private final GalleryQueries galleryQueries;
+    private final TemplateCommentRepository commentRepository;
     private final UploadStorage storage;
+    private final com.aris.templateapp.billing.BillingService billing;
 
     @Transactional(readOnly = true)
-    public TemplateDetailResponse detail(UUID id) {
+    public TemplateDetailResponse detail(UUID id, UUID userId) {
         Template template = visible(id);
         ProviderProfile provider = providerProfileRepository.findById(template.getProviderId()).orElseThrow();
         TechInfo tech = template.getTechInfo();
@@ -47,10 +50,23 @@ public class TemplatePackageService {
                 galleryQueries.downloads(id), template.getPublishedAt(), pages,
                 tech == null || tech.libraries() == null ? List.of() : tech.libraries(),
                 tech != null && tech.responsive(), template.getPackageVersion(), template.getPackageSize(),
-                tech == null || tech.dynamicModules() == null ? List.of() : tech.dynamicModules());
+                tech == null || tech.dynamicModules() == null ? List.of() : tech.dynamicModules(),
+                template.isCommentsEnabled(), commentRepository.countByTemplateId(id),
+                template.isPremium(), template.getPrice(),
+                !template.isPremium() || (userId != null && billing.canUseTemplate(userId, id)));
     }
 
     /** File package.zip template yang tayang. */
+    @Transactional(readOnly = true)
+    public Package packageFile(UUID id, UUID userId) {
+        Template template = visible(id);
+        if (template.isPremium() && (userId == null || !billing.canUseTemplate(userId, id))) {
+            throw new ApiException(ErrorCode.TEMPLATE_NOT_PURCHASED);
+        }
+        return packageFile(id);
+    }
+
+    /** Tanpa cek pembelian: dipakai pratinjau (data contoh) yang boleh dilihat siapa saja. */
     @Transactional(readOnly = true)
     public Package packageFile(UUID id) {
         Template template = visible(id);

@@ -19,5 +19,9 @@ public record TemplateDetailResponse(
         Instant createdAt,
         Instant updatedAt,
         Instant publishedAt,
-        CheckResponse latestCheck) {
+        CheckResponse latestCheck,
+        boolean commentsEnabled,
+        long commentCount,
+        boolean premium,
+        Integer price) {
 }

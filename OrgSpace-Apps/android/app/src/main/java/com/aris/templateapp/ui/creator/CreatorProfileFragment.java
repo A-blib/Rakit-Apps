@@ -168,9 +168,12 @@ public class CreatorProfileFragment extends Fragment {
         AvatarViews.bind(binding.avatar, binding.avatarPhoto, thumbnailLoader, user.getDisplayName(),
                 user.getAvatarUrl());
         binding.avatar.setContentDescription(getString(R.string.cd_profile_avatar, user.getDisplayName()));
+        thumbnailLoader.load(user.getCoverUrl(), binding.cover, null);
         binding.name.setText(user.getDisplayName());
         binding.email.setText(user.getEmail());
         binding.email.setVisibility(user.getEmail() == null ? View.GONE : View.VISIBLE);
+        binding.bio.setText(user.getBio());
+        binding.bio.setVisibility(user.getBio() == null ? View.GONE : View.VISIBLE);
 
         // Punya profil provider aktif → beralih mode; belum provider → jadi penyedia template;
         // provider ditangguhkan → keduanya disembunyikan (mode provider terkunci).

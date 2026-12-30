@@ -115,6 +115,9 @@ public class ExportDialog extends DialogFragment {
         viewModel.getPublish().observe(getViewLifecycleOwner(), this::renderPublish);
         bindSlug();
         binding.publishButton.setOnClickListener(v -> viewModel.publishDirect(currentSlug()));
+        // Langganan lunas setelah jatah website gratis habis: langsung terbitkan ulang.
+        getChildFragmentManager().setFragmentResultListener(com.aris.templateapp.ui.billing.PaymentSheet.RESULT_PAID,
+                getViewLifecycleOwner(), (key, result) -> viewModel.publishDirect(currentSlug()));
         binding.saveButton.setOnClickListener(v -> build(true));
         binding.shareButton.setOnClickListener(v -> build(false));
     }
@@ -275,6 +278,10 @@ public class ExportDialog extends DialogFragment {
         }
     }
 
+    /** Agar pop-up langganan tidak muncul lagi untuk kegagalan yang sama (mis. setelah layar diputar). */
+    @Nullable
+    private TemplateEditorViewModel.PublishState promptedState;
+
     private void renderPublish(@Nullable TemplateEditorViewModel.PublishState state) {
         if (state == null) {
             return;
@@ -296,6 +303,11 @@ public class ExportDialog extends DialogFragment {
             binding.progressText.setText(getString(R.string.publish_direct_failed,
                     state.errorMessage != null ? state.errorMessage : ""));
             binding.progressText.setTextColor(requireContext().getColor(R.color.color_error));
+            if (com.aris.templateapp.ui.billing.BillingDialogs.needsSubscription(state.errorCode)
+                    && state != promptedState) {
+                promptedState = state;
+                com.aris.templateapp.ui.billing.BillingDialogs.askSubscribe(this, state.errorCode);
+            }
         } else if (state.phase == TemplateEditorViewModel.PublishPhase.SUCCESS && state.result != null) {
             Fragment editor = requireParentFragment();
             dismiss();

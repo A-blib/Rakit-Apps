@@ -11,6 +11,8 @@ public class UserDto {
     public String displayName;
     public String email;
     public String avatarUrl;
+    public String coverUrl;
+    public String bio;
     public String activeMode;
     public boolean onboardingCompleted;
     public List<String> roles;

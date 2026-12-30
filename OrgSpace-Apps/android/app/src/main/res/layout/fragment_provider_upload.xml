@@ -44,7 +44,7 @@
                     android:layout_marginTop="@dimen/space_1"
                     android:text="@string/upload_new_body"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
 
                 <!-- Layout Pilih File: Dibuat hampir penuh halaman (Hero Card) -->
                 <LinearLayout
@@ -74,7 +74,7 @@
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_upload"
-                            app:tint="@color/color_on_primary_container" />
+                            app:tint="?attr/color_on_primary_container" />
                     </FrameLayout>
 
                     <!-- Judul Pilih File -->
@@ -96,7 +96,7 @@
                         android:paddingHorizontal="@dimen/space_2"
                         android:text="@string/upload_drop_hint"
                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                        android:textColor="@color/color_muted" />
+                        android:textColor="?attr/color_muted" />
 
                     <!-- Badge Batas Ukuran ZIP -->
                     <TextView
@@ -142,7 +142,7 @@
                             android:layout_height="22dp"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_info"
-                            app:tint="@color/color_primary" />
+                            app:tint="?attr/color_primary" />
 
                         <TextView
                             android:id="@+id/requirements_text"
@@ -159,7 +159,7 @@
                             android:layout_height="18dp"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_arrow_forward"
-                            app:tint="@color/color_primary" />
+                            app:tint="?attr/color_primary" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -184,7 +184,7 @@
                     android:id="@+id/needs_fix_title"
                     style="@style/Widget.App.SectionTitle"
                     android:layout_marginBottom="@dimen/space_2"
-                    android:textColor="@color/color_error" />
+                    android:textColor="?attr/color_error" />
 
                 <LinearLayout
                     android:id="@+id/needs_fix_list"
@@ -247,7 +247,7 @@
                     android:layout_marginTop="@dimen/space_2"
                     android:gravity="center_horizontal"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted"
+                    android:textColor="?attr/color_muted"
                     android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>

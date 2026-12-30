@@ -52,6 +52,8 @@ public class SecurityConfig {
                         .requestMatchers(PUBLIC_PATHS).permitAll()
                         // Event dilihat/didownload juga dikirim tamu (dihitung lewat install_id, alur-provider.md 3.5).
                         .requestMatchers(HttpMethod.POST, "/api/templates/*/events").permitAll()
+                        // Webhook Midtrans: tidak membawa token; keasliannya dicek lewat signature_key.
+                        .requestMatchers(HttpMethod.POST, "/api/payments/midtrans/notification").permitAll()
                         // Galeri template boleh dilihat tamu (alur-pembuatan-website.md 6.2).
                         .requestMatchers(HttpMethod.GET, "/api/templates").permitAll()
                         // Artikel Panduan pengecekan upload (alur-fitur-upload.md 5.11) bisa dibaca siapa saja.
@@ -60,11 +62,14 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/templates/*/thumbnail").permitAll()
                         // Detail & paket template untuk layar Unduh pembuat website (tamu juga boleh).
                         .requestMatchers(HttpMethod.GET, "/api/templates/*", "/api/templates/*/package").permitAll()
+                        // Komentar template tayang dapat dibaca tamu; menulis & menghapus tetap butuh login.
+                        .requestMatchers(HttpMethod.GET, "/api/templates/*/comments").permitAll()
                         // Daftar kategori organisasi untuk form (juga dibaca sebelum login) dan logo organisasi
                         // (tampil di pratinjau undangan dan nanti di website organisasi).
                         .requestMatchers(HttpMethod.GET, "/api/meta/categories", "/api/organizations/*/logo").permitAll()
-                        // Foto profil user: dimuat ImageView tanpa header login, seperti logo organisasi.
-                        .requestMatchers(HttpMethod.GET, "/api/users/*/avatar").permitAll()
+                        // Foto profil, sampul, dan profil publik user dapat dilihat siapa saja.
+                        .requestMatchers(HttpMethod.GET, "/api/users/*/avatar", "/api/users/*/cover",
+                                "/api/users/*/profile").permitAll()
                         // Portal web: landing & pusat dokumentasi dibaca tanpa login (docs/rancangan/portal-web.md).
                         .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()
                         // Website organisasi yang tayang dapat diakses publik tanpa login.

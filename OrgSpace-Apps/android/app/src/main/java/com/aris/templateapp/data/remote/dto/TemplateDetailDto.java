@@ -17,6 +17,11 @@ public class TemplateDetailDto {
     public String publishedAt;
     /** null jika belum pernah dicek (mis. draft). */
     public CheckDto latestCheck;
+    public boolean commentsEnabled = true;
+    public long commentCount;
+    /** Template premium; price rupiah (null jika gratis). */
+    public boolean premium;
+    public Integer price;
 
     public static class CheckDto {
         public int version;

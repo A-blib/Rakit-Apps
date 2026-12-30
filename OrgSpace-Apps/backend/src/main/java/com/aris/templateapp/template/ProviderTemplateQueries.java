@@ -110,9 +110,10 @@ public class ProviderTemplateQueries {
             SELECT t.id,
                    -- Upload yang belum mengisi Info template memakai nama file ZIP (alur-fitur-upload.md 6.4).
                    COALESCE(CASE WHEN t.category IS NULL THEN t.source_file_name END, t.name) AS name,
-                   t.category, t.thumbnail_url, t.status, t.warning_count, t.updated_at, t.folder_id,
+                   t.category, t.thumbnail_url, t.status, t.warning_count, t.updated_at, t.folder_id, t.comments_enabled,
                    COALESCE(ev.views, 0)     AS views,
                    COALESCE(ev.downloads, 0) AS downloads,
+                   (SELECT count(*) FROM template_comments tc WHERE tc.template_id = t.id) AS comment_count,
                    (SELECT count(*) FROM template_check_issues i
                       JOIN template_checks c ON c.id = i.check_id
                      WHERE c.template_id = t.id AND i.severity = 'error'
@@ -149,7 +150,9 @@ public class ProviderTemplateQueries {
                         rs.getLong("views"),
                         rs.getLong("downloads"),
                         rs.getTimestamp("updated_at").toInstant(),
-                        rs.getObject("folder_id", UUID.class)))
+                        rs.getObject("folder_id", UUID.class),
+                        rs.getBoolean("comments_enabled"),
+                        rs.getLong("comment_count")))
                 .list();
     }
 

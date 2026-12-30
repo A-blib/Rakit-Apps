@@ -68,7 +68,7 @@
             app:argType="boolean" />
     </fragment>
 
-    <!-- Shell Dashboard Provider: 4 tab (Beranda, Upload, Template Anda, Profil) adalah Fragment anak di dalamnya. -->
+    <!-- Shell Dashboard Provider: 5 tab (Beranda, Upload, Template Anda, Pendapatan, Profil) adalah Fragment anak di dalamnya. -->
     <!-- Layar Unduh paket template (alur-buat-website-via-template.md bagian 5). -->
     <fragment
         android:id="@+id/templateDownloadFragment"
@@ -121,6 +121,14 @@
     <fragment
         android:id="@+id/creatorProfileEditFragment"
         android:name="com.aris.templateapp.ui.creator.CreatorProfileEditFragment" />
+
+    <fragment
+        android:id="@+id/publicProfileFragment"
+        android:name="com.aris.templateapp.ui.profile.PublicProfileFragment">
+        <argument
+            android:name="userId"
+            app:argType="string" />
+    </fragment>
 
     <fragment
         android:id="@+id/providerDashboardFragment"
@@ -202,6 +210,11 @@
             android:name="name"
             app:argType="string" />
     </fragment>
+
+    <!-- Pesan sistem bergaya chat dari ikon amplop app bar dashboard pembuat website. -->
+    <fragment
+        android:id="@+id/messagesFragment"
+        android:name="com.aris.templateapp.ui.creator.MessagesFragment" />
 
     <!-- Kelola ruang kerja (revisi-fondasi-orgspace.md R4). Semua layar menerima ID ruang kerja yang dikelola. -->
     <fragment

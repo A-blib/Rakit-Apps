@@ -25,6 +25,8 @@ public class TemplateListDto {
         public String updatedAt;
         /** null = tanpa folder. */
         public String folderId;
+        public boolean commentsEnabled = true;
+        public long commentCount;
     }
 
     public static class StatusCountsDto {

@@ -47,7 +47,7 @@
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_web"
-                        app:tint="@color/color_muted" />
+                        app:tint="?attr/color_muted" />
 
                     <ImageView
                         android:id="@+id/thumbnail"
@@ -72,7 +72,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_1"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted"
+                    android:textColor="?attr/color_muted"
                     tools:text="oleh Rina Studio" />
 
                 <com.google.android.material.chip.ChipGroup
@@ -141,7 +141,7 @@
                             android:layout_marginTop="@dimen/space_1"
                             android:text="@string/template_download_once"
                             android:textAppearance="@style/TextAppearance.App.BodySmall"
-                            android:textColor="@color/color_muted" />
+                            android:textColor="?attr/color_muted" />
 
                         <com.google.android.material.progressindicator.LinearProgressIndicator
                             android:id="@+id/progress"
@@ -157,7 +157,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_2"
                             android:textAppearance="@style/TextAppearance.App.Label"
-                            android:textColor="@color/color_muted"
+                            android:textColor="?attr/color_muted"
                             tools:text="2,6 DARI 4,2 MB" />
 
                         <com.google.android.material.button.MaterialButton

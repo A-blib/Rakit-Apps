@@ -1,0 +1,121 @@
+/*
+ * Tampilan dashboard admin. Tiga palet sama dengan app Android (values/colors.xml, values-night/colors.xml,
+ * colors_mono.xml), hanya berlaku di dalam [data-panel] agar landing page dan halaman publik tidak ikut berubah.
+ * Kelas .theme-* memakai palet yang sama untuk pratinjau di halaman Pengaturan.
+ * Token lama (--navy, --cyan, ...) ikut diisi supaya semua halaman dashboard langsung memakai palet ini.
+ */
+[data-panel],
+[data-panel] .theme-light {
+  color-scheme: light;
+  --background: #F3F7FD;
+  --surface: #FFFFFF;
+  --surface-subtle: #E9F1FC;
+  --surface-hover: #DCEAFF;
+  --foreground: #0B1B33;
+  --muted: #4A5D7A;
+  --border: #D3E1F4;
+  --border-strong: #7C95B8;
+  --primary: #0B63F6;
+  --on-primary: #FFFFFF;
+  --primary-hover: #0A58DB;
+  --primary-container: #DCEAFF;
+  --on-primary-container: #003A94;
+  --accent: #FFC531;
+  --on-accent: #3D2A00;
+  --link: #0A58DB;
+  --success: #16803C;
+  --warning: #A35200;
+  --error: #C9252D;
+  --header-start: #D3F1FF;
+  --header-end: #E6DEFF;
+  --navy: var(--foreground);
+  --deep-navy: var(--on-primary);
+  --blue: var(--link);
+  --cyan: var(--primary);
+  /* Lolos cek buta warna & kontras di atas --surface masing-masing mode. */
+  --chart-1: #0B63F6;
+  --chart-2: #D97706;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.dark [data-panel],
+[data-panel] .theme-blue,
+[data-panel] .theme-mono {
+  color-scheme: dark;
+  --background: #07111F;
+  --surface: #0E1B2E;
+  --surface-subtle: #15243B;
+  --surface-hover: #22344F;
+  --foreground: #E8F1FD;
+  --muted: #9AB0CC;
+  --border: #22344F;
+  --border-strong: #4B6587;
+  --primary: #4C9AFF;
+  --on-primary: #04142B;
+  --primary-hover: #6FAEFF;
+  --primary-container: #0E3F86;
+  --on-primary-container: #DCEAFF;
+  --accent: #FFD45E;
+  --link: #6FAEFF;
+  --success: #4CC38A;
+  --warning: #F5A524;
+  --error: #FF6166;
+  --header-start: #0E3F86;
+  --header-end: #2A1F5C;
+  /* Di halaman lama "navy" pada mode gelap dipakai sebagai teks di atas warna utama. */
+  --navy: var(--on-primary);
+  --chart-1: #3987E5;
+  --chart-2: #C98500;
+}
+
+.dark [data-panel][data-dark-style="mono"],
+[data-panel] .theme-mono {
+  --background: #000000;
+  --surface: #0A0A0A;
+  --surface-subtle: #111111;
+  --surface-hover: #1F1F1F;
+  --foreground: #EDEDED;
+  --muted: #A1A1A1;
+  --border: #2E2E2E;
+  --border-strong: #454545;
+  --primary: #EDEDED;
+  --on-primary: #0A0A0A;
+  --primary-hover: #FFFFFF;
+  --primary-container: #1F1F1F;
+  --on-primary-container: #EDEDED;
+  --accent: #EDEDED;
+  --on-accent: #0A0A0A;
+  --link: #52A8FF;
+  --header-start: #161616;
+  --header-end: #0A0A0A;
+}
+
+/* Kepala halaman bergradasi yang memudar ke latar, seperti Beranda di app. */
+[data-panel] .panel-content {
+  background: linear-gradient(to bottom, transparent, var(--background) 260px),
+    linear-gradient(to right, var(--header-start), var(--header-end));
+  /* Area ini yang di-scroll di desktop: gradasi ikut bergeser bersama isinya. */
+  background-attachment: local;
+}
+
+[data-panel] .card {
+  border-radius: 16px;
+}
+
+[data-panel] h1 {
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+/* Tombol bersama memakai warna hover landing (cyan); di dashboard ikut warna utama palet. */
+[data-panel] .btn-primary:hover,
+[data-panel] .btn-primary:active {
+  background: var(--primary-hover);
+  color: var(--on-primary);
+}
+
+[data-panel] .bg-cyan.text-navy,
+[data-panel] .hover\:bg-cyan:hover {
+  color: var(--on-primary);
+}

@@ -15,6 +15,7 @@ import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.aris.templateapp.core.storage.SessionStore;
+import com.aris.templateapp.core.storage.ThemeStore;
 import com.aris.templateapp.data.repository.WorkspaceRepository;
 import com.aris.templateapp.databinding.ActivityMainBinding;
 import com.aris.templateapp.ui.auth.AuthDeepLinks;
@@ -47,6 +48,10 @@ public class MainActivity extends AppCompatActivity {
         // Wajib dipanggil sebelum super.onCreate: menyambung splash sistem dengan tema app. Splash tidak ditahan:
         // selama layar pertama diputuskan, StartupFragment menampilkan animasi loading pahlawan.
         SplashScreen.installSplashScreen(this);
+        // Splash baru saja memasang Theme.App; gelap monokrom menimpanya sebelum layar pertama dibuat.
+        if (ThemeStore.isMonoSaved(this)) {
+            setTheme(R.style.Theme_App_Mono);
+        }
         // Konten digambar sampai ke balik status bar & navigation bar (wajib mulai Android 15);
         // EdgeToEdge juga memilih warna ikon status bar yang kontras untuk mode terang/gelap.
         EdgeToEdge.enable(this);

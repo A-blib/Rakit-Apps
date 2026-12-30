@@ -4,6 +4,7 @@ import com.aris.templateapp.BuildConfig;
 import com.aris.templateapp.core.network.AuthInterceptor;
 import com.aris.templateapp.core.network.TokenAuthenticator;
 import com.aris.templateapp.data.remote.api.AuthApi;
+import com.aris.templateapp.data.remote.api.BillingApi;
 import com.aris.templateapp.data.remote.api.GalleryApi;
 import com.aris.templateapp.data.remote.api.OrganizationApi;
 import com.aris.templateapp.data.remote.api.ProviderApi;
@@ -89,6 +90,12 @@ public final class NetworkModule {
     @Singleton
     static GalleryApi provideGalleryApi(Retrofit retrofit) {
         return retrofit.create(GalleryApi.class);
+    }
+
+    @Provides
+    @Singleton
+    static BillingApi provideBillingApi(Retrofit retrofit) {
+        return retrofit.create(BillingApi.class);
     }
 
     @Provides

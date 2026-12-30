@@ -11,10 +11,12 @@ import com.aris.templateapp.core.util.AppExecutors;
 import com.aris.templateapp.core.util.Event;
 import com.aris.templateapp.core.util.Resource;
 import com.aris.templateapp.data.model.ApiError;
+import com.aris.templateapp.data.remote.dto.CommentSettingsDto;
 import com.aris.templateapp.data.remote.dto.TemplateFolderDto;
 import com.aris.templateapp.data.remote.dto.TemplateListDto;
 import com.aris.templateapp.data.remote.dto.TemplateListDto.TemplateSummaryDto;
 import com.aris.templateapp.data.repository.ProviderRepository;
+import com.aris.templateapp.data.repository.TemplateCommentRepository;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -60,6 +62,7 @@ public class ProviderTemplatesViewModel extends ViewModel {
     }
 
     private final ProviderRepository repository;
+    private final TemplateCommentRepository commentRepository;
     private final AppExecutors executors;
     private final MutableLiveData<TemplateListState> state = new MutableLiveData<>();
     private final MutableLiveData<Event<ApiError>> loadMoreFailed = new MutableLiveData<>();
@@ -84,8 +87,10 @@ public class ProviderTemplatesViewModel extends ViewModel {
     private int generation;
 
     @Inject
-    public ProviderTemplatesViewModel(ProviderRepository repository, AppExecutors executors) {
+    public ProviderTemplatesViewModel(ProviderRepository repository, TemplateCommentRepository commentRepository,
+                                      AppExecutors executors) {
         this.repository = repository;
+        this.commentRepository = commentRepository;
         this.executors = executors;
     }
 
@@ -265,6 +270,20 @@ public class ProviderTemplatesViewModel extends ViewModel {
             }
             done(target == null ? new Notice(R.string.folder_moved_out, null)
                     : new Notice(R.string.folder_moved_to, target.name));
+        });
+    }
+
+    public void toggleComments(TemplateSummaryDto template) {
+        boolean next = !template.commentsEnabled;
+        executors.networkIO().execute(() -> {
+            Resource<CommentSettingsDto> result = commentRepository.updateCommentsSettings(template.id, next);
+            if (result.getStatus() != Resource.Status.SUCCESS || result.getData() == null) {
+                fail(result.getError());
+                return;
+            }
+            done(new Notice(result.getData().commentsEnabled
+                    ? R.string.comments_enabled_notice
+                    : R.string.comments_disabled_notice, null));
         });
     }
 

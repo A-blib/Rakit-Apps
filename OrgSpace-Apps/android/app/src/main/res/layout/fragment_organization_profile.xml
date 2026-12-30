@@ -142,7 +142,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/org_error_level_required"
                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                        android:textColor="@color/color_error"
+                        android:textColor="?attr/color_error"
                         android:visibility="gone" />
 
                     <TextView
@@ -165,7 +165,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/org_error_category_required"
                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                        android:textColor="@color/color_error"
+                        android:textColor="?attr/color_error"
                         android:visibility="gone" />
 
                     <com.google.android.material.textfield.TextInputLayout

@@ -53,7 +53,7 @@
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_web"
-                        app:tint="@color/color_muted" />
+                        app:tint="?attr/color_muted" />
 
                     <ImageView
                         android:id="@+id/thumbnail"
@@ -96,7 +96,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/space_2"
                             android:textAppearance="@style/TextAppearance.App.Label"
-                            android:textColor="@color/color_muted"
+                            android:textColor="?attr/color_muted"
                             tools:text="3 HLM" />
                     </LinearLayout>
                 </LinearLayout>
@@ -123,7 +123,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_2"
                     android:textAppearance="@style/TextAppearance.App.BodySmall"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
             </LinearLayout>
 
             <!-- OPSI 1: PUBLISH LANGSUNG -->
@@ -133,7 +133,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_6"
                 app:cardCornerRadius="@dimen/radius_medium"
-                app:strokeColor="@color/color_primary"
+                app:strokeColor="?attr/color_primary"
                 app:strokeWidth="1.5dp">
 
                 <LinearLayout
@@ -153,7 +153,7 @@
                             android:layout_height="@dimen/icon_size"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_web"
-                            app:tint="@color/color_primary" />
+                            app:tint="?attr/color_primary" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -170,7 +170,7 @@
                         android:layout_marginTop="@dimen/space_2"
                         android:text="@string/publish_direct_desc"
                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                        android:textColor="@color/color_muted" />
+                        android:textColor="?attr/color_muted" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/slug_layout"
@@ -198,9 +198,9 @@
                         android:drawablePadding="@dimen/space_2"
                         android:text="@string/publish_portal_reminder"
                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                        android:textColor="@color/color_muted"
+                        android:textColor="?attr/color_muted"
                         app:drawableStartCompat="@drawable/ic_key"
-                        app:drawableTint="@color/color_muted" />
+                        app:drawableTint="?attr/color_muted" />
 
                     <Button
                         android:id="@+id/publish_button"
@@ -232,7 +232,7 @@
                     android:layout_marginHorizontal="@dimen/space_3"
                     android:text="ATAU SIMPAN KE HP"
                     android:textAppearance="@style/TextAppearance.App.Label"
-                    android:textColor="@color/color_muted" />
+                    android:textColor="?attr/color_muted" />
 
                 <com.google.android.material.divider.MaterialDivider
                     android:layout_width="0dp"
@@ -247,7 +247,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_6"
                 app:cardCornerRadius="@dimen/radius_medium"
-                app:strokeColor="@color/color_border"
+                app:strokeColor="?attr/color_border"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -267,7 +267,7 @@
                             android:layout_height="@dimen/icon_size"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_download"
-                            app:tint="@color/color_foreground" />
+                            app:tint="?attr/color_foreground" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -284,7 +284,7 @@
                         android:layout_marginTop="@dimen/space_1"
                         android:text="@string/download_zip_desc"
                         android:textAppearance="@style/TextAppearance.App.BodySmall"
-                        android:textColor="@color/color_muted" />
+                        android:textColor="?attr/color_muted" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/file_name_layout"

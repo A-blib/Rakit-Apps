@@ -14,6 +14,8 @@ import java.util.UUID;
  * @param version          versi paket; HP melewati unduhan jika paket versi ini sudah tersimpan
  * @param packageSizeBytes ukuran paket ZIP; null jika template belum punya paket (template demo lama)
  * @param dynamicModules   modul dinamis yang didukung template (data-ws-*), mis. ["berita", "struktur"]
+ * @param price            harga rupiah template premium; null jika gratis
+ * @param canUse           false jika template premium belum dibeli user ini (tamu selalu false untuk premium)
  */
 public record TemplateDetailResponse(
         UUID id,
@@ -31,7 +33,12 @@ public record TemplateDetailResponse(
         boolean responsive,
         int version,
         Long packageSizeBytes,
-        List<String> dynamicModules) {
+        List<String> dynamicModules,
+        boolean commentsEnabled,
+        long commentCount,
+        boolean premium,
+        Integer price,
+        boolean canUse) {
 
     public TemplateDetailResponse(
             UUID id, String name, OrgCategory category, String description, List<String> keywords,
@@ -39,6 +46,7 @@ public record TemplateDetailResponse(
             Instant publishedAt, List<String> pages, List<String> libraries, boolean responsive,
             int version, Long packageSizeBytes) {
         this(id, name, category, description, keywords, contentTags, creatorName, thumbnailUrl,
-                downloads, publishedAt, pages, libraries, responsive, version, packageSizeBytes, List.of());
+                downloads, publishedAt, pages, libraries, responsive, version, packageSizeBytes, List.of(),
+                true, 0, false, null, true);
     }
 }

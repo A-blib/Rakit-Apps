@@ -28,6 +28,15 @@ public final class OnboardingFormValidator {
         return errors;
     }
 
+    /** Edit profil pembuat website: nama tampilan wajib, deskripsi opsional maks {@link #BIO_MAX} karakter. */
+    public static Map<Field, Integer> validateCreatorProfile(String displayName, String bio) {
+        Map<Field, Integer> errors = validateCreator(displayName);
+        if (bio != null && bio.trim().length() > BIO_MAX) {
+            errors.put(Field.BIO, R.string.error_description_too_long);
+        }
+        return errors;
+    }
+
     public static Map<Field, Integer> validateProvider(String creatorName, String bio, String portfolioUrl,
                                                        boolean agreedToTerms) {
         Map<Field, Integer> errors = new EnumMap<>(Field.class);

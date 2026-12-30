@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Robot lucu pop-up langganan (digambar sendiri, saudara ic_robot di halaman Pesan): alis "yah…", mulut "o",
+    pipi merona, tangan melambai, dan baterai lemah di dada sebagai lambang jatah habis. Warna memakai token tema
+    (?attr/color_*) agar pas di Terang, Gelap biru, dan Gelap monokrom; hanya rona pipi & kilau lampu yang tetap.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="168dp"
+    android:height="151dp"
+    android:viewportWidth="200"
+    android:viewportHeight="180">
+    <!-- Bayangan: robotnya melayang -->
+    <path
+        android:fillColor="?attr/color_border"
+        android:pathData="M58,172a42,5 0 1,0 84,0a42,5 0 1,0 -84,0z" />
+    <!-- Kilau bintang -->
+    <path
+        android:fillColor="?attr/color_accent"
+        android:pathData="M34,44Q34,52 42,52Q34,52 34,60Q34,52 26,52Q34,52 34,44zM172,102Q172,108 178,108Q172,108 172,114Q172,108 166,108Q172,108 172,102zM176,66Q176,70 180,70Q176,70 176,74Q176,70 172,70Q176,70 176,66z" />
+    <!-- Garis lambaian -->
+    <path
+        android:pathData="M38,104L33,100M42,97L39,91"
+        android:strokeWidth="3"
+        android:strokeColor="?attr/color_accent"
+        android:strokeLineCap="round" />
+    <!-- Lengan: kiri melambai, kanan santai -->
+    <path
+        android:pathData="M70,130L50,110M130,130L148,146"
+        android:strokeWidth="10"
+        android:strokeColor="?attr/color_primary"
+        android:strokeLineCap="round" />
+    <!-- Antena -->
+    <path
+        android:fillColor="?attr/color_primary"
+        android:pathData="M98,24h4v17h-4z" />
+    <path
+        android:fillColor="?attr/color_accent"
+        android:pathData="M92,18a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z" />
+    <path
+        android:fillColor="#B3FFFFFF"
+        android:pathData="M94.8,15a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0z" />
+    <!-- Telinga (seperti headphone) -->
+    <path
+        android:fillColor="?attr/color_accent"
+        android:pathData="M48,62h6v28h-6a6,6 0 0 1 -6,-6v-16a6,6 0 0 1 6,-6zM146,62h6a6,6 0 0 1 6,6v16a6,6 0 0 1 -6,6h-6z" />
+    <!-- Leher, kepala, badan -->
+    <path
+        android:fillColor="?attr/color_primary"
+        android:pathData="M92,108h16v12h-16zM78,40h44a26,26 0 0 1 26,26v20a26,26 0 0 1 -26,26h-44a26,26 0 0 1 -26,-26v-20a26,26 0 0 1 26,-26zM82,116h36a16,16 0 0 1 16,16v12a16,16 0 0 1 -16,16h-36a16,16 0 0 1 -16,-16v-12a16,16 0 0 1 16,-16z" />
+    <!-- Layar wajah & panel dada -->
+    <path
+        android:fillColor="?attr/color_surface"
+        android:pathData="M82,52h36a20,20 0 0 1 20,20v10a20,20 0 0 1 -20,20h-36a20,20 0 0 1 -20,-20v-10a20,20 0 0 1 20,-20zM91,126h18a7,7 0 0 1 7,7v8a7,7 0 0 1 -7,7h-18a7,7 0 0 1 -7,-7v-8a7,7 0 0 1 7,-7z" />
+    <!-- Pipi merona -->
+    <path
+        android:fillColor="#8CFF7EA6"
+        android:pathData="M67,89a6,3.5 0 1,0 12,0a6,3.5 0 1,0 -12,0zM121,89a6,3.5 0 1,0 12,0a6,3.5 0 1,0 -12,0z" />
+    <!-- Mata besar & mulut "o" -->
+    <path
+        android:fillColor="?attr/color_foreground"
+        android:pathData="M76,76a8,10 0 1,0 16,0a8,10 0 1,0 -16,0zM108,76a8,10 0 1,0 16,0a8,10 0 1,0 -16,0zM96,93a4,3.5 0 1,0 8,0a4,3.5 0 1,0 -8,0z" />
+    <!-- Kilau mata -->
+    <path
+        android:fillColor="?attr/color_surface"
+        android:pathData="M84,72a3,3 0 1,0 6,0a3,3 0 1,0 -6,0zM116,72a3,3 0 1,0 6,0a3,3 0 1,0 -6,0zM80.1,80a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0zM112.1,80a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0z" />
+    <!-- Alis "yah…" (ujung dalam naik) -->
+    <path
+        android:pathData="M77,61L89,57M111,57L123,61"
+        android:strokeWidth="3"
+        android:strokeColor="?attr/color_foreground"
+        android:strokeLineCap="round" />
+    <!-- Setetes keringat -->
+    <path
+        android:fillColor="?attr/color_link"
+        android:pathData="M156,38c0,0 -6,8 -6,12a6,6 0 0 0 12,0c0,-4 -6,-12 -6,-12z" />
+    <!-- Baterai lemah di dada -->
+    <path
+        android:pathData="M92,132h13a2,2 0 0 1 2,2v7a2,2 0 0 1 -2,2h-13a2,2 0 0 1 -2,-2v-7a2,2 0 0 1 2,-2z"
+        android:strokeWidth="2"
+        android:strokeColor="?attr/color_foreground" />
+    <path
+        android:fillColor="?attr/color_foreground"
+        android:pathData="M108.5,135h2v5h-2z" />
+    <path
+        android:fillColor="?attr/color_error"
+        android:pathData="M92.5,134.5h3v6h-3z" />
+</vector>

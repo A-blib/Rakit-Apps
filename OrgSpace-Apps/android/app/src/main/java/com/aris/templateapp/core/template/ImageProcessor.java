@@ -41,6 +41,9 @@ public class ImageProcessor {
     public static final int QUALITY = 80;
     /** Sama dengan ukuran logo hasil olahan server (OrgLogoStorage.MAX_SIZE_PX). */
     public static final int LOGO_SIDE = 512;
+    /** Sama dengan foto sampul hasil olahan server (AvatarStorage.COVER_RATIO & COVER_MAX_WIDTH_PX). */
+    public static final String COVER_RATIO = "3:1";
+    public static final int COVER_WIDTH = 1500;
 
     private final ContentResolver resolver;
 
@@ -92,6 +95,30 @@ public class ImageProcessor {
         try {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             if (!result.compress(Bitmap.CompressFormat.PNG, 100, out)) {
+                throw new IOException("Gambar tidak bisa disimpan");
+            }
+            return out.toByteArray();
+        } finally {
+            result.recycle();
+        }
+    }
+
+    /**
+     * Foto sampul profil: potong 3:1 di tengah, lebar maks {@link #COVER_WIDTH} px. JPEG (bukan PNG) karena sampul
+     * biasanya foto, dan PNG foto selebar itu bisa melewati batas unggah server.
+     *
+     * @return isi file JPEG, atau null jika gambar tidak bisa dibaca
+     */
+    @WorkerThread
+    @Nullable
+    public byte[] coverJpeg(Uri uri) throws IOException {
+        Bitmap result = load(uri, COVER_RATIO, COVER_WIDTH);
+        if (result == null) {
+            return null;
+        }
+        try {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            if (!result.compress(Bitmap.CompressFormat.JPEG, QUALITY, out)) {
                 throw new IOException("Gambar tidak bisa disimpan");
             }
             return out.toByteArray();

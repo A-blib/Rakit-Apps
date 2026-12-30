@@ -2,5 +2,5 @@
 <!-- Badge pil untuk mode/peran (mis. "Pembuat website", "Admin"): latar biru muda. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <corners android:radius="@dimen/radius_pill" />
-    <solid android:color="@color/color_primary_container" />
+    <solid android:color="?attr/color_primary_container" />
 </shape>

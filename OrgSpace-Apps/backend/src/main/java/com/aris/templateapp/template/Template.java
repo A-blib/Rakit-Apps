@@ -114,6 +114,16 @@ public class Template {
     // Ukuran package.zip; null selama template belum punya paket.
     private Long packageSize;
 
+    // Pengaturan aktif/nonaktif komentar template (default aktif).
+    @Column(nullable = false)
+    private boolean commentsEnabled = true;
+
+    // Template premium (demo-payment-gateway.md): harga rupiah, null jika gratis.
+    @Column(name = "is_premium", nullable = false)
+    private boolean premium;
+
+    private Integer price;
+
     public Template(UUID providerId, String name, OrgCategory category) {
         this.providerId = providerId;
         this.name = name;

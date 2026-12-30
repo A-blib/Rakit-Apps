@@ -21,11 +21,13 @@ public class Website {
     @Nullable public final String updatedByName;
     /** Nama anggota lain yang sedang mengedit; null jika tidak ada. */
     @Nullable public final String lockedByName;
+    /** Dikunci karena langganan pembuatnya habis; hidup lagi otomatis setelah langganan diperpanjang. */
+    public final boolean billingLocked;
 
     public Website(String id, String organizationId, String name, ProjectMode mode, WebsiteStatus status,
                    boolean hasUnpublishedChanges, @Nullable String siteUrl, int missingCount,
                    @Nullable String thumbnailUrl, long createdAt, long updatedAt, @Nullable String updatedByName,
-                   @Nullable String lockedByName) {
+                   @Nullable String lockedByName, boolean billingLocked) {
         this.id = id;
         this.organizationId = organizationId;
         this.name = name;
@@ -39,6 +41,7 @@ public class Website {
         this.updatedAt = updatedAt;
         this.updatedByName = updatedByName;
         this.lockedByName = lockedByName;
+        this.billingLocked = billingLocked;
     }
 
     /** Online dan isi editor lebih baru dari versi online (badge "Ada perubahan belum diterbitkan"). */
@@ -62,11 +65,11 @@ public class Website {
                 && organizationId.equals(that.organizationId) && name.equals(that.name) && mode == that.mode
                 && status == that.status && Objects.equals(siteUrl, that.siteUrl)
                 && Objects.equals(thumbnailUrl, that.thumbnailUrl) && Objects.equals(updatedByName, that.updatedByName)
-                && Objects.equals(lockedByName, that.lockedByName);
+                && Objects.equals(lockedByName, that.lockedByName) && billingLocked == that.billingLocked;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, status, hasUnpublishedChanges, updatedAt, lockedByName);
+        return Objects.hash(id, name, status, hasUnpublishedChanges, updatedAt, lockedByName, billingLocked);
     }
 }

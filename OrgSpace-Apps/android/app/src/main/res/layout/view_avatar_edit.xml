@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Bagian "Foto profil" di Edit profil (pembuat website & provider): avatar bulat di tengah, lalu tombol
-    Ganti foto / Hapus. Avatar = lingkaran kuning bercincin (huruf depan nama) dengan foto di atasnya bila ada.
+    Bagian "Foto sampul" + "Foto profil" di Edit profil (pembuat website & provider): pratinjau sampul 3:1 dengan
+    tombol Ganti sampul / Hapus, lalu avatar bulat di tengah dengan tombol Ganti foto / Hapus. Avatar = lingkaran
+    kuning bercincin (huruf depan nama) dengan foto di atasnya bila ada.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -10,7 +11,65 @@
     android:gravity="center_horizontal"
     android:orientation="vertical">
 
+    <!-- Sampul: banner biru bawaan sebagai latar, foto sampul (bila ada) digambar di atasnya. -->
     <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/cover"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/profile_cover_edit_height"
+            android:background="@drawable/bg_profile_cover_edit"
+            android:contentDescription="@string/cd_profile_cover"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Medium" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/cover_progress"
+            style="@style/Widget.App.ProgressIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_3"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/cover_change_button"
+            style="@style/Widget.App.Button.Outlined.Compact"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cover_change"
+            app:icon="@drawable/ic_image" />
+
+        <Button
+            android:id="@+id/cover_remove_button"
+            style="@style/Widget.App.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_2"
+            android:text="@string/cover_remove" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_1"
+        android:gravity="center_horizontal"
+        android:text="@string/cover_hint"
+        android:textAppearance="@style/TextAppearance.App.BodySmall"
+        android:textColor="?attr/color_muted" />
+
+    <FrameLayout
+        android:layout_marginTop="@dimen/space_6"
         android:layout_width="@dimen/profile_avatar_size"
         android:layout_height="@dimen/profile_avatar_size"
         android:background="@drawable/bg_profile_avatar"
@@ -23,7 +82,7 @@
             android:gravity="center"
             android:importantForAccessibility="no"
             android:textAppearance="@style/TextAppearance.App.Headline"
-            android:textColor="@color/color_on_accent" />
+            android:textColor="?attr/color_on_accent" />
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/photo"
@@ -73,5 +132,5 @@
         android:gravity="center_horizontal"
         android:text="@string/avatar_hint"
         android:textAppearance="@style/TextAppearance.App.BodySmall"
-        android:textColor="@color/color_muted" />
+        android:textColor="?attr/color_muted" />
 </LinearLayout>

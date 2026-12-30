@@ -83,7 +83,7 @@ public class WebsiteEditorBehaviorTest {
     public void websiteDetailPreservesTemplateInformation() {
         Website website = new Website("w-100", "org-1", "Web Sekolah", ProjectMode.TEMPLATE,
                 WebsiteStatus.ONLINE, false, "http://localhost:8080/sites/web-sekolah/",
-                0, null, 1000L, 2000L, "Aris", null);
+                0, null, 1000L, 2000L, "Aris", null, false);
 
         WebsiteDetail detail = new WebsiteDetail(website, 2000L, null, null,
                 "tpl-sekolah", 3, new HashMap<>());

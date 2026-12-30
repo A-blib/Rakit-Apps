@@ -55,6 +55,14 @@ services:
       GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
       GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
       GITHUB_REDIRECT_URI: http://localhost:${BACKEND_PORT:-8080}/api/auth/github/callback
+      # Demo pembayaran Midtrans Sandbox (OrgSpace-Apps/docs/rancangan/demo-payment-gateway.md)
+      MIDTRANS_SERVER_KEY: ${MIDTRANS_SERVER_KEY:-}
+      MIDTRANS_IS_PRODUCTION: ${MIDTRANS_IS_PRODUCTION:-false}
+      BILLING_FREE_WEBSITES: ${BILLING_FREE_WEBSITES:-3}
+      SUBSCRIPTION_PRICE_MONTHLY: ${SUBSCRIPTION_PRICE_MONTHLY:-75000}
+      SUBSCRIPTION_PRICE_QUARTERLY: ${SUBSCRIPTION_PRICE_QUARTERLY:-350000}
+      SUBSCRIPTION_PRICE_YEARLY: ${SUBSCRIPTION_PRICE_YEARLY:-600000}
+      PLATFORM_FEE_PERCENT: ${PLATFORM_FEE_PERCENT:-10}
       # Link website terbit = {SITES_HOSTING_URL}/{slug}; dibuka dari browser laptop / HP (adb reverse).
       SITES_HOSTING_URL: http://localhost:${HOSTING_PORT:-3001}
       SITES_DOMAIN: localhost:${BACKEND_PORT:-8080}

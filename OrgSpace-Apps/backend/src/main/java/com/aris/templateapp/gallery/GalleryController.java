@@ -32,6 +32,7 @@ public class GalleryController {
 
     private final GalleryService galleryService;
     private final TemplatePackageService packageService;
+    private final com.aris.templateapp.security.CurrentUser currentUser;
 
     @Operation(summary = "Daftar template yang tayang",
             description = "Hanya template published dari provider aktif. \"Template untuk anda\" memakai endpoint ini "
@@ -51,7 +52,7 @@ public class GalleryController {
             description = "404 jika template tidak tayang atau provider-nya ditangguhkan.")
     @GetMapping("/{id}")
     public TemplateDetailResponse detail(@PathVariable UUID id) {
-        return packageService.detail(id);
+        return packageService.detail(id, currentUser.optionalId());
     }
 
     @Operation(summary = "Unduh paket template (ZIP)",
@@ -59,7 +60,7 @@ public class GalleryController {
                     + "agar HP bisa menampilkan progres.")
     @GetMapping(value = "/{id}/package", produces = "application/zip")
     public ResponseEntity<Resource> downloadPackage(@PathVariable UUID id) {
-        TemplatePackageService.Package pkg = packageService.packageFile(id);
+        TemplatePackageService.Package pkg = packageService.packageFile(id, currentUser.optionalId());
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType("application/zip"))
                 .header(VERSION_HEADER, String.valueOf(pkg.version()))

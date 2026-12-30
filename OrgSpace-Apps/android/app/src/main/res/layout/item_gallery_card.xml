@@ -16,7 +16,7 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/thumbnail_height_card"
-            android:background="@color/color_surface_subtle">
+            android:background="?attr/color_surface_subtle">
 
             <ImageView
                 android:id="@+id/thumbnail_placeholder"
@@ -25,7 +25,7 @@
                 android:layout_gravity="center"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_web"
-                app:tint="@color/color_primary" />
+                app:tint="?attr/color_primary" />
 
             <ImageView
                 android:id="@+id/thumbnail"
@@ -81,6 +81,19 @@
                 android:maxLines="1"
                 android:textAppearance="@style/TextAppearance.App.BodySmall"
                 android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/comment_button"
+                style="@style/Widget.App.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="-12dp"
+                android:layout_marginTop="@dimen/space_1"
+                android:minHeight="36dp"
+                android:text="@string/comments_button_short"
+                app:icon="@drawable/ic_comment"
+                app:iconGravity="textStart"
+                app:iconSize="16dp" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

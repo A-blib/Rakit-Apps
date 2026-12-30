@@ -71,10 +71,10 @@
                 android:gravity="center_vertical"
                 android:text="@string/completeness_all_done"
                 android:textAppearance="@style/TextAppearance.App.Body"
-                android:textColor="@color/color_success"
+                android:textColor="?attr/color_success"
                 android:visibility="gone"
                 app:drawableStartCompat="@drawable/ic_check_circle"
-                app:drawableTint="@color/color_success" />
+                app:drawableTint="?attr/color_success" />
 
             <TextView
                 android:id="@+id/missing_title"

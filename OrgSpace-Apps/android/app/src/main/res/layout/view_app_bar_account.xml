@@ -1,10 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sisi kanan app bar dashboard pembuat website: tombol Masuk, hanya untuk tamu. Profil cukup lewat tab Profil. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+    Sisi kanan app bar dashboard pembuat website: ikon Pesan (user login) atau tombol Masuk (tamu). Profil cukup
+    lewat tab Profil. Pesan menggantikan banner perubahan & permintaan terbit di Beranda (keputusan Aris, 21 Des 2026).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_gravity="end|center_vertical"
-    android:layout_marginEnd="@dimen/space_2">
+    android:layout_marginEnd="@dimen/space_2"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:id="@+id/inbox"
+        android:layout_width="@dimen/touch_target_min"
+        android:layout_height="@dimen/touch_target_min"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:contentDescription="@string/messages_title"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="@dimen/icon_size"
+            android:layout_height="@dimen/icon_size"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_mail"
+            app:tint="?attr/color_foreground" />
+
+        <TextView
+            android:id="@+id/inbox_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/inbox_badge_size"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="@dimen/space_1"
+            android:layout_marginEnd="@dimen/space_1"
+            android:background="@drawable/bg_inbox_badge"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:minWidth="@dimen/inbox_badge_size"
+            android:paddingHorizontal="@dimen/space_1"
+            android:textAppearance="@style/TextAppearance.App.Label"
+            android:textColor="?attr/color_on_primary"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <Button
         android:id="@+id/sign_in_button"
@@ -12,5 +53,5 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/action_sign_in"
-        android:textColor="@color/color_foreground" />
-</FrameLayout>
+        android:textColor="?attr/color_foreground" />
+</LinearLayout>

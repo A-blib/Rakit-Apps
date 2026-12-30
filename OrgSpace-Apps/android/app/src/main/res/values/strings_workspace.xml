@@ -85,7 +85,6 @@
     <string name="cd_workspace_picker">Ganti ruang kerja, sekarang %1$s</string>
     <string name="workspace_switched">Sekarang di %1$s</string>
     <string name="profile_group_workspaces">Ruang kerja saya</string>
-    <string name="profile_edit_name">Ubah nama tampilan</string>
     <!-- Kode error kelola organisasi -->
     <string name="error_logo_invalid">Logo harus gambar PNG atau JPG. Pilih gambar lain, ya.</string>
     <string name="error_confirm_name_mismatch">Nama yang diketik belum sama dengan nama organisasi.</string>

@@ -7,7 +7,7 @@
     android:id="@+id/startup_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_background">
+    android:background="?attr/color_background">
 
     <!-- Kontainer utama di tengah layar -->
     <LinearLayout
@@ -38,7 +38,7 @@
                 android:layout_width="92dp"
                 android:layout_height="92dp"
                 android:layout_gravity="center"
-                app:cardBackgroundColor="@color/color_primary"
+                app:cardBackgroundColor="?attr/color_primary"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="6dp"
                 app:strokeColor="#2EFFFFFF"
@@ -110,8 +110,8 @@
             android:layout_width="68dp"
             android:layout_height="4dp"
             android:indeterminate="true"
-            app:indicatorColor="@color/color_primary"
-            app:trackColor="@color/color_surface_subtle"
+            app:indicatorColor="?attr/color_primary"
+            app:trackColor="?attr/color_surface_subtle"
             app:trackCornerRadius="2dp"
             app:trackThickness="4dp" />
 

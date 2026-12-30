@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Edit profil pembuat website: foto profil dan nama tampilan (data organisasi diubah di Profil organisasi). -->
+<!--
+    Edit profil pembuat website: foto sampul, foto profil, nama tampilan, dan deskripsi (data organisasi diubah di
+    Profil organisasi). Isi bisa di-scroll; tombol Simpan menempel di bawah (pola sama dengan form provider) agar
+    tidak terdorong ke bawah tombol navigasi HP.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -13,54 +17,82 @@
         app:navigationContentDescription="@string/cd_back"
         app:navigationIcon="@drawable/ic_arrow_back" />
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="@dimen/screen_padding_horizontal">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/profile_edit_name"
-            android:textAppearance="@style/TextAppearance.App.Headline" />
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_padding_horizontal"
+            android:paddingBottom="@dimen/space_6">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_2"
-            android:layout_marginBottom="@dimen/space_6"
-            android:text="@string/profile_creator_edit_subtitle"
-            android:textAppearance="@style/TextAppearance.App.Body"
-            android:textColor="@color/color_muted" />
-
-        <include
-            android:id="@+id/avatar_section"
-            layout="@layout/view_avatar_edit"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/space_6" />
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/display_name_layout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/field_display_name">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/display_name_input"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:autofillHints="name"
-                android:inputType="textPersonName|textCapWords"
-                android:maxLines="1" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:text="@string/profile_edit_title"
+                android:textAppearance="@style/TextAppearance.App.Headline" />
 
-        <Button
-            android:id="@+id/save_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_6"
-            android:text="@string/action_save" />
-    </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:layout_marginBottom="@dimen/space_6"
+                android:text="@string/profile_creator_edit_subtitle"
+                android:textAppearance="@style/TextAppearance.App.Body"
+                android:textColor="?attr/color_muted" />
+
+            <include
+                android:id="@+id/avatar_section"
+                layout="@layout/view_avatar_edit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_6" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/display_name_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/field_display_name">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/display_name_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="name"
+                    android:inputType="textPersonName|textCapWords"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/bio_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_3"
+                android:hint="@string/field_description"
+                app:counterEnabled="true"
+                app:counterMaxLength="300"
+                app:helperText="@string/field_description_helper">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/bio_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/save_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding_horizontal"
+        android:layout_marginVertical="@dimen/space_4"
+        android:text="@string/action_save" />
 </LinearLayout>

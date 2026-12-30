@@ -295,6 +295,55 @@ export interface SystemInfo {
   schemaVersion: string | null;
 }
 
+/** GET /admin/revenue — dari pembayaran lunas. orgspaceIncome = langganan + fee template. */
+export interface AdminRevenue {
+  subscriptionCount: number;
+  subscriptionAmount: number;
+  templateSales: number;
+  templateGross: number;
+  platformFee: number;
+  /** Bagian provider (harga − fee) yang masih harus dicairkan ke mereka. */
+  providerShare: number;
+  orgspaceIncome: number;
+  feePercent: number;
+  /** Akun yang langganannya masih berlaku sekarang. */
+  activeSubscribers: number;
+  /** 12 bulan terakhir, urut lama ke baru; yang terakhir = bulan berjalan. */
+  months: RevenueMonth[];
+  plans: RevenueShare[];
+  paymentMethods: RevenueShare[];
+  /** 5 template premium dengan penjualan terbesar. */
+  topTemplates: { id: string; name: string; providerName: string; sales: number; gross: number; platformFee: number }[];
+  /** 10 pembayaran lunas terbaru. */
+  recentPayments: RevenuePayment[];
+}
+
+export interface RevenueMonth {
+  /** "2026-12" */
+  month: string;
+  subscriptionAmount: number;
+  platformFee: number;
+}
+
+export interface RevenueShare {
+  name: string;
+  count: number;
+  amount: number;
+}
+
+export interface RevenuePayment {
+  orderCode: string;
+  type: "subscription" | "template";
+  /** Nama paket atau template; null jika templatenya sudah dihapus. */
+  item: string | null;
+  userName: string;
+  amount: number;
+  /** Bagian OrgSpace: langganan penuh, atau fee template. */
+  income: number;
+  paymentType: string | null;
+  paidAt: string;
+}
+
 // ---------- Kritik & saran ----------
 
 export type FeedbackStatus = "new" | "in_progress" | "resolved" | "closed";

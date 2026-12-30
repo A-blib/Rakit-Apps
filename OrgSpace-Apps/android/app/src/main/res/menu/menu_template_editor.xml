@@ -25,6 +25,10 @@
         android:title="@string/editor_menu_completeness"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_comments"
+        android:title="@string/comments_editor_menu"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_export"
         android:title="@string/editor_menu_export"
         app:showAsAction="never" />

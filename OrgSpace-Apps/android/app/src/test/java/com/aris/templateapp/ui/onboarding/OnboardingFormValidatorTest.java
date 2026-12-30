@@ -20,6 +20,14 @@ public class OnboardingFormValidatorTest {
     }
 
     @Test
+    public void creatorProfileDescriptionIsOptionalUpTo300Characters() {
+        assertTrue(OnboardingFormValidator.validateCreatorProfile("Aris", "").isEmpty());
+        assertTrue(OnboardingFormValidator.validateCreatorProfile("Aris", "a".repeat(300)).isEmpty());
+        assertEquals(Integer.valueOf(R.string.error_description_too_long),
+                OnboardingFormValidator.validateCreatorProfile("Aris", "a".repeat(301)).get(Field.BIO));
+    }
+
+    @Test
     public void validProviderWithOnlyRequiredFields() {
         assertTrue(OnboardingFormValidator.validateProvider("Studio Aris", "", "", true).isEmpty());
     }

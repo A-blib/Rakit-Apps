@@ -23,4 +23,20 @@
     <string name="avatar_remove_title">Hapus foto profil?</string>
     <string name="avatar_remove_body">Profilmu akan menampilkan huruf depan nama sebagai gantinya.</string>
     <string name="error_avatar_invalid">Foto profil harus gambar PNG atau JPG, maksimal 1 MB.</string>
+
+    <!-- Deskripsi akun (Edit profil pembuat website) -->
+    <string name="field_description">Deskripsi (opsional)</string>
+    <string name="field_description_helper">Ceritakan singkat tentang dirimu, mis. jabatan di organisasi.</string>
+    <string name="error_description_too_long">Deskripsi maksimal 300 karakter</string>
+
+    <!-- Foto sampul (banner kartu profil, seperti cover LinkedIn) -->
+    <string name="cd_profile_cover">Foto sampul profil</string>
+    <string name="cover_change">Ganti sampul</string>
+    <string name="cover_remove">Hapus sampul</string>
+    <string name="cover_hint">Foto sampul tampil di bagian atas kartu profil. Kami potong 3:1 otomatis.</string>
+    <string name="cover_saved">Foto sampul diperbarui.</string>
+    <string name="cover_removed">Foto sampul dihapus.</string>
+    <string name="cover_remove_title">Hapus foto sampul?</string>
+    <string name="cover_remove_body">Kartu profilmu akan kembali memakai sampul biru bawaan.</string>
+    <string name="error_cover_invalid">Foto sampul harus gambar PNG atau JPG, maksimal 1 MB.</string>
 </resources>

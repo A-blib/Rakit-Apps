@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_home_action"
+    android:orientation="vertical"
+    android:padding="@dimen/space_3"
+    android:layout_marginBottom="@dimen/space_2">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:id="@+id/avatar_container"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_avatar"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/avatar_initial"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:textAppearance="@style/TextAppearance.App.Label"
+                android:textColor="?attr/color_on_accent"
+                tools:text="A" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/avatar_photo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Circle" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_2"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/author_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.App.BodySmall"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                tools:text="Andi Saputra" />
+
+            <TextView
+                style="@style/Widget.App.Badge.Accent"
+                android:layout_marginStart="@dimen/space_2"
+                android:paddingStart="@dimen/space_2"
+                android:paddingEnd="@dimen/space_2"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:text="@string/comments_provider_badge" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_2"
+            android:textAppearance="@style/TextAppearance.App.Label"
+            android:textColor="?attr/color_muted"
+            tools:text="Baru saja" />
+
+        <ImageButton
+            android:id="@+id/delete_button"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="@dimen/space_1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/comments_delete_cd"
+            android:padding="@dimen/space_1"
+            android:src="@drawable/ic_delete"
+            android:visibility="gone"
+            app:tint="?attr/color_muted"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_2"
+        android:textAppearance="@style/TextAppearance.App.BodySmall"
+        android:textColor="?attr/color_foreground"
+        tools:text="Terima kasih banyak sudah memakai template kami! 🙏" />
+</LinearLayout>

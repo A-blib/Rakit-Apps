@@ -40,7 +40,7 @@
                 android:layout_marginBottom="@dimen/space_6"
                 android:text="@string/provider_form_subtitle"
                 android:textAppearance="@style/TextAppearance.App.Body"
-                android:textColor="@color/color_muted" />
+                android:textColor="?attr/color_muted" />
 
             <!-- Foto profil: hanya tampil di "Edit profil", disembunyikan saat onboarding provider. -->
             <include
@@ -134,7 +134,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/error_terms_required"
                 android:textAppearance="@style/TextAppearance.App.BodySmall"
-                android:textColor="@color/color_error"
+                android:textColor="?attr/color_error"
                 android:visibility="gone" />
         </LinearLayout>
     </ScrollView>

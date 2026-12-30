@@ -20,7 +20,7 @@
         android:background="@drawable/bg_profile_row_icon"
         android:importantForAccessibility="no"
         android:padding="@dimen/space_2"
-        app:tint="@color/color_on_primary_container" />
+        app:tint="?attr/color_on_primary_container" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -49,5 +49,5 @@
         android:layout_height="@dimen/icon_size_small"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_chevron_right"
-        app:tint="@color/color_muted" />
+        app:tint="?attr/color_muted" />
 </LinearLayout>

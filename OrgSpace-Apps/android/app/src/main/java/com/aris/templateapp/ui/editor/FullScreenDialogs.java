@@ -1,6 +1,7 @@
 package com.aris.templateapp.ui.editor;
 
 import android.content.res.Configuration;
+import android.graphics.Color;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -30,6 +31,9 @@ public final class FullScreenDialogs {
         }
         window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         WindowCompat.setDecorFitsSystemWindows(window, false);
+        // Android < 15 masih menggambar warna status bar bawaan tema (biru) di atas latar dialog.
+        window.setStatusBarColor(Color.TRANSPARENT);
+        window.setNavigationBarColor(Color.TRANSPARENT);
         boolean night = (root.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                 == Configuration.UI_MODE_NIGHT_YES;
         WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());

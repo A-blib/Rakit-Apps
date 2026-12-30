@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Tampilan jelajah tab Template (gaya Canva, keputusan Aris 21 Des 2026), tampil di atas daftar "Semua template"
+    selama tidak ada kategori/pencarian: kotak kategori dua baris, lalu baris Populer, Terbaru, dan per kategori.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/space_2">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding_horizontal"
+        android:layout_marginBottom="@dimen/space_3"
+        android:text="@string/gallery_explore"
+        android:textAppearance="@style/TextAppearance.App.Title" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/category_tiles"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:nestedScrollingEnabled="false"
+        android:paddingHorizontal="@dimen/screen_padding_horizontal" />
+
+    <LinearLayout
+        android:id="@+id/rows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_2"
+        android:orientation="vertical" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding_horizontal"
+        android:layout_marginBottom="@dimen/space_2"
+        android:text="@string/gallery_all_templates"
+        android:textAppearance="@style/TextAppearance.App.Title" />
+</LinearLayout>

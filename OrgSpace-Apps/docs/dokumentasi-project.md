@@ -949,6 +949,8 @@ Statistik berisi hitungan dan pengelompokan (`COUNT … FILTER`, `GROUP BY`, `ge
 
 Hanya aktif kalau dua syarat terpenuhi: profile `dev` **dan** `app.seed.demo-templates=true` (`@ConditionalOnProperty`). `@Order(2)` memastikan seeder ini berjalan setelah `DummyDataSeeder`, yang membutuhkan tabel users masih kosong. Data demo dihapus dengan `DELETE /api/dev/demo-templates`: akun demo dihapus, dan semua datanya ikut terhapus lewat `ON DELETE CASCADE`.
 
+**Galeri demo (`DemoGallerySeeder`, `@Order(6)`).** Syaratnya sama, ditambah akun demo sudah ada. Seeder ini memasukkan 26 template tayang dari `resources/seed/gallery/gallery.json` (baris `templates`, `template_checks`, `template_check_issues`) lewat `jsonb_populate_record`, lalu menyalin `source.zip`, `package.zip`, dan thumbnail tiap template ke folder upload. Id template sengaja tetap sama dengan aslinya, karena `manifest.json` di dalam `package.zip` menyimpan id itu. `ON CONFLICT (id) DO NOTHING` membuat seeder aman dijalankan setiap start. Batasnya: kolom `NOT NULL` baru tanpa nilai di `gallery.json` membuat insert gagal, jadi setelah migrasi seperti itu ekspor ulang `gallery.json` (perintahnya di README folder tersebut). Test: `DemoGallerySeederTest`.
+
 Pelajaran dari test: template disimpan lewat JPA, sedangkan event ditulis lewat SQL langsung. Hibernate menunda penulisan ke database sampai akhir transaksi, jadi harus dipanggil `templateRepository.flush()` lebih dulu. Tanpa itu, foreign key `template_id` belum dikenali database.
 
 ### Yang sengaja belum dibuat
@@ -968,13 +970,14 @@ ProviderDashboardFragment  (shell: app bar + ViewPager2 + bottom navigation, ada
  ├─ ProviderHomeFragment       tab Beranda          ┐
  ├─ ProviderUploadFragment     tab Upload (segera)  │ Fragment ANAK = halaman ViewPager2 (ProviderTabsAdapter),
  ├─ ProviderTemplatesFragment  tab Template Anda    │ bisa digeser ke samping atau dipilih lewat bottom navigation
+ ├─ EarningsFragment           tab Pendapatan       │
  └─ ProviderProfileFragment    tab Profil           ┘
 
 Dibuka DI ATAS shell lewat ProviderNav (tujuan di nav_graph, tombol kembali → tab yang sama):
  templateDetailFragment · guideFragment · providerProfileEditFragment · settingsFragment · linkedMethodsFragment
 ```
 
-**Tab bisa digeser ke samping (permintaan Aris, di luar rancangan).** Tab adalah halaman **ViewPager2** (`ProviderTabsAdapter`, sebuah `FragmentStateAdapter`). `OnPageChangeCallback` menyalakan tab yang sesuai di bottom navigation, dan memilih tab di bottom navigation memanggil `setCurrentItem`. `offscreenPageLimit = 3` membuat keempat tab tetap hidup, jadi isi dan posisi scroll tiap tab tetap utuh. Karena semua tab hidup bersamaan, "tab ini baru dibuka" ditandai oleh **`onResume`**: ViewPager2 hanya membuat halaman yang tampil berstatus RESUMED, sedangkan halaman lain cukup STARTED.
+**Tab bisa digeser ke samping (permintaan Aris, di luar rancangan).** Tab adalah halaman **ViewPager2** (`ProviderTabsAdapter`, sebuah `FragmentStateAdapter`). `OnPageChangeCallback` menyalakan tab yang sesuai di bottom navigation, dan memilih tab di bottom navigation memanggil `setCurrentItem`. `offscreenPageLimit` (diatur `DashboardPager`) membuat semua tab tetap hidup, jadi isi dan posisi scroll tiap tab tetap utuh. Karena semua tab hidup bersamaan, "tab ini baru dibuka" ditandai oleh **`onResume`**: ViewPager2 hanya membuat halaman yang tampil berstatus RESUMED, sedangkan halaman lain cukup STARTED.
 
 **Geseran yang berebut arah:**
 - Grafik memegang geseran sejak jari menempel. Geser mendatar = memilih titik (bukan pindah tab); begitu geseran ternyata tegak, grafik melepasnya ke ScrollView.
@@ -2454,6 +2457,238 @@ tayang, diterbitkan ke `tunas-rimba-portal` (akun `dummy1`, kredensial Portal `p
 lalu Portal dicek di Firefox headless (desktop terang/gelap, HP menu bawah + drawer) dan Portal demo tanpa `portal.json`.
 Test: `PortalConfigTest`, ZIP uji `PORTAL_CONFIG_INVALID`, `npm test` Hosting (`portal-config.test.mts`).
 
+## 33ac. Foto sampul profil (21 Desember 2026)
+
+Permintaan Aris: banner biru di kartu paling atas tab Profil bisa diganti foto, seperti foto sampul LinkedIn. Berlaku di
+kedua mode (Profil pembuat website & Profil kreator template), karena sampul milik akun, bukan milik mode.
+
+| Bagian | Cara kerja |
+|---|---|
+| Database | `V41__add_user_cover.sql`: kolom `users.cover_url` (null = banner biru bawaan) |
+| Simpan file | `AvatarStorage.saveCover`: dipotong **3:1** di tengah, lebar maks **1500 px**, ditulis ulang PNG (`SquareImages.cropAndShrink`; `squareAndShrink` kini memanggilnya dengan rasio 1). File `<userId>-cover.png` di folder foto profil yang sama, batas ukuran sama (`USER_AVATAR_MAX_KB`) |
+| Endpoint | `POST /api/users/me/cover` (multipart `file`) dan `DELETE /api/users/me/cover` → `UserResponse`; `GET /api/users/{id}/cover` publik (seperti foto profil). Error `COVER_INVALID` jika bukan PNG/JPG atau terlalu besar |
+| Respons | `coverUrl` baru di `UserResponse` dan `ProviderProfileResponse`, berisi `?v=<waktu>` agar cache HP tidak menampilkan sampul lama |
+| Android: edit | Bagian bersama `view_avatar_edit.xml` (Edit profil kedua mode) kini berisi pratinjau sampul + **Ganti sampul / Hapus sampul** di atas foto profil. Foto dipilih lewat Photo Picker, dipotong 3:1 di HP (`ImageProcessor.coverJpeg`, JPEG karena foto PNG selebar itu bisa melewati batas 1 MB), lalu langsung diunggah (`AvatarEditViewModel.uploadCover`) |
+| Android: tampil | Kartu profil (`fragment_creator_profile.xml`, `fragment_provider_profile.xml`): banner diganti `ImageView` `cover` yang latarnya tetap gradasi biru; foto sampul dimuat `ThumbnailLoader` di atasnya. Tanpa sampul, gambar kosong sehingga banner biru terlihat |
+
+Test: `OnboardingIntegrationTest.coverCanBeUploadedServedPubliclyAndRemoved` (unggah 2400×1600 → disajikan 1500×500,
+SVG ditolak `COVER_INVALID`, hapus → 404). `PortalIntegrationTest` kini mengharapkan `schemaVersion` 42.
+
+### Deskripsi akun & tombol Simpan di Edit profil (21 Desember 2026)
+
+| Bagian | Cara kerja |
+|---|---|
+| Database | `V42__add_user_bio.sql`: kolom `users.bio` (maks 300, null = belum diisi). Terpisah dari `provider_profiles.bio` (bio kreator template di Profil kreator) |
+| Endpoint | `PATCH /api/users/me` menerima `bio` opsional: **null = tidak diubah** (klien lama hanya mengirim nama), string kosong = dihapus, > 300 karakter = `VALIDATION_ERROR`. `bio` ikut di `UserResponse` |
+| Android | `UpdateMeRequestDto(displayName, bio)` menggantikan pemakaian `CreatorOnboardingRequestDto` untuk PATCH; `UserRepository.updateProfile`; validasi `OnboardingFormValidator.validateCreatorProfile`. Kartu Profil pembuat website menampilkan deskripsi di bawah email (disembunyikan jika kosong) |
+| Tombol Simpan | `fragment_creator_profile_edit.xml` dulu tidak bisa di-scroll; setelah bagian sampul ditambah, tombol Simpan terdorong ke bawah tombol navigasi HP. Kini isi form ada di `ScrollView` dan Simpan menempel di bawah layar (pola yang sama dengan `fragment_provider_form.xml`). Judul layar menjadi "Edit profil" |
+
+Test: `GalleryIntegrationTest` (isi, tidak dikirim → tetap, kosong → hapus, 301 karakter ditolak),
+`OnboardingFormValidatorTest.creatorProfileDescriptionIsOptionalUpTo300Characters`.
+
+## 33ad. Rapikan tab Website, Pengaturan, dan ikon Pesan (21 Desember 2026)
+
+Permintaan Aris (hanya tampilan & letak menu; perilaku halaman kelola website tidak berubah):
+
+| Perubahan | Isi | File utama |
+|---|---|---|
+| Opsi **Duplikat** dihapus | Menu ⋮ kartu website dan halaman kelola tidak lagi menawarkan Duplikat. Endpoint backend `POST .../duplicate` dan riwayat `website_duplicated` tetap ada (data lama tetap terbaca). | `WebsitesFragment`, `menu_website_manage.xml`, `WebsiteRepository`, `WebsiteApi` |
+| **Tab Website bergaya "Desainmu" Canva** | Kepala halaman: judul besar "Website" di atas gradasi lembut (`bg_page_header`), kolom cari + ikon urutkan. Daftar berupa **baris ringkas**: thumbnail persegi 64dp (jika belum ada: huruf depan nama di atas gradasi biru), nama, ikon status berwarna + "Online · Diubah … oleh …", peringatan bila perlu (ada perubahan, kunci edit, isian kosong), dan ⋮ di kanan. Alamat website dan mode tidak lagi tampil di daftar (tetap ada di halaman kelola). Sempat dicoba sebagai kartu pratinjau besar, lalu diganti atas permintaan Aris. Sumber gambar (sudah ada di backend): thumbnail website sendiri (`projects.thumbnail_asset_id`), jika tidak ada → gambar template asalnya; app belum pernah mengunggah thumbnail sendiri, jadi website Rakit sendiri tetap memakai huruf depan. Untuk tes, 6 website dummy OSIS Smansa diberi gambar pratinjau lewat `POST /api/projects/{id}/thumbnail` (data Docker lokal saja, bukan seeder). | `fragment_websites.xml`, `item_website.xml`, `WebsiteAdapter`, `WebsiteUi.bindStatusIcon`, `bg_website_preview.xml` |
+| **Filter status** jadi pil | Pil `Semua n · Draft n · Online n · Berubah n` berikon (gaya pil Canva, `Widget.App.Chip.Status`), bisa digeser jika tidak muat. Urutan jadi ikon di kanan kolom cari (pilihan aktif ditandai di menunya); info batas website online jadi teks kecil di bawahnya. Label "Ada perubahan" dipendekkan jadi "Berubah". | `fragment_websites.xml`, `WebsitesFragment`, `ic_sort.xml` |
+| Menu ruang kerja pindah ke **Pengaturan** | Lembar dari nama organisasi di app bar kini hanya daftar untuk berpindah ruang kerja. Grup baru **Ruang kerja** di paling atas Pengaturan (hanya user login): Kelola organisasi/ruang pribadi (nama ruang kerja aktif di bawahnya), Buat organisasi baru, Gabung organisasi, Buat ruang pribadi (jika belum punya). | `sheet_workspace_picker.xml`, `WorkspacePickerSheet`, `fragment_settings.xml`, `SettingsFragment` |
+| **Ikon Pesan** di app bar + halaman **Pesan** | Banner "permintaan terbit" dan "n website punya perubahan yang belum diterbitkan" tidak lagi tampil di Beranda. Gantinya ikon amplop di kanan app bar dengan angka merah (jumlah pesan, maks "9+"). Diketuk → halaman penuh **Pesan** bergaya chat: tiap pesan berupa avatar "Sistem OrgSpace" (robot mini, `ic_robot.xml`), waktu, dan gelembung berisi nama website + masalahnya + aksi. Jenis pesan: permintaan terbit (Admin/Pemilik, aksi "Periksa permintaan"), website online dengan perubahan belum diterbitkan (Admin/Pemilik, "Buka & terbitkan"), dan website dengan isian kosong (semua peran, "Lengkapi isian"). Pesan lama di atas, terbaru di bawah; ketuk gelembung → halaman kelola website itu. Banner "akun provider ditangguhkan" tetap di Beranda. | `view_app_bar_account.xml`, `MessagesFragment`, `fragment_messages.xml`, `item_message.xml`, `CreatorDashboardFragment`, `CreatorHomeViewModel` |
+
+Catatan teknis halaman Pesan: `CreatorHomeViewModel` kini milik Activity (dipakai dashboard, tab Beranda, dan
+`MessagesFragment`), jadi angka di ikon, isi halaman Pesan, dan Beranda memakai satu data. Dashboard juga ikut memanggil
+`setWorkspace` agar angka tetap benar walau tab Beranda sedang tidak dibuat oleh ViewPager. Mengetuk ikon memuat ulang
+data. Pesan dihitung dari halaman pertama daftar website (20 terakhir diubah), ditandai `shortcut:` di kode. Ini belum
+"kotak masuk" sungguhan: belum ada riwayat, tanda sudah dibaca, atau push notification; isinya dihitung ulang dari
+kondisi website saat ini, jadi pesan hilang sendiri setelah masalahnya beres.
+
+## 33ae. Tab Template bergaya Canva + template dummy (21 Desember 2026)
+
+Permintaan Aris: kelompokkan kategori template seperti tab Template aplikasi Canva, dan tambahkan template dummy untuk tes.
+
+**Tampilan.** Tab Template punya dua keadaan:
+
+| Keadaan | Isi |
+|---|---|
+| Jelajah (tanpa kategori & tanpa pencarian) | Cari, chip kategori, lalu **Jelajahi kategori**: kotak pastel per kategori (warna `color_tile_1..6` bergiliran, versi gelap di `values-night`) berisi dua "tangkapan layar" bertumpuk dari thumbnail template terpopuler kategori itu, disusun **dua baris yang digeser ke samping**. Di bawahnya baris carousel **Populer** (hanya jika sudah ada template yang pernah diunduh), **Terbaru**, lalu satu baris per kategori yang punya template (dengan "Lihat semua"), dan terakhir daftar **Semua template** yang dimuat terus saat di-scroll. Tombol urutan disembunyikan. |
+| Hasil (kategori dipilih atau sedang mencari) | Seperti sebelumnya: chip terpilih, tombol urutan Populer/Terbaru, daftar satu kolom. Mengetuk kotak kategori atau "Lihat semua" sama dengan memilih chip kategori itu; chip **Semua** kembali ke tampilan jelajah. |
+
+Kategori yang tampil (kotak, baris, chip) tetap mengikuti jenjang ruang kerja aktif. File: `view_gallery_browse.xml`,
+`item_category_tile.xml`, `item_gallery_row.xml`, `CategoryTileAdapter`, `GalleryFragment` (header `BrowseHeaderAdapter`
+di dalam `ConcatAdapter` + `ItemDecoration` untuk jarak samping daftar), `GalleryViewModel.getBrowse()`.
+
+Catatan teknis: data jelajah diambil dengan **satu** `GET /api/templates?sort=popular&size=50` lalu dikelompokkan di HP
+(`shortcut:` di `GalleryViewModel.loadBrowse`; perlu endpoint ringkasan per kategori jika galeri sudah ratusan template).
+Tampilan jelajah hanya dibangun ulang jika data/kategori berubah: membangun ulang tanpa perlu mengganti semua kotak dan
+carousel sehingga ketukan yang sedang berlangsung hilang (bug yang sempat terjadi saat tab baru dibuka).
+
+**Template dummy (data dev lokal, bukan kode).** 20 template contoh diunggah sebagai `demo-provider@templateapp.test`
+lewat alur upload sungguhan (sesi → potongan → cek → info → thumbnail → tandai 4 isian → kirim) sampai `published`,
+sehingga galeri berisi 26 template di 11 kategori. Paketnya dibuat skrip sekali pakai di luar repo: `index.html`,
+`css/style.css`, dan `img/hero.png` (gambar pratinjau mirip halaman depan website, juga dipakai sebagai thumbnail).
+Data ini hanya ada di database Docker lokal dan hilang jika `docker compose down -v`.
+
+## 33af. Header hanya di Beranda + Beranda bergaya Canva (21 Desember 2026)
+
+**Header.** App bar dashboard pembuat website (pemilih ruang kerja "OSIS Smansa" + ikon Pesan, atau tombol Masuk untuk
+tamu) hanya tampil di tab **Beranda**; tab Website, Template, dan Profil mulai langsung dari atas agar lebih lega
+(`CreatorDashboardFragment`, di `onPageSelected`). Tamu menemukan tombol Masuk di Beranda.
+
+**Beranda** disusun mengikuti Beranda aplikasi Canva (dilihat langsung di HP Aris):
+
+| Bagian | Isi | Pengganti dari |
+|---|---|---|
+| Kepala bergradasi | "Hai, {nama}" kecil, judul besar di tengah bergradasi biru → ungu yang **diketik bergantian seperti mesin ketik**: kalimat diketik huruf demi huruf dengan kursor berkedip, ditahan ±3,5 detik, dihapus mundur, lalu kalimat berikutnya diketik (urutan di `ui/common/Typewriter` + `TypewriterTest`; daftar kalimat di `R.array.home_headlines`, maks 2 baris di 360dp; kursor "mati" diberi warna transparan agar baris tidak melompat; hanya berjalan saat Beranda tampil, dan diam tanpa kursor jika animasi dimatikan di HP; pembaca layar membaca kalimat utuh), kolom **Cari template** (ketuk → tab Template dengan kolom cari langsung fokus) | Sapaan besar/kecil + tombol "Mulai sekarang" |
+| Lanjutkan › | Kartu pratinjau besar yang digeser ke samping (`item_website_preview`, `WebsitePreviewAdapter`); judul bisa diketuk → tab Website | Satu kartu besar + kartu kecil + "Lihat semua" |
+| Yuk mulai bikin | Grid 4 kotak pastel berikon: Pakai template, Rakit sendiri, Panduan (gulir ke bagian Panduan), Ajak pengurus (hanya Pemilik/Admin organisasi → halaman Kelola organisasi) | Bagian "Mulai" (kartu besar / dua tombol) |
+| Template untuk {org} › | Carousel sama seperti sebelumnya; judul bisa diketuk → tab Template dengan kategori terpilih | Tombol "Lihat semua" |
+| Panduan | Tetap | – |
+
+File: `fragment_creator_home.xml`, `view_home_section_header.xml`, `view_home_action.xml`, `bg_home_action.xml`,
+`CreatorHomeFragment`, `CreatorDashboardFragment.openGallerySearch`, `GalleryViewModel.requestSearchFocus`.
+`item_project_large.xml` dan `item_project_small.xml` dihapus karena tidak dipakai lagi. Pilihan "Pakai template /
+Rakit sendiri" lengkap dengan penjelasannya tetap ada di sheet tombol +.
+
+**Perbaikan ikon tak terlihat.** `ic_help`, `ic_undo`, `ic_redo`, dan `ic_sections` memakai path Material Symbols
+(koordinat y −960…0) tanpa `<group android:translateY="960">`, sehingga tergambar di luar kotak dan tidak pernah
+terlihat: kotak Panduan di Beranda, serta tombol bantuan/undo/redo/bagian di toolbar editor Tandai (dan tombol undo di
+form editor). Keempatnya kini dibungkus group seperti ikon lain. Ikon Material Symbols baru wajib memakai group yang sama.
+
+## 33ag. Demo pembayaran: langganan & template premium (22 Desember 2026)
+
+Rancangan: `docs/rancangan/demo-payment-gateway.md` (bagian 11 mencatat bedanya dengan yang dibangun). Semua uangnya
+palsu (Midtrans **Sandbox**); pindah ke production cukup ganti `.env`.
+
+**Aturan.** Tiap akun boleh membuat **3 website gratis**. Website ke-4 dan seterusnya butuh **langganan**, dengan tiga
+paket: **1 bulan Rp75.000** (30 hari), **3 bulan Rp350.000** (90 hari), **1 tahun Rp600.000** (365 hari). Harga diatur
+lewat `.env` (`SUBSCRIPTION_PRICE_MONTHLY`, `SUBSCRIPTION_PRICE_QUARTERLY`, `SUBSCRIPTION_PRICE_YEARLY`); lama paket ada
+di `SubscriptionPlan`. Lama paket disimpan di order (`payment_orders.subscription_days`, migrasi V45), jadi mengubah
+harga tidak mengubah order yang sudah dibuat. Saat langganan habis, website yang dibuat **selama berlangganan** dimatikan; 3 website gratis tetap hidup.
+Provider bisa menjadikan templatenya **premium** dengan harga Rp1.000–Rp10.000.000; pembeli membayar sekali lalu bisa
+memakainya di semua websitenya. OrgSpace mengambil fee 10% per penjualan.
+
+**Alur bayar (sama untuk langganan dan template):**
+
+```
+App: Bayar → POST /api/payments/subscription  (atau /api/payments/templates/{id})
+  Backend: simpan payment_orders (pending) → Midtrans Snap → balas redirectUrl
+App: buka redirectUrl di Custom Tab → penguji bayar di simulator Midtrans
+Midtrans → POST /api/payments/midtrans/notification (webhook, publik)
+  Backend: cek signature_key → tanya ulang status ke Midtrans → cek nominal → order paid
+           langganan: perpanjang billing_accounts.subscription_end + hidupkan website yang dikunci
+           template : catat template_purchases
+App kembali dari browser → GET /api/payments/{orderCode} → "Pembayaran berhasil"
+```
+
+Kenapa begini:
+
+- **Status lunas hanya dari Midtrans.** Tidak ada endpoint "saya sudah bayar" dari app, dan isi webhook tidak dipercaya
+  begitu saja: setelah signature cocok, backend tetap bertanya `GET /v2/{order_id}/status` ke Midtrans. Nominal juga
+  dicocokkan dengan `payment_orders.amount`, dan nominal itu selalu diambil backend dari database (harga langganan /
+  harga template), bukan dari app.
+- **Webhook boleh datang berkali-kali.** Order dikunci `SELECT ... FOR UPDATE`; order yang sudah tidak `pending`
+  dilewati, jadi efek lunas hanya jalan sekali walau webhook dan app bertanya bersamaan.
+- **Tanpa tunnel pun jalan.** Laptop tidak bisa menerima webhook (backend hanya `localhost`). Karena itu
+  `GET /api/payments/{orderCode}` ikut bertanya ke Midtrans selama order masih `pending`. App memanggilnya otomatis
+  saat user kembali dari browser.
+- **Jatah gratis tidak bisa diakali.** `billing_accounts.free_used` hanya bertambah; menghapus website tidak
+  mengembalikannya. Website lama sebelum fitur ini dihitung sebagai jatah gratis pemiliknya (migrasi V44).
+
+**Tabel (V44):** `templates.is_premium` + `price`; `projects.created_with_plan` (`free`/`subscription`) +
+`billing_locked`; `billing_accounts` (satu baris per user); `payment_orders`; `template_purchases`.
+
+**Endpoint baru:**
+
+| Method | Path | Akses | Fungsi |
+|---|---|---|---|
+| `GET` | `/api/billing/me` | Login | Jatah gratis terpakai, status & tanggal habis langganan, daftar paket `plans` (`id`, `months`, `days`, `price`) |
+| `POST` | `/api/payments/subscription` | Login | Body `{"plan": "monthly" \| "quarterly" \| "yearly"}` (tanpa body = monthly; paket lain → 400) → `redirectUrl` |
+| `POST` | `/api/payments/templates/{id}` | Login | Order template premium (409 jika gratis / sudah dibeli / milik sendiri) |
+| `GET` | `/api/payments/{orderCode}` | Pemilik order | Status order |
+| `POST` | `/api/payments/midtrans/notification` | Publik + signature | Webhook Midtrans |
+| `GET` | `/api/providers/me/earnings` | Provider aktif | Jumlah penjualan, kotor, fee, bersih, bersih per bulan selama 6 bulan terakhir (`months`), dan rincian per template (`templates`) |
+| `GET` | `/api/admin/revenue` | Admin (`is_admin`) | Pendapatan OrgSpace dari order lunas: langganan, penjualan template (kotor, fee, hak provider), total `orgspaceIncome` = langganan + fee. Tampil di dashboard web **Pendapatan** (`/dashboard/revenue`) |
+| `PATCH` | `/api/providers/me/templates/{id}/pricing` | Provider pemilik | `{ premium, price }` |
+
+`GET /api/templates/{id}` kini membawa `premium`, `price`, dan `canUse`; `GET /api/templates/{id}/package` membalas
+**402 `TEMPLATE_NOT_PURCHASED`** untuk template premium yang belum dibeli. Website baru (terbit pertama, duplikat)
+yang melewati jatah gratis tanpa langganan dibalas **402 `SUBSCRIPTION_REQUIRED`**. Website yang dikunci karena
+langganan habis lalu coba diterbitkan, diaktifkan, atau dibangun ulang dibalas **402 `SUBSCRIPTION_EXPIRED`**; dua
+kode ini dipisah supaya app bisa menampilkan copy yang tepat ("jatah habis" vs "langganan berakhir").
+
+**Pengunci langganan habis:** `BillingService.lockExpired()` (`@Scheduled`, tiap 10 menit) menandai
+`billing_locked = true` dan mematikan situsnya (`sites.status = offline`). Hosting sudah menampilkan halaman "belum
+diterbitkan atau sedang dinonaktifkan" untuk situs offline, jadi tidak ada perubahan di OrgSpace-Hosting. Kartu
+website (`GET /organizations/{id}/websites`) membawa `billingLocked` agar app bisa menandai website yang terkunci.
+Setelah langganan diperpanjang, `extendSubscription` membuka kunci semua website pemiliknya dan menghidupkan lagi
+situs yang sudah pernah terbit.
+
+**Android:**
+
+| Layar | Isi | File |
+|---|---|---|
+| Lembar bayar | Judul, harga, tombol **Bayar** → Custom Tab Midtrans; saat kembali status dicek otomatis; tombol "Cek status"; khusus debug "Salin link pembayaran". Lunas → kirim Fragment Result `payment_paid` ke layar induk | `ui/billing/PaymentSheet`, `PaymentViewModel`, `sheet_payment.xml` |
+| Pop-up ajakan langganan | Kartu gradasi berisi **robot lucu** (alis "yah…", pipi merona, tangan melambai, baterai lemah di dada), judul, copy singkat, 3 poin keuntungan, tombol **Langganan sekarang / Nanti dulu**. Dua versi: `SUBSCRIPTION_REQUIRED` → "Yah, jatah gratismu sudah habis!", `SUBSCRIPTION_EXPIRED` → "Yah, langgananmu sudah berakhir" (tombol "Perpanjang sekarang"). Muncul di dialog Terbitkan (setelah lunas langsung terbit ulang) dan di halaman kelola website. Robot digambar sebagai vector dengan warna token tema, jadi biru-kuning di tema Terang/Gelap biru dan abu-putih di Gelap monokrom. Ukurannya dipas agar muat tanpa digulir di HP 6 inci (dicoba di realme 8i) | `BillingDialogs`, `dialog_subscribe_prompt.xml`, `ill_robot_subscribe.xml`, `bg_subscribe_hero.xml`, `ExportDialog`, `WebsiteManageFragment` |
+| Layar Langganan | Layar penuh mirip halaman langganan di aplikasi lain: robot senang, status (jatah terpakai / "Langganan aktif sampai …"), 3 poin keuntungan, tiga kartu paket dari server (paket paling hemat terpilih otomatis dan diberi badge "Hemat X%"; badge hanya muncul kalau memang lebih murah dari bayar bulanan berulang), tombol bawah "Langganan/Perpanjang {paket} · {harga}", dan catatan "sekali bayar, tidak diperpanjang otomatis". Tombol membuka lembar bayar yang langsung membuka Midtrans. Hasil lunas diteruskan ke layar pembuka, sehingga dialog Terbitkan tetap terbit ulang otomatis. Dibuka dari **Pengaturan → Langganan** dan dari tombol pop-up jatah habis/langganan berakhir | `ui/billing/SubscriptionDialog`, `dialog_subscription.xml`, `item_subscription_plan.xml`, `ill_robot_happy.xml`, `SettingsFragment`, `BillingDialogs` |
+| Pengingat langganan habis | Setiap kali app dibuka (proses baru), dashboard mengecek `/billing/me` sekali per akun. Kalau akun pernah berlangganan dan masa aktifnya sudah lewat, muncul pop-up robot "Yah, langgananmu udah habis nih" + "Website yang kamu bikin selama langganan lagi istirahat dulu. Lanjut langganan lagi yuk…", tombol **Lanjut langganan** (membuka layar Langganan) / **Nanti dulu**. Layar Langganan menulis "Langganan berakhir {tanggal}" untuk akun seperti ini | `ui/billing/ExpiredReminder`, `BillingDialogs.remindEnded`, `CreatorDashboardFragment` |
+| Website terkunci | Di tab Website dan kartu "Lanjutkan" Beranda: thumbnail dan nama diredupkan, status "Terkunci" dengan ikon gembok. Tap kartu → pop-up "langgananmu sudah berakhir" → layar Langganan (menu ⋮ tetap bisa dipakai, mis. hapus). Setelah lunas, dashboard memuat ulang daftar website dan Beranda, jadi kartunya langsung kembali Online. Cache Room naik ke versi 5 (`websites.billing_locked`, auto-migration) | `WebsiteAdapter`, `WebsitePreviewAdapter`, `WebsiteUi`, `WebsitesFragment`, `CreatorHomeFragment`, `AppDatabase` |
+| Galeri & unduh template | Label "Premium Rp…"; template premium yang belum dibeli menampilkan tombol **Beli** alih-alih mengunduh | `GalleryAdapter`, `TemplateDownloadFragment`, `DownloadState.NEEDS_PURCHASE` |
+| Tab **Pendapatan** provider | Tab ke-4 di bottom navigation provider: total bersih, bulan ini, grafik pendapatan bersih 6 bulan terakhir (`AreaChartView` dengan format rupiah, ketuk titik untuk nominalnya), penjualan kotor, fee OrgSpace, dan rincian per template premium (termasuk yang belum terjual; tap → detail template) | `ui/provider/EarningsFragment`, `EarningsViewModel`, `fragment_earnings.xml` |
+| Detail template provider | Saklar **Template premium** + harga + Simpan; ringkasan penjualan & pendapatan bersih | `TemplateDetailFragment`, `fragment_template_detail.xml` |
+
+**Mencoba di laptop:** isi `MIDTRANS_SERVER_KEY` (Server Key dari dashboard.sandbox.midtrans.com → Settings → Access
+Keys) di `.env` root, lalu `docker compose up -d`. Kosong = tombol Bayar menjawab "Pembayaran belum disiapkan". Cara
+bayar di simulator: rancangan bagian 7. Key Midtrans, jatah gratis, harga paket, dan fee diteruskan dari `.env` root ke
+backend oleh `docker-compose.yml` dan `docker-compose.prod.yml`. Test: `BillingPaymentIntegrationTest` (jatah 3 gratis, pengunci, webhook
+signature salah/benar/dobel, nominal tidak cocok, bayar tanpa webhook).
+
+**Uji di HP (22 Desember 2026, akun Midtrans Sandbox sungguhan, realme RMX3151):**
+
+| Skenario | Hasil |
+|---|---|
+| Pengaturan → Langganan → Bayar Rp49.000 → GoPay → GoPay Simulator **Pay** → tutup tab | Lulus. App langsung menampilkan "Pembayaran berhasil."; order `paid` (`gopay`), langganan aktif 30 hari, lembar Langganan berubah jadi "Langganan aktif sampai …" |
+| Galeri: template premium berlabel "Premium Rp25.000" → Beli → bayar → kembali | Lulus. Order `paid`, fee Rp2.500 tercatat, `template_purchases` terisi, lalu app langsung mengunduh template dan membuka editor. `GET /providers/me/earnings` = 1 penjualan, bersih Rp22.500 |
+| Fee admin OrgSpace (22 Des): `dummy4` membeli template yang sama (order `OST-RWSNLRW3J57X`, GoPay) | Lulus. Fee Rp2.500 tercatat lagi. `GET /api/admin/revenue` (admin `dummy1`): 2 penjualan, kotor Rp50.000, fee Rp5.000, hak provider Rp45.000, pendapatan OrgSpace Rp54.000 (langganan Rp49.000 + fee). Angka sama dengan earnings provider, dan halaman dashboard **Pendapatan** menampilkannya. Akun non-admin ditolak 403 |
+| Paket premium milik akun lain di HP yang sama | **Bug, sudah diperbaiki.** Paket yang sudah diunduh `dummy3` langsung terbuka di editor untuk `dummy4` tanpa beli, karena cache paket berlaku per HP. Sekarang paket yang ada di HP tetap dicek ke server (`TemplateDownloadViewModel.start`): premium yang belum dibeli menampilkan kartu Beli. Saat offline paket tetap dibuka. Server sudah aman sejak awal: terbit website dari template premium tetap ditolak tanpa pembelian |
+| Langganan bayar pakai **DANA** (`dummy4`, order `OSS-F9W5LH3F2MMM`) | **Bug, sudah diperbaiki.** Halaman Midtrans menyatakan "Payment successful", tapi app tetap menunggu. Penyebabnya, DANA (Snap Open API) dicatat Midtrans dengan `order_id` miliknya sendiri, jadi `GET /v2/{order_id}/status` menjawab 404. Sekarang kalau 404, `MidtransClient.snapStatus` bertanya status lewat token Snap (`/snap/v1/transactions/{token}/status`). Server memastikan `order_id` di jawaban itu sama dengan order kita. Setelah diperbaiki: lunas lewat `dana`, langganan aktif, dan website yang tertunda langsung terbit. Catatan: endpoint status per token ini tidak ada di referensi API publik Midtrans |
+| Paket langganan (22 Des): `dummy4` (aktif) → Pengaturan → Langganan | Lulus. Layar menampilkan "Langganan aktif sampai 21 Jan 2027", 3 kartu paket (1 tahun terpilih otomatis, badge "Hemat 33%"), tombol "Perpanjang 1 tahun · Rp600.000". Setelah memilih 3 Bulan, tombol berubah jadi "Perpanjang 3 bulan · Rp350.000", lalu langsung ke halaman Midtrans dan dibayar dengan DANA. Order `OSS-XF6G8N6XR8JC`: Rp350.000, 90 hari, `paid`. Langganan bertambah jadi 21 Apr 2027 |
+| Pop-up jatah habis → layar Langganan: `dummy6` (jatah gratis diset 3/3 di DB lokal) terbitkan "English Club Hub" | Lulus. Pop-up robot muncul. "Langganan sekarang" membuka layar Langganan ("Jatah website gratis: 3 dari 3 terpakai", tombol "Langganan …"). Pilih 1 Bulan lalu bayar GoPay (order `OSS-HXC6RQZMLKDU`, Rp75.000, 30 hari, `paid`), dan website `english-club-hub` langsung terbit otomatis (Online, `created_with_plan = subscription`) |
+| Langganan habis (22 Des): langganan `dummy6` diset lewat 1 menit di DB lokal, backend dinyalakan ulang | Lulus. Job pengunci mengunci "English Club Hub" (`billing_locked = true`, situs `offline`, halaman publik 404). Saat app dibuka dari awal, pop-up "Yah, langgananmu udah habis nih" langsung muncul, dan muncul lagi tiap app dibuka ulang. Di tab Website dan Beranda kartunya redup dengan status "Terkunci". Tap kartu → pop-up "langgananmu sudah berakhir" → Perpanjang → 1 Bulan → GoPay (order `OSS-XZWH34JJVLH7`, Rp75.000, `paid`). Website hidup lagi (`billing_locked = false`, `online`, halaman publik 200), kartu kembali Online tanpa perlu refresh manual, dan langganan aktif sampai 21 Jan 2027. Dengan langganan aktif, pop-up tidak muncul saat app dibuka |
+| Cek tampilan per tema (22 Des): pop-up saat buka app, Beranda & tab Website (kartu terkunci), pop-up terkunci, layar Langganan di **Terang** dan **Gelap biru** (Gelap monokrom sudah dicek di uji sebelumnya) | Semua layar terbaca baik di kedua tema. Tiga masalah ditemukan dan diperbaiki: (1) saat `/billing/me` gagal, pesan error layar Langganan menumpuk di atas konten karena `StateView` transparan → kini berlatar `color_background` dan tombol bawah disembunyikan sampai paket termuat; (2) di Android < 15 status bar dialog layar penuh (Kelengkapan, Terbitkan, Selesai, Langganan) tetap biru di tema Terang → `FullScreenDialogs` membuat status/navigation bar transparan; (3) kartu paket terpilih berlatar cokelat kusam di Gelap biru (bawaan Material: 16% `colorSecondary` = aksen kuning) → `Widget.App.Card` memakai semburat 12% `color_primary`. Perbaikan (3) belum difoto ulang di HP. Catatan: setelah `adb disconnect/connect`, `adb reverse` ikut hilang dan app tampil "Kamu sedang offline" (cache Room tetap menandai website Terkunci) |
+
+Catatan dari uji: Chrome di HP Aris dikunci *Kunci Aplikasi* realme, jadi halaman bayar pertama kali meminta PIN
+privasi HP. Sekali waktu `adb reverse` hilang saat kembali dari browser sehingga app menampilkan "Koneksi internetmu
+putus"; setelah `adb reverse` diulang, tombol **Cek status pembayaran** langsung mendapat status lunas (order tetap aman
+karena status selalu ditanyakan ulang ke Midtrans). Webhook tidak dipakai saat uji (backend hanya `localhost`).
+
+**Belum ada:** saldo & pencairan ke provider (admin payout), riwayat pembayaran di app. Saklar premium di layar
+provider belum dicoba di HP (sudah tercakup integration test). Pop-up jatah habis sudah dicoba di HP dengan akun
+`dummy4` (3 website gratis, tanpa langganan): terbit website ke-4 ditolak, pop-up robot muncul, dan tombol
+Langganan membuka lembar bayar.
+
+### Dashboard admin web: pantau pendapatan & tiga tema (22 Desember 2026)
+
+- **Pendapatan** (`/dashboard/revenue`): total bersih, bulan ini, pelanggan aktif, hak provider, grafik batang 12 bulan
+  (langganan + fee template), paket langganan, metode pembayaran, 5 template terlaris, dan 10 pembayaran terbaru.
+  Datanya dari `GET /api/admin/revenue` (`AdminRevenueQueries`). Ringkasan (`/dashboard`) memuat grafik yang sama.
+- **Tema** (`/dashboard/settings`): Terang, Gelap biru, Gelap monokrom, dengan palet yang sama seperti app. Paletnya di
+  `src/app/dashboard/(panel)/panel.css` dan hanya berlaku di dalam `[data-panel]`, jadi landing page tidak ikut berubah.
+  Kalau palet app berubah, ubah juga file itu. Terang/gelap disimpan di localStorage `orgspace_theme` (dipakai bersama
+  halaman publik); gaya gelapnya di cookie `orgspace_dark_style` supaya server langsung merender warna yang benar.
+- Kartu status infrastruktur di Ringkasan dihapus karena isinya teks tetap, bukan hasil pengecekan. Status asli ada di
+  `/dashboard/system`.
+
+## 33ah. Splash tanpa lambang + ikon di menu ⋮ (21 Desember 2026)
+
+Keputusan Aris: splash Android 12+ tidak lagi menampilkan lambang (`windowSplashScreenAnimatedIcon` transparan;
+`ic_splash*.xml` dihapus) karena logo sudah tampil di layar pembuka `StartupFragment`. Splash tidak dibuang, sebab
+tanpa tema splash Android 12+ justru menampilkan ikon launcher. Menu ⋮ kartu website dan halaman kelola website kini
+berikon (ubah nama, export, hapus): `PopupMenu` AndroidX dengan `setForceShowIcon`, dan menu toolbar lewat
+`MenuBuilder.setOptionalIconsVisible` (belum ada API publik untuk itu).
+
 ## 34. Glosarium
 
 | Istilah | Arti singkat |
@@ -2521,3 +2756,13 @@ Test: `PortalConfigTest`, ZIP uji `PORTAL_CONFIG_INVALID`, `npm test` Hosting (`
 | Debounce | Menunda aksi sampai pengguna berhenti mengetik sebentar |
 | `@JavascriptInterface` | Method Java yang bisa dipanggil JavaScript di WebView; harus dibatasi karena semua skrip di halaman bisa memanggilnya |
 | Data URL | Gambar yang ditulis langsung sebagai teks (base64) di atribut `src` |
+
+### 33ag. Tiga tema: Terang, Gelap biru, Gelap monokrom (21 Des 2026)
+
+| Perubahan | Detail |
+|---|---|
+| Pilihan tema | Pengaturan → Tema: Ikuti sistem, Terang, **Gelap biru** (palet lama), **Gelap monokrom** (gaya nextjs.org: hitam pekat, abu-abu, tombol putih). Nama "Next.js" tidak dipakai di UI (AGENTS.md 9.1). |
+| Cara kerja | Token warna kini atribut tema (`values/attrs_colors.xml`). Nilai mentah: `palette_X` (`values/colors.xml`, `values-night/colors.xml`) dan `mono_X` (`values/colors_mono.xml`). `Theme.App.Mono` hanya menimpa token. XML memakai `?attr/color_X`; Java tetap `R.color.color_X` (`res/color/color_X.xml` → `?attr`). XML tidak memakai `@color/color_X` karena `android:background` berisi warna-selector membuat crash di Android 8–9. |
+| Pemasangan | `MainActivity` memanggil `setTheme(Theme_App_Mono)` setelah splash jika `ThemeStore.isMonoSaved`. Gelap biru ↔ monokrom tidak mengubah mode malam, jadi `SettingsFragment` membuat ulang Activity sendiri. |
+| Mode terang | Kepala halaman (`bg_page_header`) kini gradasi dua warna toska → lavender yang memudar ke latar (token `color_header_start/end`, `color_background_clear`). |
+| Tetap memakai palet mentah | Ikon launcher dan splash (digambar sistem tanpa tema app). |

@@ -36,6 +36,7 @@ public class WebsiteService {
     private final WebsiteQueries queries;
     private final OrganizationAccess access;
     private final ActivityService activityService;
+    private final com.aris.templateapp.billing.BillingService billing;
     private final AppProperties properties;
     private final JdbcClient jdbc;
     private final ProjectLocks locks;
@@ -83,6 +84,8 @@ public class WebsiteService {
         String base = requestedName == null || requestedName.isBlank() ? source.getName() : requestedName.trim();
         Project copy = new Project(source.getOrganizationId(), uniqueName(source.getOrganizationId(), base),
                 source.getMode(), userId);
+        // Template asal tidak dicek ulang: ruang kerja ini sudah memakai template tersebut.
+        copy.setCreatedWithPlan(billing.claimWebsiteSlot(userId, null));
         copy.setSourceTemplateId(source.getSourceTemplateId());
         copy.setTemplateVersion(source.getTemplateVersion());
         copy.setMissingCount(source.getMissingCount());

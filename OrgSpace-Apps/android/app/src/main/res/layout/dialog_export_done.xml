@@ -24,7 +24,7 @@
                 android:layout_height="@dimen/state_illustration_size"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_check_circle"
-                app:tint="@color/color_success" />
+                app:tint="?attr/color_success" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -39,7 +39,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_2"
                 android:textAppearance="@style/TextAppearance.App.Body"
-                android:textColor="@color/color_muted"
+                android:textColor="?attr/color_muted"
                 tools:text="dapur-mama-rina.zip tersimpan di folder yang kamu pilih." />
 
             <com.google.android.material.card.MaterialCardView

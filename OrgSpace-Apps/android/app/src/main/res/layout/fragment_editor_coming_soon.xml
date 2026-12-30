@@ -36,7 +36,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textAppearance="@style/TextAppearance.App.Label"
-                    android:textColor="@color/color_foreground" />
+                    android:textColor="?attr/color_foreground" />
 
                 <TextView
                     style="@style/Widget.App.Badge.Accent"
@@ -57,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_3"
                 android:textAppearance="@style/TextAppearance.App.Body"
-                android:textColor="@color/color_muted" />
+                android:textColor="?attr/color_muted" />
 
             <com.airbnb.lottie.LottieAnimationView
                 android:id="@+id/illustration"

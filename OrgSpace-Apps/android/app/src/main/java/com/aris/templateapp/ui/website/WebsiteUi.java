@@ -2,7 +2,9 @@ package com.aris.templateapp.ui.website;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.net.Uri;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -23,6 +25,12 @@ public final class WebsiteUi {
     private WebsiteUi() {
     }
 
+    /** Website yang dikunci karena langganan habis tampil "Terkunci", bukan "Dimatikan". */
+    @StringRes
+    public static int statusLabel(Website website) {
+        return website.billingLocked ? R.string.website_status_billing_locked : statusLabel(website.status);
+    }
+
     @StringRes
     public static int statusLabel(WebsiteStatus status) {
         switch (status) {
@@ -39,10 +47,15 @@ public final class WebsiteUi {
     }
 
     /** Draft biru muda, Online hijau, Dimatikan hanya garis, Ditangguhkan merah. */
-    public static void bindStatusBadge(TextView badge, WebsiteStatus status) {
+    public static void bindStatusBadge(TextView badge, Website website) {
         Context context = badge.getContext();
-        badge.setText(statusLabel(status));
-        switch (status) {
+        badge.setText(statusLabel(website));
+        if (website.billingLocked) {
+            badge.setBackgroundResource(R.drawable.bg_badge_outline);
+            badge.setTextColor(ContextCompat.getColor(context, R.color.color_muted));
+            return;
+        }
+        switch (website.status) {
             case ONLINE:
                 badge.setBackgroundResource(R.drawable.bg_badge_success);
                 badge.setTextColor(ContextCompat.getColor(context, R.color.color_success));
@@ -61,6 +74,33 @@ public final class WebsiteUi {
                 badge.setTextColor(ContextCompat.getColor(context, R.color.color_on_primary_container));
                 break;
         }
+    }
+
+    /** Ikon status kecil di baris tab Website: Online hijau, Ditangguhkan merah, Dimatikan abu-abu, Draft biru. */
+    public static void bindStatusIcon(ImageView icon, Website website) {
+        int drawable;
+        int color;
+        switch (website.billingLocked ? WebsiteStatus.OFFLINE : website.status) {
+            case ONLINE:
+                drawable = R.drawable.ic_public;
+                color = R.color.color_success;
+                break;
+            case SUSPENDED:
+                drawable = R.drawable.ic_block;
+                color = R.color.color_error;
+                break;
+            case OFFLINE:
+                drawable = website.billingLocked ? R.drawable.ic_lock_small : R.drawable.ic_block;
+                color = R.color.color_muted;
+                break;
+            case DRAFT:
+            default:
+                drawable = R.drawable.ic_edit_small;
+                color = R.color.color_primary;
+                break;
+        }
+        icon.setImageResource(drawable);
+        icon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(icon.getContext(), color)));
     }
 
     /** "Diubah 2 jam lalu oleh Budi" (tanpa "oleh" jika nama pengubah tidak diketahui). */
@@ -127,7 +167,7 @@ public final class WebsiteUi {
 
     /** Baris ringkas kartu Beranda: "Online · ada perubahan · Diubah 2 jam lalu oleh Budi". */
     public static String compactStatus(Context context, Website website) {
-        String status = context.getString(statusLabel(website.status));
+        String status = context.getString(statusLabel(website));
         if (website.isOnlineWithChanges()) {
             status = context.getString(R.string.template_status_with_count, status,
                     context.getString(R.string.website_changed_short));

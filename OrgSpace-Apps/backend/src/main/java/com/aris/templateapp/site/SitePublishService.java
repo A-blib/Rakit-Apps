@@ -78,6 +78,7 @@ public class SitePublishService {
     private final com.aris.templateapp.project.WebsiteService websiteService;
     private final com.aris.templateapp.gallery.TemplatePackageService templatePackages;
     private final SiteDomainRepository siteDomainRepository;
+    private final com.aris.templateapp.billing.BillingService billing;
     private final AppProperties properties;
     private final Clock clock;
 
@@ -111,6 +112,7 @@ public class SitePublishService {
         Project project;
         if (existing != null) {
             projectService.requireNotLockedByOthers(existing.getId(), userId);
+            billing.requireNotLocked(existing);
             if (request.sourceTemplateId() != null && !request.sourceTemplateId().equals(existing.getSourceTemplateId())) {
                 throw new ApiException(ErrorCode.VALIDATION_ERROR, "Template website ini tidak bisa diganti.");
             }
@@ -120,6 +122,8 @@ public class SitePublishService {
         } else {
             project = new Project(chosenOrg.getId(), websiteService.uniqueName(chosenOrg.getId(), projectName),
                     ProjectMode.TEMPLATE, userId);
+            // Jatah website gratis/langganan dan akses template premium (demo-payment-gateway.md bagian 5).
+            project.setCreatedWithPlan(billing.claimWebsiteSlot(userId, request.sourceTemplateId()));
             if (request.sourceTemplateId() != null) {
                 // Aturan yang sama dengan galeri: hanya template tayang dari provider aktif. Dulu ID template apa pun
                 // diterima, sehingga website baru bisa dibangun dari paket template yang sudah diturunkan (disabled).
@@ -276,6 +280,8 @@ public class SitePublishService {
         if (membership.role() != MemberRole.OWNER && membership.role() != MemberRole.ADMIN) {
             throw new ApiException(ErrorCode.ROLE_NOT_ALLOWED, "Hanya Admin dan Pemilik yang dapat menerbitkan website.");
         }
+        // Bangun ulang menyalakan situs (SiteBuildService), jadi website yang dikunci langganan tidak boleh lewat sini.
+        billing.requireNotLocked(project);
 
         Site site = siteRepository.findByProjectId(projectId).orElse(null);
         if (site == null) {
@@ -378,6 +384,7 @@ public class SitePublishService {
         if (site.getCurrentReleaseId() == null) {
             throw new ApiException(ErrorCode.SITE_NOT_PUBLISHED, "Website belum memiliki rilis untuk diaktifkan.");
         }
+        projectRepository.findById(site.getProjectId()).ifPresent(billing::requireNotLocked);
 
         siteReleaseRepository.findById(site.getCurrentReleaseId())
                 .orElseThrow(() -> new ApiException(ErrorCode.RELEASE_NOT_FOUND, "Rilis aktif tidak ditemukan"));

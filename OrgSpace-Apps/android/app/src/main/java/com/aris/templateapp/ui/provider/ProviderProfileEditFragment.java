@@ -56,6 +56,12 @@ public class ProviderProfileEditFragment extends Fragment {
                     avatarViewModel.upload(uri);
                 }
             });
+    private final ActivityResultLauncher<PickVisualMediaRequest> coverPicker = registerForActivityResult(
+            new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    avatarViewModel.uploadCover(uri);
+                }
+            });
 
     private FragmentProviderFormBinding binding;
     private ProviderProfileEditViewModel viewModel;
@@ -79,9 +85,10 @@ public class ProviderProfileEditFragment extends Fragment {
         binding.submitButton.setText(R.string.action_save);
         binding.avatarSection.getRoot().setVisibility(View.VISIBLE);
         avatarViewModel = new ViewModelProvider(this).get(AvatarEditViewModel.class);
+        PickVisualMediaRequest imagesOnly = new PickVisualMediaRequest.Builder()
+                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build();
         AvatarEditSection.attach(this, binding.avatarSection, avatarViewModel, thumbnailLoader,
-                () -> avatarPicker.launch(new PickVisualMediaRequest.Builder()
-                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build()));
+                () -> avatarPicker.launch(imagesOnly), () -> coverPicker.launch(imagesOnly));
 
         viewModel = new ViewModelProvider(this).get(ProviderProfileEditViewModel.class);
         viewModel.getInitial().observe(getViewLifecycleOwner(), this::prefill);

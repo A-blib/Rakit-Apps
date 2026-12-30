@@ -210,6 +210,38 @@ class OnboardingIntegrationTest {
         mockMvc.perform(get(avatarUrl)).andExpect(status().isNotFound());
     }
 
+    @Test
+    void coverCanBeUploadedServedPubliclyAndRemoved() throws Exception {
+        ByteArrayOutputStream png = new ByteArrayOutputStream();
+        ImageIO.write(new BufferedImage(2400, 1600, BufferedImage.TYPE_INT_RGB), "png", png);
+
+        String coverUrl = JsonPath.read(mockMvc.perform(multipart("/api/users/me/cover")
+                        .file(new MockMultipartFile("file", "cover.png", "image/png", png.toByteArray()))
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.avatarUrl").doesNotExist())
+                .andReturn().getResponse().getContentAsString(), "$.coverUrl");
+        assertThat(coverUrl).startsWith("/api/users/").contains("/cover?v=");
+
+        // Publik (tanpa token), dipotong 3:1 di tengah dan diperkecil maks lebar 1500 px.
+        byte[] served = mockMvc.perform(get(coverUrl)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsByteArray();
+        BufferedImage image = ImageIO.read(new ByteArrayInputStream(served));
+        assertThat(image.getWidth()).isEqualTo(1500);
+        assertThat(image.getHeight()).isEqualTo(500);
+
+        mockMvc.perform(multipart("/api/users/me/cover")
+                        .file(new MockMultipartFile("file", "cover.png", "image/png", "<svg onload=alert(1)>".getBytes()))
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("COVER_INVALID"));
+
+        send(delete("/api/users/me/cover"), "")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.coverUrl").doesNotExist());
+        mockMvc.perform(get(coverUrl)).andExpect(status().isNotFound());
+    }
+
     private void createPersonalSpace() throws Exception {
         send(post("/api/organizations"), "{\"type\":\"personal\",\"name\":\"Ruang pribadi Aris\"}")
                 .andExpect(status().isCreated());

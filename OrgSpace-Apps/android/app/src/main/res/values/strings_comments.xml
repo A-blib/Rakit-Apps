@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Pengaturan & menu komentar di Provider -->
+    <string name="comments_section_title">Komentar template</string>
+    <string name="comments_toggle_label">Komentar aktif</string>
+    <string name="comments_toggle_desc">Izinkan pembuat website menulis komentar pada template ini</string>
+    <string name="comments_open_button">Lihat &amp; balas komentar</string>
+    <string name="comments_open_button_count" tools:ignore="PluralsCandidate">Lihat &amp; balas komentar (%1$d)</string>
+    <string name="comments_menu_open">Lihat komentar</string>
+    <string name="comments_menu_open_count" tools:ignore="PluralsCandidate">Lihat komentar (%1$d)</string>
+    <string name="comments_menu_enable">Aktifkan komentar</string>
+    <string name="comments_menu_disable">Nonaktifkan komentar</string>
+    <string name="comments_enabled_notice">Komentar diaktifkan.</string>
+    <string name="comments_disabled_notice">Komentar dinonaktifkan.</string>
+
+    <!-- Bottom Sheet Komentar (Client & Provider) -->
+    <string name="comments_sheet_title">Komentar</string>
+    <string name="comments_count_badge" tools:ignore="PluralsCandidate">%1$d komentar</string>
+    <string name="comments_status_closed_badge">Komentar ditutup</string>
+    <string name="comments_closed_banner">Komentar ditutup oleh provider. Komentar lama tetap bisa dibaca, tetapi komentar baru dinonaktifkan.</string>
+    <string name="comments_empty_active">Belum ada komentar. Jadilah yang pertama berkomentar!</string>
+    <string name="comments_empty_closed">Belum ada komentar pada template ini.</string>
+    <string name="comments_guest_prompt">Masuk untuk menulis komentar dan berdiskusi dengan provider.</string>
+    <string name="comments_guest_sign_in">Masuk</string>
+    <string name="comments_provider_badge">Provider</string>
+    <string name="comments_reply_action">Balas</string>
+    <string name="comments_replying_to">Membalas %1$s</string>
+    <string name="comments_provider_hint">Ketuk “Balas” pada komentar client untuk menulis balasan resmi provider.</string>
+    <string name="comments_input_hint">Tulis komentar… (mendukung emoji)</string>
+    <string name="comments_reply_hint">Tulis balasan provider… (mendukung emoji)</string>
+    <string name="comments_char_counter" tools:ignore="PluralsCandidate">%1$d / 2.000</string>
+    <string name="comments_too_long">Komentar melebihi batas 2.000 karakter.</string>
+    <string name="comments_send_cd">Kirim komentar</string>
+    <string name="comments_delete_cd">Hapus komentar</string>
+    <string name="comments_delete_title">Hapus komentar ini?</string>
+    <string name="comments_delete_body">Komentar yang dihapus tidak bisa dikembalikan.</string>
+    <string name="comments_deleted_notice">Komentar dihapus.</string>
+    <string name="comments_button_short">Komentar</string>
+    <string name="comments_button_count" tools:ignore="PluralsCandidate">Komentar (%1$d)</string>
+    <string name="comments_editor_menu">Komentar template</string>
+
+    <!-- Waktu relatif komentar -->
+    <string name="comment_time_just_now">Baru saja</string>
+    <string name="comment_time_minutes_ago" tools:ignore="PluralsCandidate">%1$d mnt lalu</string>
+    <string name="comment_time_hours_ago" tools:ignore="PluralsCandidate">%1$d jam lalu</string>
+    <string name="comment_time_days_ago" tools:ignore="PluralsCandidate">%1$d hr lalu</string>
+    <string name="comment_time_weeks_ago" tools:ignore="PluralsCandidate">%1$d mgg lalu</string>
+    <string name="comment_time_months_ago" tools:ignore="PluralsCandidate">%1$d bln lalu</string>
+    <string name="comment_time_years_ago" tools:ignore="PluralsCandidate">%1$d thn lalu</string>
+
+    <!-- Error komentar -->
+    <string name="error_comments_disabled">Komentar untuk template ini sedang dinonaktifkan oleh provider.</string>
+    <string name="error_comment_forbidden">Kamu tidak memiliki izin untuk tindakan pada komentar ini.</string>
+    <string name="error_comment_not_found">Komentar sudah tidak tersedia.</string>
+
+    <!-- Profil publik saat foto profil diklik -->
+    <string name="public_profile_title">Profil pengguna</string>
+    <string name="public_profile_creator_badge">Pembuat website</string>
+    <string name="public_profile_provider_section">Profil Penyedia Template</string>
+    <string name="public_profile_published_templates" tools:ignore="PluralsCandidate">%1$d template tayang</string>
+    <string name="public_profile_no_bio">Pengguna ini belum menambahkan bio.</string>
+</resources>

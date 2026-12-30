@@ -64,6 +64,14 @@ public class Project {
 
     private UUID createdBy;
 
+    /** "free" (jatah gratis) atau "subscription" (dibuat saat berlangganan); lihat BillingService. */
+    @Column(nullable = false, updatable = false)
+    private String createdWithPlan = "free";
+
+    /** Website dari masa langganan yang dikunci karena langganan habis. */
+    @Column(nullable = false)
+    private boolean billingLocked;
+
     private UUID updatedBy;
 
     @CreationTimestamp

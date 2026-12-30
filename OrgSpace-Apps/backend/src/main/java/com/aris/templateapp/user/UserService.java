@@ -5,8 +5,12 @@ import com.aris.templateapp.common.exception.ErrorCode;
 import com.aris.templateapp.organization.OrganizationMemberRepository;
 import com.aris.templateapp.provider.ProviderProfile;
 import com.aris.templateapp.provider.ProviderProfileRepository;
+import com.aris.templateapp.provider.ProviderStatus;
+import com.aris.templateapp.template.TemplateRepository;
+import com.aris.templateapp.template.TemplateStatus;
 import com.aris.templateapp.user.dto.CreatorOnboardingRequest;
 import com.aris.templateapp.user.dto.ProviderOnboardingRequest;
+import com.aris.templateapp.user.dto.PublicProfileResponse;
 import com.aris.templateapp.user.dto.UpdateMeRequest;
 import com.aris.templateapp.user.dto.UserResponse;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +31,7 @@ public class UserService {
     private final UserRepository userRepository;
     private final CreatorProfileRepository creatorProfileRepository;
     private final ProviderProfileRepository providerProfileRepository;
+    private final TemplateRepository templateRepository;
     private final OrganizationMemberRepository memberRepository;
     private final AvatarStorage avatarStorage;
     private final Clock clock;
@@ -34,6 +39,28 @@ public class UserService {
     @Transactional(readOnly = true)
     public UserResponse getMe(UUID userId) {
         return toResponse(findUser(userId));
+    }
+
+    /** Profil publik user untuk dibuka saat foto profil komentar diketuk (tanpa email). */
+    @Transactional(readOnly = true)
+    public PublicProfileResponse publicProfile(UUID userId) {
+        User user = userRepository.findById(userId).orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND));
+        PublicProfileResponse.ProviderInfo providerInfo = providerProfileRepository.findById(userId)
+                .filter(p -> p.getStatus() == ProviderStatus.ACTIVE)
+                .map(p -> new PublicProfileResponse.ProviderInfo(
+                        p.getCreatorName(),
+                        p.getBio(),
+                        p.getPortfolioUrl(),
+                        p.getSpecialties() == null ? List.of() : List.copyOf(p.getSpecialties()),
+                        templateRepository.countByProviderIdAndStatus(userId, TemplateStatus.PUBLISHED)))
+                .orElse(null);
+        return new PublicProfileResponse(
+                user.getId(),
+                user.getDisplayName(),
+                user.getAvatarUrl(),
+                user.getCoverUrl(),
+                user.getBio(),
+                providerInfo);
     }
 
     /**
@@ -55,11 +82,14 @@ public class UserService {
         return toResponse(user);
     }
 
-    /** Edit nama tampilan dari tab Profil. Status onboarding dan mode aktif tidak disentuh. */
+    /** Edit nama tampilan & deskripsi dari tab Profil. Status onboarding dan mode aktif tidak disentuh. */
     @Transactional
     public UserResponse updateMe(UUID userId, UpdateMeRequest request) {
         User user = findUser(userId);
         user.setDisplayName(request.displayName().trim());
+        if (request.bio() != null) {
+            user.setBio(blankToNull(request.bio()));
+        }
         return toResponse(user);
     }
 
@@ -87,8 +117,35 @@ public class UserService {
     /** Foto profil boleh dilihat siapa saja (seperti logo organisasi; tampil di daftar anggota dan profil). */
     @Transactional(readOnly = true)
     public Path avatarFile(UUID userId) {
-        Path file = userRepository.existsById(userId) ? avatarStorage.file(userId) : null;
-        if (file == null) {
+        return existingFile(userId, avatarStorage.file(userId));
+    }
+
+    /** Ganti foto sampul kartu profil (Edit profil). {@code ?v=} berubah agar cache HP tidak menampilkan sampul lama. */
+    @Transactional
+    public UserResponse uploadCover(UUID userId, byte[] bytes) {
+        User user = findUser(userId);
+        avatarStorage.saveCover(userId, bytes);
+        user.setCoverUrl("/api/users/" + userId + "/cover?v=" + clock.millis());
+        return toResponse(user);
+    }
+
+    /** Hapus foto sampul: kartu profil kembali memakai banner biru bawaan. */
+    @Transactional
+    public UserResponse removeCover(UUID userId) {
+        User user = findUser(userId);
+        avatarStorage.deleteCover(userId);
+        user.setCoverUrl(null);
+        return toResponse(user);
+    }
+
+    /** Foto sampul publik, sama seperti foto profil. */
+    @Transactional(readOnly = true)
+    public Path coverFile(UUID userId) {
+        return existingFile(userId, avatarStorage.coverFile(userId));
+    }
+
+    private Path existingFile(UUID userId, Path file) {
+        if (file == null || !userRepository.existsById(userId)) {
             throw new ApiException(ErrorCode.NOT_FOUND);
         }
         return file;
@@ -154,6 +211,8 @@ public class UserService {
                 user.getDisplayName(),
                 user.getEmail(),
                 user.getAvatarUrl(),
+                user.getCoverUrl(),
+                user.getBio(),
                 user.getActiveMode(),
                 user.isOnboardingCompleted(),
                 roles,
