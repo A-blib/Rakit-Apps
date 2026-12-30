@@ -110,27 +110,45 @@
 
     --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
 
-    /* Token Hero 3D Mode Gelap */
-    --hero-bg-start: #07101F;
-    --hero-bg-end: #0B1830;
-    --hero-blue: #3B8EFF;
+    /* Token Hero 3D Mode Gelap — OrgSpace Night */
+    --night-bg: #050F1D;
+    --night-blue: #1677FF;
+    --night-cyan: #38E1FF;
+    --night-violet: #7C6CFF;
+    --night-orange: #FF6A00;
+    --night-text: #F2F6FF;
+    --night-muted: #A9B8D4;
+    --night-card-bg: rgba(16, 28, 51, 0.65);
+
+    --background: #050F1D;
+    --surface: #0C1A30;
+    --surface-subtle: #10203A;
+    --surface-hover: #142847;
+    --foreground: #F2F6FF;
+    --muted: #A9B8D4;
+    --border: rgba(56, 225, 255, 0.18);
+    --border-strong: rgba(56, 225, 255, 0.36);
+
+    --hero-bg-start: #050F1D;
+    --hero-bg-end: #050F1D;
+    --hero-blue: #38E1FF;
     --hero-blue-soft: #8CC2FF;
     --hero-navy: #F2F6FF;
-    --hero-muted: #A9B9D4;
+    --hero-muted: #A9B8D4;
     --hero-orange: #FF6A00;
-    --hero-orange-hover: #FF8026;
-    --hero-surface: rgba(16, 28, 51, 0.78);
-    --hero-surface-solid: #101C33;
-    --hero-border: rgba(140, 194, 255, 0.18);
-    --hero-border-strong: rgba(140, 194, 255, 0.36);
-    --hero-grid-line: rgba(140, 194, 255, 0.12);
-    --hero-nav-bg: rgba(16, 28, 51, 0.56);
-    --hero-nav-bg-solid: rgba(16, 28, 51, 0.90);
-    --hero-nav-border: rgba(140, 194, 255, 0.16);
-    --hero-nav-border-solid: rgba(140, 194, 255, 0.26);
-    --hero-nav-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
-    --hero-glow: rgba(22, 119, 255, 0.28);
-    --hero-glow-soft: rgba(140, 194, 255, 0.18);
+    --hero-orange-hover: #FF7F24;
+    --hero-surface: rgba(16, 28, 51, 0.65);
+    --hero-surface-solid: #0C1A30;
+    --hero-border: rgba(56, 225, 255, 0.20);
+    --hero-border-strong: rgba(56, 225, 255, 0.40);
+    --hero-grid-line: rgba(56, 225, 255, 0.06);
+    --hero-nav-bg: rgba(5, 15, 29, 0.68);
+    --hero-nav-bg-solid: rgba(5, 15, 29, 0.88);
+    --hero-nav-border: rgba(56, 225, 255, 0.18);
+    --hero-nav-border-solid: rgba(56, 225, 255, 0.30);
+    --hero-nav-shadow: 0 14px 38px -14px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(56, 225, 255, 0.20);
+    --hero-glow: rgba(22, 119, 255, 0.32);
+    --hero-glow-soft: rgba(56, 225, 255, 0.18);
   }
 }
 
@@ -169,27 +187,45 @@
 
   --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
 
-  /* Token Hero 3D Mode Gelap */
-  --hero-bg-start: #07101F;
-  --hero-bg-end: #0B1830;
-  --hero-blue: #3B8EFF;
+  /* Token Hero 3D Mode Gelap — OrgSpace Night */
+  --night-bg: #050F1D;
+  --night-blue: #1677FF;
+  --night-cyan: #38E1FF;
+  --night-violet: #7C6CFF;
+  --night-orange: #FF6A00;
+  --night-text: #F2F6FF;
+  --night-muted: #A9B8D4;
+  --night-card-bg: rgba(16, 28, 51, 0.65);
+
+  --background: #050F1D;
+  --surface: #0C1A30;
+  --surface-subtle: #10203A;
+  --surface-hover: #142847;
+  --foreground: #F2F6FF;
+  --muted: #A9B8D4;
+  --border: rgba(56, 225, 255, 0.18);
+  --border-strong: rgba(56, 225, 255, 0.36);
+
+  --hero-bg-start: #050F1D;
+  --hero-bg-end: #050F1D;
+  --hero-blue: #38E1FF;
   --hero-blue-soft: #8CC2FF;
   --hero-navy: #F2F6FF;
-  --hero-muted: #A9B9D4;
+  --hero-muted: #A9B8D4;
   --hero-orange: #FF6A00;
-  --hero-orange-hover: #FF8026;
-  --hero-surface: rgba(16, 28, 51, 0.78);
-  --hero-surface-solid: #101C33;
-  --hero-border: rgba(140, 194, 255, 0.18);
-  --hero-border-strong: rgba(140, 194, 255, 0.36);
-  --hero-grid-line: rgba(140, 194, 255, 0.12);
-  --hero-nav-bg: rgba(16, 28, 51, 0.56);
-  --hero-nav-bg-solid: rgba(16, 28, 51, 0.90);
-  --hero-nav-border: rgba(140, 194, 255, 0.16);
-  --hero-nav-border-solid: rgba(140, 194, 255, 0.26);
-  --hero-nav-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
-  --hero-glow: rgba(22, 119, 255, 0.28);
-  --hero-glow-soft: rgba(140, 194, 255, 0.18);
+  --hero-orange-hover: #FF7F24;
+  --hero-surface: rgba(16, 28, 51, 0.65);
+  --hero-surface-solid: #0C1A30;
+  --hero-border: rgba(56, 225, 255, 0.20);
+  --hero-border-strong: rgba(56, 225, 255, 0.40);
+  --hero-grid-line: rgba(56, 225, 255, 0.06);
+  --hero-nav-bg: rgba(5, 15, 29, 0.68);
+  --hero-nav-bg-solid: rgba(5, 15, 29, 0.88);
+  --hero-nav-border: rgba(56, 225, 255, 0.18);
+  --hero-nav-border-solid: rgba(56, 225, 255, 0.30);
+  --hero-nav-shadow: 0 14px 38px -14px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(56, 225, 255, 0.20);
+  --hero-glow: rgba(22, 119, 255, 0.32);
+  --hero-glow-soft: rgba(56, 225, 255, 0.18);
 }
 
 @theme inline {
@@ -544,10 +580,71 @@ body {
   .hero-float-c,
   .hero-ring-spin,
   .hero-intro-progress,
-  .hero-scroll-cue {
+  .hero-scroll-cue,
+  .tpl-preview-pan,
+  .tpl-thumb-pan,
+  .tpl-header-in,
+  .tpl-entrance,
+  .tpl-curve-layer,
+  .tstm-header-in,
+  .tstm-track,
+  .news-header-in,
+  .news-featured-in,
+  .news-row-in,
+  .news-progress-bar,
+  .prob-header-in,
+  .pop-waiting > *,
+  .prob-header-in > *,
+  .tpl-header-in > *,
+  .tstm-header-in > *,
+  .news-header-in > *,
+  .cta-l-intro,
+  .cta-l-badge,
+  .cta-l-line1,
+  .cta-l-line2,
+  .cta-l-desc,
+  .cta-l-buttons,
+  .cta-char-fade,
+  .cta-check-draw {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .tstm-marquee-wrap {
+    display: none !important;
+  }
+  .tstm-static-wrap {
+    display: block !important;
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    margin-top: 4.5rem !important;
+  }
+  .tstm-static-list {
+    display: grid !important;
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    gap: 1.25rem !important;
+  }
+  .tstm-static-card {
+    width: 100% !important;
+    height: auto !important;
+  }
+  @media (min-width: 768px) {
+    .tstm-static-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 2.5rem !important;
+    }
+  }
+  @media (min-width: 1024px) {
+    .tstm-static-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
   }
   .hero-morph {
     transition: none !important;
@@ -694,6 +791,29 @@ body {
       color 220ms ease,
       box-shadow 220ms ease;
   }
+}
+
+/* Efek turun halus navbar saat kursor mendekati tepi atas layar (di luar @layer agar tidak tertimpa) */
+.nav-slide-wrap {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  will-change: transform, opacity;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+}
+
+.nav-slide-wrap.nav-slide-hidden {
+  transform: translate3d(0, -160%, 0);
+  opacity: 0;
+  transition:
+    transform 400ms cubic-bezier(0.4, 0, 1, 1),
+    opacity 320ms ease;
+}
+
+.nav-slide-wrap.nav-slide-visible {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
 }
 
 @keyframes heroIntroBar {
@@ -884,6 +1004,734 @@ body {
     0 14px 32px -12px rgba(22, 119, 255, 0.28);
 }
 
+/* =========================================================================
+   HERO STORYTELLING "FROM SCATTERED TO ONE SPACE" (CSS 3D + SCROLL)
+   Hanya menganimasikan transform dan opacity untuk performa 60fps.
+   ========================================================================= */
+
+/* Adaptasi warna navbar kaca ketika berada di atas Scene 1–2 gelap */
+html[data-hero-surface="dark"] .nav-glass {
+  background: rgba(5, 15, 29, 0.62);
+  border-color: rgba(56, 225, 255, 0.22);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.65);
+}
+
+html[data-hero-surface="dark"] .nav-glass-scrolled {
+  background: rgba(5, 15, 29, 0.86);
+  border-color: rgba(56, 225, 255, 0.32);
+}
+
+html[data-hero-surface="dark"] .nav-glass-text {
+  color: #F2F6FF;
+}
+
+html[data-hero-surface="dark"] .nav-glass-text:hover {
+  color: #38E1FF;
+}
+
+html[data-hero-surface="dark"] .nav-glass-active {
+  color: #38E1FF;
+}
+
+html[data-hero-surface="dark"] .nav-glass-hamburger {
+  border-color: rgba(56, 225, 255, 0.28);
+  background: rgba(16, 28, 51, 0.72);
+  color: #F2F6FF;
+}
+
+/* Saat mode gelap aktif, navbar & Scene 3–4 selalu gelap kaca dengan underline cyan bercahaya */
+html.dark .nav-glass,
+html.dark[data-hero-surface="light"] .nav-glass {
+  background: rgba(5, 15, 29, 0.68);
+  border-color: rgba(56, 225, 255, 0.20);
+  box-shadow: 0 14px 36px -16px rgba(0, 0, 0, 0.72), 0 0 24px -12px rgba(56, 225, 255, 0.24);
+}
+
+/* Hapus bayangan hitam bawah navbar saat berada di atas scene langit Kota Organisasi agar tidak muncul garis kabut gelap */
+html.dark[data-hero-surface="dark"] .nav-glass {
+  box-shadow: 0 0 20px -12px rgba(56, 225, 255, 0.18);
+}
+
+html.dark .nav-glass-scrolled,
+html.dark[data-hero-surface="light"] .nav-glass-scrolled {
+  background: rgba(5, 15, 29, 0.88);
+  border-color: rgba(56, 225, 255, 0.32);
+}
+
+html.dark .nav-glass-text,
+html.dark[data-hero-surface="light"] .nav-glass-text {
+  color: #F2F6FF;
+}
+
+html.dark .nav-glass-text:hover,
+html.dark .nav-glass-active,
+html.dark[data-hero-surface="light"] .nav-glass-text:hover,
+html.dark[data-hero-surface="light"] .nav-glass-active {
+  color: #38E1FF;
+  text-shadow: 0 0 14px rgba(56, 225, 255, 0.55);
+}
+
+html.dark .nav-link-underline::after {
+  background: linear-gradient(90deg, #1677FF, #38E1FF, #7C6CFF);
+  box-shadow: 0 0 12px rgba(56, 225, 255, 0.85), 0 0 4px rgba(56, 225, 255, 0.95);
+}
+
+/* Mode terang di Scene 3–4: navbar kaca terang kontras navy */
+html:not(.dark)[data-hero-surface="light"] .nav-glass {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(22, 119, 255, 0.16);
+  box-shadow: 0 10px 30px -14px rgba(11, 27, 58, 0.14);
+}
+
+/* Gaya Soft Glossy Clay — pencahayaan seragam dari kiri-atas */
+.clay-base {
+  position: relative;
+  transform-style: preserve-3d;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  overflow: hidden;
+}
+
+.clay-base::before {
+  content: "";
+  position: absolute;
+  top: -18%;
+  left: -12%;
+  width: 78%;
+  height: 52%;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.14) 48%, transparent 74%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.clay-blue {
+  background: linear-gradient(145deg, #4B9BFF 0%, #1677FF 54%, #0B4FC2 100%);
+  box-shadow:
+    inset 2px 3px 6px rgba(255, 255, 255, 0.46),
+    inset -3px -5px 10px rgba(7, 16, 31, 0.30),
+    0 24px 44px -14px rgba(0, 0, 0, 0.62),
+    0 10px 22px -8px rgba(22, 119, 255, 0.38);
+}
+
+.clay-blue-soft {
+  background: linear-gradient(145deg, #C9E3FF 0%, #8CC2FF 52%, #4793FA 100%);
+  box-shadow:
+    inset 2px 3px 7px rgba(255, 255, 255, 0.72),
+    inset -3px -5px 10px rgba(11, 27, 58, 0.22),
+    0 24px 44px -14px rgba(0, 0, 0, 0.58),
+    0 10px 20px -8px rgba(140, 194, 255, 0.35);
+}
+
+.clay-orange {
+  background: linear-gradient(145deg, #FF9E54 0%, #FF6A00 54%, #D14B00 100%);
+  box-shadow:
+    inset 2px 3px 6px rgba(255, 255, 255, 0.48),
+    inset -3px -5px 10px rgba(68, 22, 0, 0.32),
+    0 24px 44px -14px rgba(0, 0, 0, 0.62),
+    0 10px 22px -8px rgba(255, 106, 0, 0.38);
+}
+
+.clay-ivory {
+  background: linear-gradient(145deg, #FFFFFF 0%, #EFF5FF 58%, #CFE0FF 100%);
+  box-shadow:
+    inset 2px 3px 6px rgba(255, 255, 255, 0.90),
+    inset -3px -5px 10px rgba(11, 27, 58, 0.16),
+    0 26px 48px -14px rgba(0, 0, 0, 0.62),
+    0 10px 22px -8px rgba(140, 194, 255, 0.28);
+}
+
+/* Drop-in objek Scene 1 saat halaman dibuka */
+@keyframes heroObjDropIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -64px, -40px) scale(0.84) rotateX(18deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0, 8px, 0) scale(1.03) rotateX(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
+  }
+}
+
+.hero-obj-drop {
+  animation: heroObjDropIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Float & tilt halus di kedalaman berbeda (transform saja) */
+@keyframes heroClayFloat1 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateZ(0deg); }
+  50% { transform: translate3d(0, -11px, 0) rotateZ(1.6deg); }
+}
+
+@keyframes heroClayFloat2 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateZ(0deg); }
+  50% { transform: translate3d(0, 10px, 0) rotateZ(-1.8deg); }
+}
+
+@keyframes heroClayFloat3 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateZ(0deg); }
+  50% { transform: translate3d(4px, -8px, 0) rotateZ(1.2deg); }
+}
+
+.hero-clay-float-1 { animation: heroClayFloat1 5.4s ease-in-out infinite; }
+.hero-clay-float-2 { animation: heroClayFloat2 6.2s ease-in-out infinite; }
+.hero-clay-float-3 { animation: heroClayFloat3 4.9s ease-in-out infinite; }
+
+@keyframes heroOrbitGlow {
+  0%, 100% { opacity: 0.52; transform: scale(0.96); }
+  50% { opacity: 0.88; transform: scale(1.06); }
+}
+
+.hero-orbit-glow {
+  animation: heroOrbitGlow 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-obj-drop,
+  .hero-clay-float-1,
+  .hero-clay-float-2,
+  .hero-clay-float-3,
+  .hero-orbit-glow,
+  .hero-s4-float-laptop,
+  .hero-s4-float-phone,
+  .wave-drift-1,
+  .wave-drift-2,
+  .wave-drift-3,
+  .problem-bubble-pop,
+  .problem-bubble-float,
+  .problem-ribet-slam,
+  .problem-stage-shake,
+  .problem-shockwave,
+  .problem-impact-line,
+  .problem-card-bounce,
+  .sol-char-float,
+  .sol-mini-pop,
+  .sol-mini-draw,
+  .sol-mini-type,
+  .sol-mini-bar,
+  .sol-mini-pass-a,
+  .sol-mini-pass-b,
+  .sol-line-draw,
+  .s3-phone-spin2,
+  .s3-phone-float,
+  .s3-card-in,
+  .s3-from-left,
+  .pl-aurora-a,
+  .pl-aurora-b,
+  .pl-particle,
+  .pl-ring-spin,
+  .pl-word-in,
+  .pl-word-exit,
+  .pl-sweep,
+  .pl-sweep-org,
+  .pl-mask-rise,
+  .pl-icon-draw,
+  .pl-btn-glow-once,
+  .pl-preview-scroll {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    stroke-dashoffset: 0 !important;
+    width: auto !important;
+  }
+}
+
+/* =========================================================================
+   PEMBATAS GELOMBANG HERO → SECTION 2 & SECTION 2 STORY ANIMATIONS
+   Hanya transform & opacity agar tetap 60fps.
+   ========================================================================= */
+@keyframes waveDriftLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes waveDriftRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.wave-drift-1 {
+  animation: waveDriftLeft 42s linear infinite;
+  will-change: transform;
+}
+
+.wave-drift-2 {
+  animation: waveDriftRight 34s linear infinite;
+  will-change: transform;
+}
+
+.wave-drift-3 {
+  animation: waveDriftLeft 28s linear infinite;
+  will-change: transform;
+}
+
+@keyframes problemBubbleFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(4px, -7px, 0); }
+  50% { transform: translate3d(0, -11px, 0); }
+  75% { transform: translate3d(-4px, -5px, 0); }
+}
+
+@keyframes problemBubblePopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.32) translate3d(0, 14px, 0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.09) translate3d(0, -2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.problem-bubble-pop {
+  animation: problemBubblePopIn 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.problem-bubble-float {
+  animation: problemBubbleFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes problemRibetSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.problem-ribet-slam {
+  animation: problemRibetSlam 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes problemStageShake {
+  0%   { transform: translate3d(0, 0, 0); }
+  18%  { transform: translate3d(-7px, 5px, 0); }
+  36%  { transform: translate3d(6px, -5px, 0); }
+  54%  { transform: translate3d(-4px, -3px, 0); }
+  72%  { transform: translate3d(4px, 3px, 0); }
+  88%  { transform: translate3d(-2px, 1px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.problem-stage-shake {
+  animation: problemStageShake 300ms ease-out both;
+}
+
+@keyframes problemShockwave {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.4);
+  }
+}
+
+.problem-shockwave {
+  animation: problemShockwave 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes problemImpactLine {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--line-angle, 0deg)) translateX(84px) scaleX(0.25);
+  }
+  35% {
+    opacity: 0.95;
+    transform: rotate(var(--line-angle, 0deg)) translateX(132px) scaleX(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--line-angle, 0deg)) translateX(185px) scaleX(0.6);
+  }
+}
+
+.problem-impact-line {
+  animation: problemImpactLine 420ms ease-out both;
+}
+
+@keyframes problemCardBounce {
+  0% {
+    opacity: 0;
+    transform: translate3d(120px, 0, 0);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(-6px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.problem-card-bounce {
+  animation: problemCardBounce 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =========================================================================
+   SECTION 3 ("TENANG, ORGSPACE YANG BERESKAN.") — MINI VISUALS & GARIS
+   Hanya transform, opacity, dan SVG stroke-dashoffset agar tetap 60fps.
+   ========================================================================= */
+@keyframes solCharFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+.sol-char-float {
+  animation: solCharFloat 4.6s ease-in-out infinite;
+}
+
+@keyframes solLineDraw {
+  from { stroke-dashoffset: 360; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.sol-line-draw {
+  stroke-dasharray: 6 6;
+  animation: solLineDraw 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes solMiniPop {
+  0% { opacity: 0; transform: scale(0.5); }
+  70% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.sol-mini-pop {
+  animation: solMiniPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes solMiniDraw {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+
+.sol-mini-draw {
+  stroke-dasharray: 40;
+  animation: solMiniDraw 520ms ease-out both;
+}
+
+@keyframes solMiniType {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.sol-mini-type {
+  transform-origin: left center;
+  animation: solMiniType 900ms steps(22, end) both;
+}
+
+@keyframes solMiniBar {
+  from { transform: scaleY(0.1); opacity: 0.4; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.sol-mini-bar {
+  transform-origin: bottom center;
+  animation: solMiniBar 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes solMiniPassA {
+  0% { transform: translate3d(-4px, 0, 0); opacity: 1; }
+  55% { transform: translate3d(8px, 0, 0); opacity: 0.85; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@keyframes solMiniPassB {
+  0% { transform: translate3d(4px, 0, 0) scale(0.85); opacity: 0.5; }
+  65% { transform: translate3d(0, 0, 0) scale(1.06); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+
+.sol-mini-pass-a {
+  animation: solMiniPassA 700ms ease-in-out both;
+}
+
+.sol-mini-pass-b {
+  animation: solMiniPassB 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =========================================================================
+   SECTION 3 — HP 3D BERPUTAR 1× CEPAT & 6 KARTU RINGKAS
+   ========================================================================= */
+/* 1 putaran penuh cepat sambil mengitari poros tengah (lintasan orbit elips 3D) */
+@keyframes s3PhoneSpin2 {
+  0%   { transform: translate3d(0px, 0px, 0px) rotateY(0deg) rotateZ(0deg) scale(0.95); }
+  25%  { transform: translate3d(96px, -20px, 54px) rotateY(90deg) rotateZ(4deg) scale(1.02); }
+  50%  { transform: translate3d(0px, -32px, 84px) rotateY(180deg) rotateZ(0deg) scale(1.05); }
+  75%  { transform: translate3d(-96px, -16px, 42px) rotateY(270deg) rotateZ(-4deg) scale(1.01); }
+  100% { transform: translate3d(0px, 0px, 0px) rotateY(360deg) rotateZ(0deg) scale(1); }
+}
+
+.s3-phone-spin2 {
+  transform-origin: center center;
+  animation: s3PhoneSpin2 1000ms cubic-bezier(0.28, 0.08, 0.25, 1) both;
+}
+
+@keyframes s3PhoneFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+.s3-phone-float {
+  animation: s3PhoneFloat 4.6s ease-in-out infinite;
+}
+
+@keyframes s3CardIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, 14px, 0) scale(0.96);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.s3-card-in {
+  animation: s3CardIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Efek muncul satu per satu dari kiri untuk teks & fitur Section 3 (kebal terhadap override transition .night-glass-card) */
+@keyframes s3SlideFromLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-56px, 0, 0);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+.s3-from-left {
+  animation: s3SlideFromLeft 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =========================================================================
+   SECTION 3 — PRODUCT LAUNCH STAGE (AURORA, PARTICLES, LIGHT SWEEP, SCROLL)
+   ========================================================================= */
+@keyframes plAuroraA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(60px, -30px, 0) scale(1.12); opacity: 0.8; }
+}
+
+@keyframes plAuroraB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.06); opacity: 0.45; }
+  50% { transform: translate3d(-55px, 35px, 0) scale(0.95); opacity: 0.72; }
+}
+
+.pl-aurora-a { animation: plAuroraA 11s ease-in-out infinite; }
+.pl-aurora-b { animation: plAuroraB 14s ease-in-out infinite; }
+
+@keyframes plParticleDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: var(--p-op, 0.5); }
+  50% { transform: translate3d(var(--p-dx, 8px), var(--p-dy, -18px), 0); opacity: calc(var(--p-op, 0.5) * 1.45); }
+}
+
+.pl-particle {
+  animation: plParticleDrift var(--p-dur, 6s) ease-in-out infinite;
+}
+
+@keyframes plRingSpin {
+  from { transform: rotateX(72deg) rotateZ(0deg); }
+  to { transform: rotateX(72deg) rotateZ(360deg); }
+}
+
+.pl-ring-spin {
+  animation: plRingSpin 9s linear infinite;
+}
+
+@keyframes plWordIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+    filter: blur(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+.pl-word-in {
+  animation: plWordIn 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes plWordExit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -48px, 0) scale(1.06);
+    filter: blur(14px);
+  }
+}
+
+.pl-word-exit {
+  animation: plWordExit 1000ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes plSweep {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.pl-sweep-org {
+  background-image: linear-gradient(
+    110deg,
+    #3B8EFF 0%,
+    #1677FF 30%,
+    #FFFFFF 48%,
+    #8CC2FF 62%,
+    #1677FF 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: plSweep 1000ms ease-in-out 1 both;
+}
+
+@keyframes plMaskRise {
+  0% {
+    transform: translate3d(0, 108%, 0);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+    opacity: 1;
+  }
+}
+
+.pl-mask-rise {
+  animation: plMaskRise 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes plIconDraw {
+  from { stroke-dashoffset: 64; opacity: 0.3; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.pl-icon-draw path,
+.pl-icon-draw rect,
+.pl-icon-draw circle,
+.pl-icon-draw line,
+.pl-icon-draw polyline,
+.pl-icon-draw polygon {
+  stroke-dasharray: 64;
+  animation: plIconDraw 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes plBtnGlowOnce {
+  0%   { box-shadow: 0 14px 30px -10px rgba(255, 106, 0, 0.50); }
+  50%  { box-shadow: 0 0 42px 6px rgba(255, 106, 0, 0.72), 0 14px 30px -10px rgba(255, 106, 0, 0.65); }
+  100% { box-shadow: 0 14px 30px -10px rgba(255, 106, 0, 0.58); }
+}
+
+.pl-btn-glow-once {
+  animation: plBtnGlowOnce 1100ms ease-in-out 1 both;
+}
+
+.pl-sweep {
+  background-image: linear-gradient(
+    110deg,
+    #F4F8FF 32%,
+    #8CC2FF 48%,
+    #FFFFFF 52%,
+    #F4F8FF 68%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: plSweep 2.6s ease-in-out 1 both;
+}
+
+@keyframes plPreviewScroll {
+  0%, 10% { transform: translate3d(0, 0%, 0); }
+  48%, 58% { transform: translate3d(0, -34%, 0); }
+  92%, 100% { transform: translate3d(0, 0%, 0); }
+}
+
+.pl-preview-scroll {
+  animation: plPreviewScroll 14s ease-in-out infinite;
+}
+
+.pl-phone-tilt {
+  transform: perspective(1200px) rotateX(var(--pl-tilt-x, 0deg)) rotateY(var(--pl-tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 200ms ease-out;
+}
+
+/* =========================================================================
+   SCENE 4 (FINAL STATE) — FLOATING HALUS, MOUSE TILT (<= 6deg), & TOMBOL
+   ========================================================================= */
+.hero-s4-headline-gradient {
+  background-image: linear-gradient(108deg, #0B5ED7 0%, #1677FF 62%, #2F8BFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:where(.dark) .hero-s4-headline-gradient,
+.dark .hero-s4-headline-gradient {
+  background-image: linear-gradient(108deg, #1677FF 0%, #38E1FF 62%, #7C6CFF 100%);
+}
+
+@keyframes heroS4FloatLaptop {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes heroS4FloatPhone {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+.hero-s4-float-laptop {
+  animation: heroS4FloatLaptop 5.8s ease-in-out infinite;
+}
+
+.hero-s4-float-phone {
+  animation: heroS4FloatPhone 5.0s ease-in-out infinite;
+  animation-delay: -1.6s;
+}
+
+.hero-s4-tilt {
+  transform: perspective(1200px) rotateX(var(--s4-tilt-x, 0deg)) rotateY(var(--s4-tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+  will-change: transform;
+}
+
 /* 
  * Fade effect mask untuk ilustrasi agar menyatu mulus (seamless) dengan background
  * Memudarkan semua tepi (kiri, kanan, atas, bawah) secara transparan tanpa potongan kaku/kotak
@@ -897,4 +1745,647 @@ body {
   mask-image: linear-gradient(to right, transparent, black 8%, black 78%, transparent),
               linear-gradient(to bottom, transparent, black 6%, black 85%, transparent);
   mask-composite: intersect;
+}
+
+/* =========================================================================
+   SECTION 4 — GALERI TEMPLATE (STICKY HORIZONTAL SHOWCASE)
+   Hanya menganimasikan transform dan opacity untuk 60fps & aksesibilitas.
+   ========================================================================= */
+
+@keyframes tplHeaderFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tplFrameSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(42px, 14px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Efek pop-up teks seragam & perlahan saat masuk ke tiap section */
+@keyframes sectionPopUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.pop-waiting > * {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.96);
+}
+
+.prob-header-in > :nth-child(1),
+.tpl-header-in > :nth-child(1),
+.tstm-header-in > :nth-child(1),
+.news-header-in > :nth-child(1) {
+  animation: sectionPopUp 850ms cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
+}
+
+.prob-header-in > :nth-child(2),
+.tpl-header-in > :nth-child(2),
+.tstm-header-in > :nth-child(2),
+.news-header-in > :nth-child(2) {
+  animation: sectionPopUp 850ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.prob-header-in > :nth-child(3),
+.tpl-header-in > :nth-child(3),
+.tstm-header-in > :nth-child(3),
+.news-header-in > :nth-child(3) {
+  animation: sectionPopUp 850ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
+}
+
+.prob-header-in > :nth-child(4),
+.tpl-header-in > :nth-child(4),
+.tstm-header-in > :nth-child(4),
+.news-header-in > :nth-child(4) {
+  animation: sectionPopUp 850ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+}
+
+.tpl-header-in,
+.tstm-header-in,
+.news-header-in,
+.prob-header-in {
+  animation: none;
+}
+
+.tpl-entrance {
+  animation: tplFrameSlideIn 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tpl-curve-layer {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tpl-frame-tilt {
+  transform: translate3d(0, 0, 0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tpl-frame-tilt:hover,
+.tpl-frame-tilt:focus-within {
+  transform: translate3d(0, -6px, 0);
+}
+
+.tpl-preview-pan {
+  transform: translate3d(0, 0, 0);
+  transition: transform 3800ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+.tpl-frame-tilt:hover .tpl-preview-pan,
+.tpl-frame-tilt:focus-within .tpl-preview-pan {
+  transform: translate3d(0, -34%, 0);
+}
+
+.tpl-thumb-pan {
+  transform: scale(1) translate3d(0, 0, 0);
+  transform-origin: center top;
+  transition: transform 2600ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+.tpl-frame-tilt:hover .tpl-thumb-pan,
+.tpl-frame-tilt:focus-within .tpl-thumb-pan {
+  transform: scale(1.06) translate3d(0, -6%, 0);
+}
+
+.tpl-size-vars {
+  --tpl-card-w: 240px;
+  --tpl-card-h: 412px;
+}
+
+@media (min-width: 768px) {
+  .tpl-size-vars {
+    /* Jaga muat 1 layar di bawah navbar untuk 1920x890 maupun 1366x768 termasuk ruang kurva 31deg */
+    --tpl-card-h: clamp(348px, calc(100vh - 395px), 416px);
+    --tpl-card-w: clamp(228px, calc(var(--tpl-card-h) * 0.643), 268px);
+  }
+}
+
+/* =========================================================================
+   SECTION 5 — TESTIMONI PELANGGAN (MARQUEE 2 BARIS & KARTU AKSEN KATEGORI)
+   Hanya menganimasikan transform dan opacity untuk 60fps & aksesibilitas.
+   ========================================================================= */
+@keyframes tstmHeaderFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tstmScrollLeft {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes tstmScrollRight {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.tstm-header-in {
+  animation: tstmHeaderFadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tstm-edge-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+
+.tstm-track {
+  will-change: transform;
+}
+
+.tstm-track-left {
+  animation: tstmScrollLeft 40s linear infinite;
+}
+
+.tstm-track-right {
+  animation: tstmScrollRight 40s linear infinite;
+}
+
+.tstm-row:hover .tstm-track,
+.tstm-row:focus-within .tstm-track {
+  animation-play-state: paused;
+}
+
+.tstm-card {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.tstm-card:hover,
+.tstm-card:focus-visible {
+  transform: perspective(800px) translate3d(0, -6px, 0) rotateX(2.5deg) rotateY(-2.5deg);
+  box-shadow: 0 18px 34px -14px var(--tstm-accent-shadow, rgba(22, 119, 255, 0.25));
+  z-index: 10;
+}
+
+/* =========================================================================
+   SECTION 7 — BERITA TERBARU (TATA LETAK MAJALAH)
+   Hanya menganimasikan transform dan opacity untuk 60fps & aksesibilitas.
+   ========================================================================= */
+@keyframes newsHeaderFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes newsFeaturedRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes newsRowSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes newsProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.news-header-in > :nth-child(1) {
+  animation: sectionPopUp 1050ms cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
+}
+
+.news-header-in > :nth-child(2) {
+  animation: sectionPopUp 1050ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+}
+
+.news-featured-in {
+  animation: newsFeaturedRise 1200ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
+}
+
+.news-row-in {
+  animation: newsRowSlideIn 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.news-featured-slide {
+  transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.news-progress-bar {
+  animation: newsProgressFill 6s linear forwards;
+  will-change: transform;
+}
+
+/* =========================================================================
+   SECTION 8 — CTA TERANG (2 KOLOM & KARAKTER) & FOOTER RINGKAS
+   Hanya menganimasikan transform, opacity, dan stroke-dashoffset.
+   ========================================================================= */
+.cta-pro-gradient {
+  background-image: linear-gradient(100deg, #1677FF 0%, #009FE3 55%, #0B5ED7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:where(.dark) .cta-pro-gradient,
+.dark .cta-pro-gradient {
+  background-image: linear-gradient(100deg, #1677FF 0%, #38E1FF 60%, #7C6CFF 100%);
+}
+
+@keyframes ctaLightUp {
+  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes ctaCharFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ctaCheckDraw {
+  from { stroke-dashoffset: 24; opacity: 0.4; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.cta-l-intro   { animation: ctaLightUp 850ms cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+.cta-l-badge   { animation: ctaLightUp 850ms cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+.cta-l-line1   { animation: ctaLightUp 880ms cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+.cta-l-line2   { animation: ctaLightUp 880ms cubic-bezier(0.16, 1, 0.3, 1) 0.48s both; }
+.cta-l-desc    { animation: ctaLightUp 880ms cubic-bezier(0.16, 1, 0.3, 1) 0.66s both; }
+.cta-l-buttons { animation: ctaLightUp 850ms cubic-bezier(0.16, 1, 0.3, 1) 0.84s both; }
+
+.cta-char-fade {
+  animation: ctaCharFadeIn 700ms ease-out both;
+}
+
+.cta-check-draw {
+  stroke-dasharray: 24;
+  animation: ctaCheckDraw 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Underline meluncur di tautan footer */
+.footer-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 2px;
+}
+
+.footer-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: #1677FF;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:where(.dark) .footer-nav-link::after,
+.dark .footer-nav-link::after {
+  background: linear-gradient(90deg, #1677FF, #38E1FF);
+  box-shadow: 0 0 10px rgba(56, 225, 255, 0.8);
+}
+
+.footer-nav-link:hover::after,
+.footer-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* =========================================================================
+   TEMA "ORGSPACE NIGHT" (DARK MODE ONLY — LIGHT MODE TIDAK TERSENTUH)
+   ========================================================================= */
+
+html.dark body,
+html.light body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.night-only,
+.night-grid-bg,
+.night-particles {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+html.dark .night-only,
+html.dark .night-grid-bg,
+html.dark .night-particles {
+  opacity: 1;
+}
+
+.night-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 225, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 225, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, black 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, black 35%, transparent 100%);
+}
+
+.night-scroll-bar {
+  background: linear-gradient(90deg, #1677FF 0%, #38E1FF 60%, #7C6CFF 100%);
+  box-shadow: 0 0 12px rgba(56, 225, 255, 0.85), 0 0 24px rgba(22, 119, 255, 0.45);
+}
+
+html.dark .night-glass-card {
+  position: relative;
+  background-color: rgba(16, 28, 51, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(56, 225, 255, 0.20);
+  box-shadow:
+    0 16px 38px -18px rgba(0, 0, 0, 0.72),
+    0 0 26px -14px rgba(22, 119, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-color 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark .night-btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+
+html.dark .night-btn-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-18deg);
+  pointer-events: none;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark .night-btn-glow:hover::after,
+html.dark .night-btn-glow:focus-visible::after {
+  transform: translate3d(260%, 0, 0) skewX(-18deg);
+}
+
+html.dark .night-btn-orange:hover {
+  box-shadow: 0 0 28px rgba(255, 106, 0, 0.58), 0 12px 28px -8px rgba(255, 106, 0, 0.55);
+}
+
+html.dark .night-btn-cyan:hover {
+  box-shadow: 0 0 24px rgba(56, 225, 255, 0.42), 0 10px 26px -10px rgba(22, 119, 255, 0.45);
+  border-color: rgba(56, 225, 255, 0.72);
+}
+
+/* Latar Kota Organisasi: terang tetap sunrise, gelap jadi biru malam dalam */
+.hero-kota-bg {
+  background: linear-gradient(180deg, #073E8F 0%, #155EC2 32%, #4A8FE0 62%, #B5A9D0 82%, #F3B994 100%);
+  transition: background 0.4s ease;
+}
+
+html.dark .hero-kota-bg {
+  background: linear-gradient(
+    180deg,
+    #021942 0%,
+    #021b44 17%,
+    #08285a 25%,
+    #143b73 33%,
+    #244f8c 40%,
+    #3965a4 48%,
+    #5278b2 55%,
+    #7788a9 64%,
+    #918ea9 71%,
+    #998f9e 78%,
+    #6a729f 86%,
+    #5c6c9d 93%,
+    #556594 100%
+  );
+}
+
+/* Mobile (< 768px): petakan gradien langit malam tepat ke posisi video 110vw (35%–65%) agar tanpa blur & tanpa garis batas kotak */
+@media (max-width: 767px) {
+  html.dark .hero-kota-bg {
+    background: linear-gradient(
+      180deg,
+      #021942 0%,
+      #021b44 35%,
+      #08285a 38.2%,
+      #143b73 41.3%,
+      #244f8c 44.1%,
+      #3965a4 47.2%,
+      #5278b2 50%,
+      #7788a9 53.6%,
+      #918ea9 56.3%,
+      #998f9e 59.1%,
+      #6a729f 62.2%,
+      #5c6c9d 65%,
+      #556594 100%
+    );
+  }
+}
+
+/* Feathered mask di light mode; di dark mode tanpa fade/blur atas-bawah */
+.night-island-frame {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 9%, black 91%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 9%, black 91%, transparent 100%);
+  mask-composite: intersect;
+}
+
+html.dark .night-island-frame {
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.18) 3%,
+      rgba(0, 0, 0, 0.6) 7%,
+      rgba(0, 0, 0, 0.9) 11%,
+      black 14%,
+      black 86%,
+      rgba(0, 0, 0, 0.9) 89%,
+      rgba(0, 0, 0, 0.6) 93%,
+      rgba(0, 0, 0, 0.18) 97%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.16) 3%,
+      rgba(0, 0, 0, 0.58) 7%,
+      black 11%,
+      black 89%,
+      rgba(0, 0, 0, 0.62) 94%,
+      rgba(0, 0, 0, 0.2) 97.5%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.18) 3%,
+      rgba(0, 0, 0, 0.6) 7%,
+      rgba(0, 0, 0, 0.9) 11%,
+      black 14%,
+      black 86%,
+      rgba(0, 0, 0, 0.9) 89%,
+      rgba(0, 0, 0, 0.6) 93%,
+      rgba(0, 0, 0, 0.18) 97%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.16) 3%,
+      rgba(0, 0, 0, 0.58) 7%,
+      black 11%,
+      black 89%,
+      rgba(0, 0, 0, 0.62) 94%,
+      rgba(0, 0, 0, 0.2) 97.5%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
+
+.night-workspace-img {
+  filter: blur(1px) saturate(0.75);
+}
+
+html.dark .night-workspace-img {
+  filter: blur(1px) saturate(0.75) brightness(0.35);
+}
+
+.night-person-mask {
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 56%, black 58%, transparent 98%);
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 56%, black 58%, transparent 98%);
+}
+
+/* Dark mode: tanpa mask agar WebM VP9 alpha transparan tampil bersih tanpa bingkai */
+html.dark .night-person-mask {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Pudar lembut tepi atas/bawah glow ambient Section Fitur agar tidak terpotong garis lurus di perbatasan Section 2 */
+html.dark .night-ambient-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.25) 10%, black 32%, black 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.25) 10%, black 32%, black 78%, transparent 100%);
+}
+
+html.dark .night-news-photo {
+  filter: brightness(0.85);
+}
+
+html.dark .pl-sweep-org {
+  background-image: linear-gradient(
+    110deg,
+    #1677FF 0%,
+    #38E1FF 35%,
+    #F2F6FF 50%,
+    #7C6CFF 68%,
+    #38E1FF 100%
+  );
+}
+
+html.dark .clay-ivory {
+  background: linear-gradient(145deg, rgba(22, 42, 76, 0.92) 0%, rgba(14, 28, 52, 0.94) 60%, rgba(10, 22, 42, 0.96) 100%);
+  border-color: rgba(56, 225, 255, 0.34);
+  box-shadow:
+    inset 1px 1px 6px rgba(56, 225, 255, 0.22),
+    0 24px 44px -14px rgba(0, 0, 0, 0.78),
+    0 0 22px -8px rgba(56, 225, 255, 0.25);
+  color: #F2F6FF;
+}
+
+html.dark .clay-ivory p,
+html.dark .clay-ivory span {
+  color: #F2F6FF;
+}
+
+html.dark .clay-blue-soft {
+  background: linear-gradient(145deg, rgba(22, 119, 255, 0.78) 0%, rgba(16, 56, 128, 0.88) 55%, rgba(12, 34, 78, 0.92) 100%);
+  border-color: rgba(56, 225, 255, 0.42);
+  box-shadow:
+    inset 1px 2px 6px rgba(56, 225, 255, 0.28),
+    0 24px 44px -14px rgba(0, 0, 0, 0.76),
+    0 0 24px -8px rgba(56, 225, 255, 0.32);
+  color: #F2F6FF;
+}
+
+html.dark .clay-blue-soft p,
+html.dark .clay-blue-soft span {
+  color: #F2F6FF;
+}
+
+@keyframes nightRingPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.55; }
+  50% { transform: scale(1.04) rotate(8deg); opacity: 0.9; }
+}
+
+html.dark .night-phone-ring {
+  animation: nightRingPulse 6s ease-in-out infinite;
+}
+
+html.dark .night-cta-horizon {
+  background:
+    radial-gradient(ellipse 68% 120px at 50% 100%, rgba(56, 225, 255, 0.22) 0%, rgba(22, 119, 255, 0.14) 38%, rgba(124, 108, 255, 0.08) 62%, transparent 80%);
+}
+
+html.dark .night-cta-horizon-line {
+  background: linear-gradient(90deg, transparent 0%, rgba(22, 119, 255, 0.45) 22%, rgba(56, 225, 255, 0.85) 50%, rgba(124, 108, 255, 0.45) 78%, transparent 100%);
+  box-shadow: 0 0 18px rgba(56, 225, 255, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.dark .night-particles {
+    display: none !important;
+  }
+  html.dark .night-btn-glow::after {
+    display: none !important;
+  }
+  html.dark .night-phone-ring {
+    animation: none !important;
+  }
 }

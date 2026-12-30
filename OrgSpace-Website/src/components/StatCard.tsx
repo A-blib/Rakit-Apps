@@ -94,7 +94,7 @@ export function StatCard({ label, value, previous, icon }: StatCardProps) {
   const meta = getStatCardMeta(label);
 
   return (
-    <div className="card group relative flex flex-col justify-between p-4.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-primary/50">
+    <div className="card group relative flex flex-col justify-between overflow-hidden p-4.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-primary/50 dark:bg-[rgba(16,28,51,0.65)] dark:backdrop-blur-md dark:border-[#38E1FF]/20 dark:border-t-2 dark:border-t-[#38E1FF]/70 dark:shadow-[0_14px_34px_-18px_rgba(0,0,0,0.75)]">
       {/* Top Header: Label & Icon */}
       <div className="flex items-start justify-between gap-2">
         <p className="text-[11px] font-bold uppercase tracking-wider text-muted">

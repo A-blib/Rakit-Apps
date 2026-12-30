@@ -1,77 +1,202 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
-export function CtaSection() {
-  return (
-    <section id="akses-awal" className="relative w-full overflow-hidden bg-white dark:bg-[#07152B] py-16 sm:py-24 scroll-mt-20 transition-colors duration-300">
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B1E36] via-[#0D2444] to-[#07152B] border border-slate-800/40 dark:border-[#1E3E6B] p-8 sm:p-12 lg:p-16 text-white shadow-2xl shadow-slate-900/10">
-          {/* Ambient Lighting Gradients */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none overflow-hidden">
-            <div className="absolute -top-24 -right-24 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-[#0099FF]/20 blur-3xl" />
-            <div className="absolute -bottom-24 -left-24 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-indigo-500/15 blur-3xl" />
-          </div>
+const CHECKLIST_ITEMS = [
+  "Gratis tanpa kartu kredit",
+  "Setup dalam 5 menit",
+  "Bisa dikelola lewat HP",
+  "Domain instan orgspace.app",
+];
 
-          <div className="relative z-10 max-w-3xl mx-auto text-center">
-            {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-1.5 text-xs font-bold text-[#00C9F2] shadow-xs mb-4">
-              <span className="size-1.5 rounded-full bg-[#00C9F2] animate-ping" />
+export function CtaSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [entered, setEntered] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  // Picu animasi masuk sekali saat section terlihat
+  useEffect(() => {
+    const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => {
+      setReducedMotion(mqMotion.matches);
+      if (mqMotion.matches) setEntered(true);
+    };
+    syncMotion();
+    mqMotion.addEventListener("change", syncMotion);
+
+    const el = sectionRef.current;
+    if (!el || mqMotion.matches) {
+      return () => mqMotion.removeEventListener("change", syncMotion);
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
+      const id = window.requestAnimationFrame(() => setEntered(true));
+      return () => {
+        window.cancelAnimationFrame(id);
+        mqMotion.removeEventListener("change", syncMotion);
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      mqMotion.removeEventListener("change", syncMotion);
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="akses-awal"
+      className="relative w-full overflow-x-clip bg-gradient-to-b from-white via-[#EEF5FF] to-[#EEF5FF] dark:bg-none dark:bg-[#050F1D] pt-5 pb-16 md:pt-8 md:pb-[96px] scroll-mt-[110px] text-[#0B1E36] dark:text-[#F2F6FF] transition-colors duration-[400ms]"
+      aria-labelledby="cta-final-heading"
+    >
+      {/* 2 pendar biru lembut + 1 pendar oranye kecil (tanpa kotak, border, atau garis) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none overflow-hidden">
+        <div className="absolute top-[10%] left-[6%] h-[340px] w-[340px] rounded-full bg-[#8CC2FF]/32 dark:bg-[#1677FF]/18 blur-3xl" />
+        <div className="absolute bottom-[6%] right-[10%] h-[420px] w-[420px] rounded-full bg-[#1677FF]/16 dark:bg-[#0B5ED7]/22 blur-3xl" />
+        <div className="absolute top-[22%] right-[26%] h-36 w-36 rounded-full bg-[#FF6A00]/16 dark:bg-[#FF6A00]/14 blur-3xl" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-12 lg:gap-10">
+          {/* KOLOM KIRI: rata kiri, teks naik baris demi baris */}
+          <div className="lg:col-span-7 text-left">
+            {/* 1. Kalimat pembuka biru 20px */}
+            <p
+              className={`text-[18px] sm:text-[20px] font-semibold text-[#1677FF] dark:text-[#66B2FF] tracking-tight ${
+                entered ? "cta-l-intro" : "opacity-0 translate-y-4"
+              }`}
+            >
+              Siap punya website sendiri? Coba sekarang.
+            </p>
+
+            {/* 2. Badge yang sudah ada */}
+            <div
+              className={`mt-4 inline-flex items-center gap-2 rounded-full bg-blue-100/80 dark:bg-blue-500/15 px-4 py-1.5 text-xs font-bold text-[#0B5ED7] dark:text-[#66B2FF] ${
+                entered ? "cta-l-badge" : "opacity-0 translate-y-4"
+              }`}
+            >
+              <span className="size-1.5 rounded-full bg-[#1677FF] dark:bg-[#00C9F2]" />
               Siap Digunakan Hari Ini
             </div>
 
-            {/* Main Headline */}
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.15] text-white">
-              Waktunya Organisasimu Tampil Profesional di Dunia Digital
+            {/* 3. Headline navy 48px, "Profesional" gradasi biru */}
+            <h2
+              id="cta-final-heading"
+              className="mt-5 text-[32px] sm:text-[42px] lg:text-[48px] font-black tracking-tight leading-[1.12] text-[#0B1E36] dark:text-white"
+            >
+              <span className={`block ${entered ? "cta-l-line1" : "opacity-0 translate-y-5"}`}>
+                Waktunya Organisasimu
+              </span>
+              <span className={`block ${entered ? "cta-l-line2" : "opacity-0 translate-y-5"}`}>
+                Tampil <span className="cta-pro-gradient">Profesional</span> di Dunia Digital
+              </span>
             </h2>
 
-            {/* Subtitle */}
-            <p className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            {/* 4. Deskripsi abu 18px */}
+            <p
+              className={`mt-5 max-w-xl text-[16px] sm:text-[18px] text-[#475569] dark:text-slate-300 leading-relaxed ${
+                entered ? "cta-l-desc" : "opacity-0 translate-y-4"
+              }`}
+            >
               Tidak perlu lagi pusing memikirkan sewa server tahunan atau mencari anggota yang paham koding. Pilih template, sesuaikan dari HP, dan website resmimu langsung aktif!
             </p>
 
-            {/* CTA Buttons */}
-            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+            {/* 5. Dua tombol: oranye & putih berborder navy (penuh di mobile) */}
+            <div
+              className={`mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 ${
+                entered ? "cta-l-buttons" : "opacity-0 translate-y-4"
+              }`}
+            >
               <a
                 href="/downloads/orgspace.apk"
                 download="orgspace.apk"
-                className="w-full sm:w-auto inline-flex h-12 sm:h-13 items-center justify-center rounded-2xl bg-[#0099FF] px-8 text-sm sm:text-base font-bold text-white shadow-lg shadow-blue-500/30 hover:bg-[#0084FF] hover:shadow-xl hover:shadow-blue-500/40 hover:scale-105 active:scale-95 transition-all duration-200"
+                className="night-btn-glow night-btn-orange group inline-flex h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-[#FF6A00] px-7 text-sm sm:text-base font-extrabold text-[#07101F] shadow-[0_12px_26px_-10px_rgba(255,106,0,0.55)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#FF7A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1677FF]"
               >
-                Mulai Gratis (Unduh APK)
+                <span>Mulai Gratis (Unduh APK)</span>
+                <svg
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                    clipRule="evenodd"
+                  />
+                </svg>
               </a>
+
               <Link
                 href="/docs"
-                className="w-full sm:w-auto inline-flex h-12 sm:h-13 items-center justify-center rounded-2xl border border-white/20 bg-white/5 backdrop-blur-sm px-6 text-sm sm:text-base font-bold text-white hover:bg-white/10 hover:border-white/30 transition-all duration-200"
+                className="night-btn-glow night-btn-cyan inline-flex h-[52px] w-full sm:w-auto items-center justify-center rounded-2xl border-2 border-[#0B1E36] bg-white px-7 text-sm sm:text-base font-bold text-[#0B1E36] transition-[transform,background-color,color,border-color] duration-200 hover:-translate-y-0.5 hover:bg-[#0B1E36] hover:text-white dark:border-[#38E1FF]/45 dark:bg-[rgba(16,28,51,0.68)] dark:text-[#F2F6FF] dark:backdrop-blur-md dark:hover:bg-[rgba(16,28,51,0.92)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1677FF]"
               >
-                Lihat Panduan & Dokumentasi
+                Lihat Panduan &amp; Dokumentasi
               </Link>
             </div>
 
-            {/* Value Checkmarks */}
-            <div className="mt-10 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-              <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-300">
-                <svg className="size-4 text-emerald-400 shrink-0" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-                </svg>
-                <span>Gratis tanpa kartu kredit</span>
-              </div>
-              <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-300">
-                <svg className="size-4 text-emerald-400 shrink-0" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-                </svg>
-                <span>Setup dalam 5 menit</span>
-              </div>
-              <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-300">
-                <svg className="size-4 text-emerald-400 shrink-0" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-                </svg>
-                <span>Bisa dikelola lewat HP</span>
-              </div>
-              <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-300">
-                <svg className="size-4 text-emerald-400 shrink-0" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-                </svg>
-                <span>Domain instan orgspace.app</span>
+            {/* 6. 4 checklist dalam grid 2x2, masing-masing 1 baris di sm+ dengan ikon centang tergambar bergiliran */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 max-w-lg">
+              {CHECKLIST_ITEMS.map((text, idx) => (
+                <div
+                  key={text}
+                  className="flex items-center gap-2.5 sm:whitespace-nowrap text-sm font-semibold text-[#1E293B] dark:text-slate-200"
+                >
+                  <svg
+                    className="size-4.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 10.5L8.2 14.5L16 6"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={entered ? { animationDelay: `${950 + idx * 140}ms` } : undefined}
+                      className={entered ? "cta-check-draw" : "opacity-0"}
+                    />
+                  </svg>
+                  <span>{text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* KOLOM KANAN: /problem/cta2.webp (1122x1402, transparan), diam penuh, warna asli tanpa filter/glow */}
+          <div className="lg:col-span-5 flex items-end justify-center lg:justify-end">
+            <div className="relative flex items-end justify-center w-full">
+              {/* Lingkaran biru sangat lembut & diam di belakang karakter (dark: soft blue-cyan glow) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[300px] sm:size-[390px] lg:size-[460px] rounded-full bg-[#1677FF]/[0.07] dark:bg-[radial-gradient(circle,rgba(22,119,255,0.28)_0%,rgba(56,225,255,0.12)_45%,transparent_72%)] dark:blur-2xl"
+              />
+
+              <div className={`relative z-10 ${entered && !reducedMotion ? "cta-char-fade" : ""}`}>
+                <Image
+                  src="/problem/cta2.webp"
+                  alt="Ilustrasi pengurus organisasi menggunakan OrgSpace"
+                  width={1122}
+                  height={1402}
+                  quality={95}
+                  sizes="(min-width: 1024px) 520px, 340px"
+                  loading="lazy"
+                  className="h-[300px] min-[390px]:h-[380px] sm:h-[420px] lg:h-[640px] w-auto max-w-full object-contain object-bottom select-none"
+                />
               </div>
             </div>
           </div>
