@@ -1,89 +1,156 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import Link from "next/link";
 import { ALL_TESTIMONIALS, type TestimonialItem } from "@/lib/testimonials-data";
 
-interface HighlightPoint {
-  value: string;
-  label: string;
-  desc: string;
-  badge: string;
-  iconBg: string;
-  iconColor: string;
-  borderColor: string;
-  icon: React.ReactNode;
+interface CategoryAccent {
+  hex: string;
+  shadowRgba: string;
+  tagClass: string;
 }
 
-const HIGHLIGHT_POINTS: HighlightPoint[] = [
-  {
-    value: "100% Gratis",
-    label: "Versi Awal Bebas Biaya",
-    desc: "Seluruh fitur utama bisa dinikmati tanpa sewa server atau komitmen kartu kredit.",
-    badge: "Versi Awal",
-    iconBg: "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200/80 dark:border-emerald-800/60",
-    iconColor: "text-emerald-600 dark:text-emerald-400",
-    borderColor: "hover:border-emerald-300 dark:hover:border-emerald-500/50 hover:shadow-emerald-500/10",
-    icon: (
-      <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M20 12v10H4V12" />
-        <path d="M2 7h20v5H2z" />
-        <path d="M12 22V7" />
-        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
-        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
-      </svg>
-    ),
+const CATEGORY_ACCENTS: Record<TestimonialItem["categoryKey"] | "user", CategoryAccent> = {
+  bem: {
+    hex: "#2563EB",
+    shadowRgba: "rgba(37, 99, 235, 0.26)",
+    tagClass:
+      "bg-blue-50 text-blue-700 border-blue-200/80 dark:bg-blue-950/60 dark:text-sky-200 dark:border-blue-800/70",
   },
-  {
-    value: "< 5 Menit",
-    label: "Waktu Setup Kilat",
-    desc: "Pilih template yang cocok, isi nama organisasi, dan website langsung online.",
-    badge: "Super Cepat",
-    iconBg: "bg-blue-50 dark:bg-blue-950/40 border-blue-200/80 dark:border-blue-800/60",
-    iconColor: "text-[#0084FF] dark:text-[#00C9F2]",
-    borderColor: "hover:border-blue-300 dark:hover:border-blue-500/50 hover:shadow-blue-500/10",
-    icon: (
-      <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-      </svg>
-    ),
+  osis: {
+    hex: "#7C3AED",
+    shadowRgba: "rgba(124, 58, 237, 0.26)",
+    tagClass:
+      "bg-purple-50 text-purple-700 border-purple-200/80 dark:bg-purple-950/60 dark:text-purple-200 dark:border-purple-800/70",
   },
-  {
-    value: "Lewat HP",
-    label: "Bisa Diedit Fleksibel",
-    desc: "Update program kerja, berita, dan jadwal kegiatan langsung dari browser ponselmu.",
-    badge: "Mobile-First",
-    iconBg: "bg-purple-50 dark:bg-purple-950/40 border-purple-200/80 dark:border-purple-800/60",
-    iconColor: "text-purple-600 dark:text-purple-400",
-    borderColor: "hover:border-purple-300 dark:hover:border-purple-500/50 hover:shadow-purple-500/10",
-    icon: (
-      <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="5" y="2" width="14" height="20" rx="3" />
-        <line x1="12" y1="18" x2="12.01" y2="18" strokeWidth="2.5" />
-      </svg>
-    ),
+  ukm: {
+    hex: "#D97706",
+    shadowRgba: "rgba(217, 119, 6, 0.26)",
+    tagClass:
+      "bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800/70",
   },
-  {
-    value: "Tanpa Koding",
-    label: "Siapapun Bisa Pakai",
-    desc: "Tampilan visual yang mudah dipahami, tidak perlu keahlian IT atau koding rumit.",
-    badge: "No-Code",
-    iconBg: "bg-amber-50 dark:bg-amber-950/40 border-amber-200/80 dark:border-amber-800/60",
-    iconColor: "text-amber-600 dark:text-amber-400",
-    borderColor: "hover:border-amber-300 dark:hover:border-amber-500/50 hover:shadow-amber-500/10",
-    icon: (
-      <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="16 18 22 12 16 6" />
-        <polyline points="8 6 2 12 8 18" />
-        <line x1="14" y1="4" x2="10" y2="20" />
-      </svg>
-    ),
+  himpunan: {
+    hex: "#4F46E5",
+    shadowRgba: "rgba(79, 70, 229, 0.26)",
+    tagClass:
+      "bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-200 dark:border-indigo-800/70",
   },
-];
+  pramuka: {
+    hex: "#0D9488",
+    shadowRgba: "rgba(13, 148, 136, 0.26)",
+    tagClass:
+      "bg-teal-50 text-teal-700 border-teal-200/80 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800/70",
+  },
+  komunitas: {
+    hex: "#E11D48",
+    shadowRgba: "rgba(225, 29, 72, 0.24)",
+    tagClass:
+      "bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800/70",
+  },
+  user: {
+    hex: "#059669",
+    shadowRgba: "rgba(5, 150, 105, 0.28)",
+    tagClass:
+      "bg-emerald-50 text-emerald-700 border-emerald-200/90 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/70",
+  },
+};
+
+function getCategoryAccent(item: TestimonialItem): CategoryAccent {
+  if (item.isUserAdded) return CATEGORY_ACCENTS.user;
+  return CATEGORY_ACCENTS[item.categoryKey] ?? CATEGORY_ACCENTS.bem;
+}
+
+/** Kartu testimoni (440px desktop / 300px mobile, padding 32px, radius 24px, tinggi otomatis seragam per baris). */
+function TestimonialCard({
+  item,
+  onSelect,
+  isDuplicate = false,
+  className = "",
+}: {
+  item: TestimonialItem;
+  onSelect: (item: TestimonialItem) => void;
+  isDuplicate?: boolean;
+  className?: string;
+}) {
+  const accent = getCategoryAccent(item);
+  const cardStyle = {
+    borderTopColor: accent.hex,
+    "--tstm-accent-shadow": accent.shadowRgba,
+  } as CSSProperties;
+
+  return (
+    <button
+      type="button"
+      tabIndex={isDuplicate ? -1 : 0}
+      aria-hidden={isDuplicate || undefined}
+      onClick={() => onSelect(item)}
+      style={cardStyle}
+      className={`tstm-card group relative flex flex-col justify-between gap-5 overflow-hidden rounded-[24px] border border-t-[3px] border-slate-200/90 dark:border-[#38E1FF]/18 bg-white/95 dark:bg-[rgba(16,28,51,0.65)] dark:backdrop-blur-md p-8 text-left shadow-xs dark:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.75)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0099FF] ${className}`}
+    >
+      {/* Cahaya atas berwarna lembut khusus dark mode */}
+      <span
+        aria-hidden="true"
+        className="hidden dark:block pointer-events-none absolute inset-x-0 top-0 h-20 opacity-45"
+        style={{ background: `radial-gradient(ellipse 75% 100% at 50% 0%, ${accent.hex}55 0%, transparent 72%)` }}
+      />
+      <div className="flex flex-col gap-5 min-w-0 w-full">
+        {/* Bintang, Tag Kategori & tanda kutip kecil di kanan atas tepat di bawah tag (tidak di belakang teks) */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-1 pt-0.5 text-amber-400" aria-label={`${item.rating || 5} dari 5 bintang`}>
+            {[...Array(item.rating || 5)].map((_, i) => (
+              <svg key={i} className="size-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+            ))}
+          </div>
+          <div className="flex flex-col items-end gap-2 shrink-0">
+            <span
+              className={`max-w-[190px] truncate rounded-full border px-2.5 py-0.5 text-[11px] font-bold leading-tight ${accent.tagClass}`}
+            >
+              {item.isUserAdded ? "Ulasan Baru" : item.category}
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 64 48"
+              style={{ color: accent.hex }}
+              className="pointer-events-none select-none h-5 w-7 opacity-25 dark:opacity-35"
+              fill="currentColor"
+            >
+              <path d="M18.4 0C7.8 5.2 0 15.6 0 28.4 0 39.2 6.8 48 16.4 48c7.6 0 13.6-5.6 13.6-13.2 0-7.2-5.2-12.4-12-12.4-1.6 0-3.2.4-4.4 1 .8-6.2 5-12.2 11.2-15.8L18.4 0zm34 0C41.8 5.2 34 15.6 34 28.4 34 39.2 40.8 48 50.4 48c7.6 0 13.6-5.6 13.6-13.2 0-7.2-5.2-12.4-12-12.4-1.6 0-3.2.4-4.4 1 .8-6.2 5-12.2 11.2-15.8L52.4 0z" />
+            </svg>
+          </div>
+        </div>
+
+        {/* Kutipan 16px tidak miring, line-height 1.75, maks 4 baris */}
+        <p className="text-[16px] not-italic text-[#334155] dark:text-slate-200 leading-[1.75] line-clamp-4">
+          &ldquo;{item.content}&rdquo;
+        </p>
+      </div>
+
+      {/* Blok Penulis: nama, peran, dan organisasi pada baris terpisah tanpa terpotong "..." */}
+      <div className="flex items-start gap-3 min-w-0 w-full">
+        <div
+          style={{ backgroundColor: accent.hex }}
+          className="flex size-10 shrink-0 items-center justify-center rounded-xl font-bold text-xs text-white shadow-xs"
+        >
+          {item.avatarText}
+        </div>
+        <div className="min-w-0 flex flex-col gap-0.5">
+          <p className="text-[14px] font-bold text-[#0B1E36] dark:text-white leading-snug">{item.name}</p>
+          <p className="text-[13px] text-[#64748B] dark:text-slate-300 leading-snug">{item.role}</p>
+          <p className="text-[12px] font-semibold text-[#0070BA] dark:text-[#00C9F2] leading-snug">{item.org}</p>
+        </div>
+      </div>
+    </button>
+  );
+}
 
 export function TestimonialsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [userTestimonials, setUserTestimonials] = useState<TestimonialItem[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [activeQuote, setActiveQuote] = useState<TestimonialItem | null>(null);
+  const [headerEntered, setHeaderEntered] = useState(false);
 
   // Form states
   const [name, setName] = useState("");
@@ -93,6 +160,41 @@ export function TestimonialsSection() {
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
+
+  // Animasi fade-up header sekali saja saat section terlihat
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || headerEntered) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const id = window.requestAnimationFrame(() => setHeaderEntered(true));
+      return () => window.cancelAnimationFrame(id);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHeaderEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [headerEntered]);
+
+  // Tutup popup kutipan penuh atau form testimoni lewat tombol Escape
+  useEffect(() => {
+    if (!activeQuote && !isModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveQuote(null);
+        setIsModalOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeQuote, isModalOpen]);
 
   // Load testimonials from localStorage safely on client
   useEffect(() => {
@@ -164,104 +266,169 @@ export function TestimonialsSection() {
   }
 
   const allTestimonials = [...userTestimonials, ...ALL_TESTIMONIALS];
-  // Landing page HANYA menampilkan 6 kartu testimoni
+  // Landing page HANYA menampilkan 6 kartu testimoni (baris 1: 1-3, baris 2: 4-6)
   const visibleTestimonials = allTestimonials.slice(0, 6);
+  const rowOneItems = visibleTestimonials.slice(0, 3);
+  const rowTwoItems = visibleTestimonials.slice(3, 6);
+  const activeQuoteAccent = activeQuote ? getCategoryAccent(activeQuote) : null;
 
   return (
-    <section id="testimoni" className="relative w-full overflow-hidden bg-white dark:bg-[#07152B] text-[#0B1E36] dark:text-white py-16 sm:py-24 scroll-mt-20 transition-colors duration-300">
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full border border-purple-200/90 dark:border-purple-800/80 bg-purple-50/80 dark:bg-purple-950/60 px-4 py-1.5 text-xs font-bold text-purple-700 dark:text-purple-300 shadow-xs mb-3.5">
-            <span className="size-1.5 rounded-full bg-purple-500 animate-pulse" />
-            Ulasan & Pengalaman Nyata
-          </div>
+    <section
+      ref={sectionRef}
+      id="testimoni"
+      className="relative w-full overflow-x-clip bg-gradient-to-b from-white via-[#F0F7FF] to-white dark:bg-none dark:bg-[#050F1D] text-[#0B1E36] dark:text-[#F2F6FF] pt-5 pb-5 md:pt-8 md:pb-8 scroll-mt-[110px] transition-colors duration-[400ms]"
+    >
+      {/* Pendar cahaya lembut di latar tanpa garis pemisah */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-[6%] left-[10%] h-[320px] w-[320px] rounded-full bg-[#8CC2FF]/22 dark:bg-[#1677FF]/14 blur-3xl" />
+        <div className="absolute top-[22%] right-[8%] h-[360px] w-[360px] rounded-full bg-[#00C9F2]/12 dark:bg-[#0B5ED7]/18 blur-3xl" />
+      </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0B1E36] dark:text-white leading-[1.15]">
-            Kata Pelanggan Kami
-          </h2>
+      {/* Header dengan jarak lega */}
+      <div
+        className={`relative z-10 mx-auto max-w-3xl px-4 sm:px-6 text-center ${
+          headerEntered ? "tstm-header-in" : "pop-waiting"
+        }`}
+      >
+        <h2 className="text-[30px] sm:text-[36px] lg:text-[40px] font-black tracking-tight text-[#0B1E36] dark:text-white leading-[1.08]">
+          Kata Pelanggan Kami
+        </h2>
 
-          <p className="mt-4 text-base sm:text-lg text-[#64748B] dark:text-slate-300 leading-relaxed">
-            Cerita dan pengalaman langsung dari rekan-rekan pengurus yang telah mencoba kemudahan membuat website organisasi dengan OrgSpace.
-          </p>
+        <p className="mt-6 text-[15px] sm:text-[16px] text-[#64748B] dark:text-slate-300 leading-relaxed">
+          Cerita dan pengalaman langsung dari rekan-rekan pengurus yang telah mencoba kemudahan membuat website organisasi dengan OrgSpace.
+        </p>
 
-          {/* Tombol Tulis Testimoni Utama */}
-          <div className="mt-6 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#0099FF] bg-blue-50/70 dark:bg-blue-950/40 px-6 py-2.5 text-xs sm:text-sm font-bold text-[#0070BA] dark:text-[#00C9F2] shadow-xs hover:bg-[#0099FF] hover:text-white hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
-            >
-              <svg className="size-4 shrink-0" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-              </svg>
-              <span>Tulis Testimoni Kamu</span>
-            </button>
+        {/* Tombol Tulis Testimoni Utama */}
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="night-btn-glow night-btn-cyan inline-flex min-h-[44px] sm:h-10 items-center gap-2 rounded-full border border-[#0099FF] dark:border-[#38E1FF]/50 bg-blue-50/80 dark:bg-[rgba(16,28,51,0.68)] px-6 text-xs sm:text-sm font-bold text-[#0070BA] dark:text-[#38E1FF] shadow-xs hover:bg-[#0099FF] hover:text-white hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+          >
+            <svg className="size-4 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+            </svg>
+            <span>Tulis Testimoni Kamu</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Desktop: Dua baris marquee mulus (jarak 72px dari header, 40px antar kartu & antar baris, py-3 untuk lift/shadow) */}
+      <div className="tstm-marquee-wrap tstm-edge-fade relative z-10 mt-[60px] hidden md:block w-full overflow-x-clip">
+        {/* Baris 1 (item 1-3, bergerak ke kiri) */}
+        <div className="tstm-row w-full py-3">
+          <div className="tstm-track tstm-track-left flex w-max items-stretch">
+            <div className="flex shrink-0 items-stretch gap-10 pr-10">
+              {rowOneItems.map((item) => (
+                <TestimonialCard
+                  key={`r1-a-${item.id}`}
+                  item={item}
+                  onSelect={setActiveQuote}
+                  className="w-[440px] shrink-0"
+                />
+              ))}
+              {rowOneItems.map((item) => (
+                <TestimonialCard
+                  key={`r1-b-${item.id}`}
+                  item={item}
+                  isDuplicate
+                  onSelect={setActiveQuote}
+                  className="w-[440px] shrink-0"
+                />
+              ))}
+            </div>
+            <div className="flex shrink-0 items-stretch gap-10 pr-10" aria-hidden="true">
+              {rowOneItems.map((item) => (
+                <TestimonialCard
+                  key={`r1-c-${item.id}`}
+                  item={item}
+                  isDuplicate
+                  onSelect={setActiveQuote}
+                  className="w-[440px] shrink-0"
+                />
+              ))}
+              {rowOneItems.map((item) => (
+                <TestimonialCard
+                  key={`r1-d-${item.id}`}
+                  item={item}
+                  isDuplicate
+                  onSelect={setActiveQuote}
+                  className="w-[440px] shrink-0"
+                />
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Testimonials Cards Grid (Pasti 6 item di Landing Page) */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-          {visibleTestimonials.map((item) => (
-            <div
-              key={item.id}
-              className={`flex flex-col justify-between rounded-3xl border bg-white dark:bg-[#0C2E5B] p-7 sm:p-8 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
-                item.isUserAdded
-                  ? "border-emerald-300 dark:border-emerald-500 ring-2 ring-emerald-400/20"
-                  : "border-slate-200/90 dark:border-[#1E3E6B] hover:border-purple-200 dark:hover:border-purple-500/50"
-              }`}
-            >
-              <div>
-                {/* 5 Stars Rating & Tag */}
-                <div className="flex items-center justify-between gap-2 mb-5">
-                  <div className="flex items-center gap-1 text-amber-400">
-                    {[...Array(item.rating || 5)].map((_, i) => (
-                      <svg key={i} className="size-4.5 fill-current" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                      item.isUserAdded
-                        ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60"
-                        : "bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/60"
-                    }`}
-                  >
-                    {item.isUserAdded ? "Ulasan Baru" : item.category}
-                  </span>
-                </div>
-
-                {/* Quote Content */}
-                <p className="text-sm sm:text-[15px] text-[#334155] dark:text-slate-200 leading-relaxed italic">
-                  &ldquo;{item.content}&rdquo;
-                </p>
-              </div>
-
-              {/* Author Info */}
-              <div className="mt-7 pt-5 border-t border-slate-100 dark:border-slate-700/60 flex items-center gap-3.5">
-                <div
-                  className={`flex size-11 shrink-0 items-center justify-center rounded-2xl font-bold text-sm shadow-xs ${item.avatarBg}`}
-                >
-                  {item.avatarText}
-                </div>
-                <div className="min-w-0">
-                  <h4 className="text-sm font-bold text-[#0B1E36] dark:text-white truncate">{item.name}</h4>
-                  <p className="text-xs text-[#64748B] dark:text-slate-300 truncate">{item.role}</p>
-                  <p className="text-[11px] font-semibold text-[#0099FF] dark:text-[#00C9F2] truncate">{item.org}</p>
-                </div>
-              </div>
+        {/* Baris 2 (item 4-6, bergerak ke kanan) — 12px + 16px + 12px = 40px jarak visual antar kartu */}
+        <div className="tstm-row mt-4 w-full py-3">
+          <div className="tstm-track tstm-track-right flex w-max items-stretch">
+            <div className="flex shrink-0 items-stretch gap-10 pr-10">
+              {rowTwoItems.map((item) => (
+                <TestimonialCard
+                  key={`r2-a-${item.id}`}
+                  item={item}
+                  onSelect={setActiveQuote}
+                  className="w-[440px] shrink-0"
+                />
+              ))}
+              {rowTwoItems.map((item) => (
+                <TestimonialCard
+                  key={`r2-b-${item.id}`}
+                  item={item}
+                  isDuplicate
+                  onSelect={setActiveQuote}
+                  className="w-[440px] shrink-0"
+                />
+              ))}
             </div>
+            <div className="flex shrink-0 items-stretch gap-10 pr-10" aria-hidden="true">
+              {rowTwoItems.map((item) => (
+                <TestimonialCard
+                  key={`r2-c-${item.id}`}
+                  item={item}
+                  isDuplicate
+                  onSelect={setActiveQuote}
+                  className="w-[440px] shrink-0"
+                />
+              ))}
+              {rowTwoItems.map((item) => (
+                <TestimonialCard
+                  key={`r2-d-${item.id}`}
+                  item={item}
+                  isDuplicate
+                  onSelect={setActiveQuote}
+                  className="w-[440px] shrink-0"
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile (<768px): 1 baris swipe native, kartu 300px, gap 20px, tanpa gerak otomatis.
+          Pada prefers-reduced-motion: diubah menjadi grid statis 3x2 lewat CSS. */}
+      <div className="tstm-static-wrap relative z-10 mt-[60px] md:hidden w-full">
+        <div className="tstm-static-list flex items-stretch gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar px-4 py-3">
+          {visibleTestimonials.map((item) => (
+            <TestimonialCard
+              key={`static-${item.id}`}
+              item={item}
+              onSelect={setActiveQuote}
+              className="tstm-static-card w-[min(300px,calc(100vw-48px))] shrink-0 snap-center"
+            />
           ))}
         </div>
+      </div>
 
-        {/* Tombol Show More: Buka di Tab Baru ke Halaman /testimoni */}
-        <div className="mt-10 sm:mt-12 flex flex-col items-center justify-center gap-3">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Tombol Show More: 64px jarak visual dari baris kartu (52px margin + 12px py-3 baris) */}
+        <div className="mt-[52px] flex flex-col items-center justify-center gap-2">
           <Link
             href="/testimoni"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 rounded-full border border-slate-300 dark:border-[#1E3E6B] bg-white dark:bg-[#0C2E5B] px-8 py-3.5 text-xs sm:text-sm font-bold text-[#0B1E36] dark:text-white shadow-xs hover:border-[#0099FF] dark:hover:border-[#00C9F2] hover:bg-slate-50 dark:hover:bg-[#102C52] hover:text-[#0099FF] dark:hover:text-[#00C9F2] hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
+            className="night-btn-glow night-btn-cyan group inline-flex min-h-[44px] sm:min-h-0 items-center gap-2.5 rounded-full border border-slate-300 dark:border-[#38E1FF]/32 bg-white dark:bg-[rgba(16,28,51,0.65)] dark:backdrop-blur-md px-7 py-2.5 text-xs sm:text-sm font-bold text-[#0B1E36] dark:text-[#F2F6FF] shadow-xs hover:border-[#0099FF] dark:hover:border-[#38E1FF] hover:bg-slate-50 dark:hover:bg-[rgba(16,28,51,0.88)] hover:text-[#0099FF] dark:hover:text-[#38E1FF] hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
             aria-label="Buka semua testimoni pelanggan di tab baru"
           >
             <span>Lihat Semua Testimoni ({allTestimonials.length} Ulasan)</span>
@@ -284,62 +451,89 @@ export function TestimonialsSection() {
             Membuka halaman lengkap di tab baru
           </span>
         </div>
+      </div>
 
-        {/* Highlight Points Cards Strip */}
-        <div className="mt-16 sm:mt-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {HIGHLIGHT_POINTS.map((stat) => (
-              <div
-                key={stat.label}
-                className={`group flex flex-col justify-between rounded-3xl border border-slate-200/90 dark:border-[#1E3E6B] bg-white dark:bg-[#0C2E5B] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg ${stat.borderColor}`}
-              >
-                <div>
-                  {/* Top Bar with Icon & Badge */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${stat.iconBg} ${stat.iconColor} shadow-2xs group-hover:scale-105 transition-transform duration-200`}
-                    >
-                      {stat.icon}
-                    </div>
-                    <span className="rounded-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 px-2.5 py-0.5 text-[10px] font-bold text-[#475569] dark:text-slate-300">
-                      {stat.badge}
-                    </span>
-                  </div>
+      {/* Modal Popup: Kutipan Testimoni Lengkap */}
+      {activeQuote && activeQuoteAccent && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+          onClick={() => setActiveQuote(null)}
+        >
+          <div
+            style={{ borderTopColor: activeQuoteAccent.hex }}
+            className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-3xl border border-t-4 border-slate-200 dark:border-[#38E1FF]/28 bg-white dark:bg-[#0A162B]/95 dark:backdrop-blur-xl p-6 sm:p-7 shadow-2xl dark:shadow-[0_24px_60px_-14px_rgba(0,0,0,0.85),0_0_32px_-12px_rgba(56,225,255,0.28)]"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tstm-popup-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setActiveQuote(null)}
+              className="absolute top-3.5 right-3.5 flex size-10 md:size-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
+              aria-label="Tutup popup testimoni"
+            >
+              <svg className="size-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+              </svg>
+            </button>
 
-                  {/* Big Bold Stat Value */}
-                  <p className="text-2xl sm:text-[28px] font-black tracking-tight text-[#0B1E36] dark:text-white leading-tight">
-                    {stat.value}
-                  </p>
+            <div className="flex items-center gap-2.5 pr-8">
+              <div className="flex items-center gap-0.5 text-amber-400" aria-label={`${activeQuote.rating || 5} dari 5 bintang`}>
+                {[...Array(activeQuote.rating || 5)].map((_, i) => (
+                  <svg key={i} className="size-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${activeQuoteAccent.tagClass}`}>
+                {activeQuote.isUserAdded ? "Ulasan Baru" : activeQuote.category}
+              </span>
+            </div>
 
-                  {/* Label / Feature Title */}
-                  <h4 className="mt-1.5 text-sm font-bold text-[#0B1E36] dark:text-white">
-                    {stat.label}
-                  </h4>
+            <p className="mt-4 text-[15px] sm:text-base not-italic text-[#334155] dark:text-slate-200 leading-relaxed">
+              &ldquo;{activeQuote.content}&rdquo;
+            </p>
 
-                  {/* Supporting Description */}
-                  <p className="mt-2 text-xs text-[#64748B] dark:text-slate-300 leading-relaxed">
-                    {stat.desc}
-                  </p>
+            <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  style={{ backgroundColor: activeQuoteAccent.hex }}
+                  className="flex size-10 shrink-0 items-center justify-center rounded-2xl font-bold text-sm text-white shadow-xs"
+                >
+                  {activeQuote.avatarText}
+                </div>
+                <div className="min-w-0">
+                  <h3 id="tstm-popup-title" className="text-sm font-bold text-[#0B1E36] dark:text-white truncate">
+                    {activeQuote.name}
+                  </h3>
+                  <p className="text-xs text-[#64748B] dark:text-slate-300 truncate">{activeQuote.role}</p>
+                  <p className="text-[11px] font-semibold text-[#0070BA] dark:text-[#00C9F2] truncate">{activeQuote.org}</p>
                 </div>
               </div>
-            ))}
+              <span className="shrink-0 text-[11px] text-[#94A3B8] dark:text-slate-400">{activeQuote.date}</span>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Modal Popup: Form Tulis Testimoni */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
+          onClick={() => setIsModalOpen(false)}
+        >
           <div
-            className="relative w-full max-w-lg rounded-3xl bg-white dark:bg-[#0C2E5B] p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-[#1E3E6B]"
+            className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-3xl bg-white dark:bg-[#0A162B]/95 dark:backdrop-blur-xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-[#38E1FF]/28 dark:shadow-[0_24px_60px_-14px_rgba(0,0,0,0.85),0_0_32px_-12px_rgba(56,225,255,0.28)]"
             role="dialog"
             aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
           >
             {/* Tombol Tutup */}
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
+              className="absolute top-3.5 right-3.5 flex size-10 md:size-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
               aria-label="Tutup form"
             >
               <svg className="size-5" viewBox="0 0 20 20" fill="currentColor">
@@ -387,7 +581,7 @@ export function TestimonialsSection() {
                           onMouseEnter={() => setHoverRating(star)}
                           onMouseLeave={() => setHoverRating(null)}
                           onClick={() => setRating(star)}
-                          className="p-1 focus:outline-none transition-transform hover:scale-125 cursor-pointer"
+                          className="p-2 sm:p-1 focus:outline-none transition-transform hover:scale-125 cursor-pointer"
                         >
                           <svg
                             className={`size-6 ${
@@ -421,7 +615,7 @@ export function TestimonialsSection() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Contoh: Rian Pratama"
-                        className="w-full rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] px-3.5 py-2 text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
+                        className="w-full min-h-[44px] md:min-h-0 rounded-xl border border-slate-200 dark:border-[#38E1FF]/25 bg-[#F8FAFC] dark:bg-[#050F1D] px-3.5 py-2 text-sm md:text-xs text-[#0B1E36] dark:text-[#F2F6FF] placeholder:text-slate-400 dark:placeholder:text-[#7E93B8] focus:bg-white dark:focus:bg-[#08162B] focus:border-[#0099FF] dark:focus:border-[#38E1FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-[#38E1FF]/25 transition-all"
                       />
                     </div>
                     <div>
@@ -435,7 +629,7 @@ export function TestimonialsSection() {
                         value={org}
                         onChange={(e) => setOrg(e.target.value)}
                         placeholder="Contoh: BEM FT / OSIS SMA 1"
-                        className="w-full rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] px-3.5 py-2 text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
+                        className="w-full min-h-[44px] md:min-h-0 rounded-xl border border-slate-200 dark:border-[#38E1FF]/25 bg-[#F8FAFC] dark:bg-[#050F1D] px-3.5 py-2 text-sm md:text-xs text-[#0B1E36] dark:text-[#F2F6FF] placeholder:text-slate-400 dark:placeholder:text-[#7E93B8] focus:bg-white dark:focus:bg-[#08162B] focus:border-[#0099FF] dark:focus:border-[#38E1FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-[#38E1FF]/25 transition-all"
                       />
                     </div>
                   </div>
@@ -451,7 +645,7 @@ export function TestimonialsSection() {
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
                       placeholder="Contoh: Ketua / Divisi Humas / Anggota"
-                      className="w-full rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] px-3.5 py-2 text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
+                      className="w-full min-h-[44px] md:min-h-0 rounded-xl border border-slate-200 dark:border-[#38E1FF]/25 bg-[#F8FAFC] dark:bg-[#050F1D] px-3.5 py-2 text-sm md:text-xs text-[#0B1E36] dark:text-[#F2F6FF] placeholder:text-slate-400 dark:placeholder:text-[#7E93B8] focus:bg-white dark:focus:bg-[#08162B] focus:border-[#0099FF] dark:focus:border-[#38E1FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-[#38E1FF]/25 transition-all"
                     />
                   </div>
 
@@ -467,7 +661,7 @@ export function TestimonialsSection() {
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
                       placeholder="Ceritakan bagaimana OrgSpace membantu pembuatan atau pengelolaan website organisasimu..."
-                      className="w-full rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] p-3 text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all resize-none"
+                      className="w-full rounded-xl border border-slate-200 dark:border-[#38E1FF]/25 bg-[#F8FAFC] dark:bg-[#050F1D] p-3 text-sm md:text-xs text-[#0B1E36] dark:text-[#F2F6FF] placeholder:text-slate-400 dark:placeholder:text-[#7E93B8] focus:bg-white dark:focus:bg-[#08162B] focus:border-[#0099FF] dark:focus:border-[#38E1FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-[#38E1FF]/25 transition-all resize-none"
                     />
                   </div>
 
@@ -476,13 +670,13 @@ export function TestimonialsSection() {
                     <button
                       type="button"
                       onClick={() => setIsModalOpen(false)}
-                      className="rounded-xl px-4 py-2.5 text-xs font-semibold text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                      className="min-h-[44px] md:min-h-0 rounded-xl px-4 py-2.5 text-xs font-semibold text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                     >
                       Batal
                     </button>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#0099FF] px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#0084FF] hover:shadow-md transition-all cursor-pointer"
+                      className="inline-flex min-h-[44px] md:min-h-0 items-center gap-1.5 rounded-xl bg-[#0099FF] px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#0084FF] hover:shadow-md transition-all cursor-pointer"
                     >
                       <span>Kirim Testimoni</span>
                       <svg className="size-3.5" viewBox="0 0 20 20" fill="currentColor">

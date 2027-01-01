@@ -63,7 +63,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggleTheme}
-      className={`relative inline-flex size-9 sm:size-10 items-center justify-center rounded-full border border-slate-200/90 bg-white/80 dark:border-slate-700/80 dark:bg-slate-800/80 text-foreground transition-all duration-200 hover:scale-105 active:scale-95 shadow-xs hover:border-[#0099FF] dark:hover:border-cyan cursor-pointer select-none backdrop-blur-xs ${className}`}
+      className={`relative inline-flex size-11 sm:size-10 items-center justify-center rounded-full border border-slate-200/90 bg-white/80 dark:border-slate-700/80 dark:bg-slate-800/80 text-foreground transition-all duration-200 hover:scale-105 active:scale-95 shadow-xs hover:border-[#0099FF] dark:hover:border-cyan cursor-pointer select-none backdrop-blur-xs ${className}`}
       aria-label={`Beralih ke mode ${isDark ? "terang" : "gelap"}`}
       title={`Beralih ke mode ${isDark ? "terang" : "gelap"}`}
     >

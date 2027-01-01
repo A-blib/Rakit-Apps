@@ -1,735 +1,1507 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import type { GalleryTemplate } from "@/lib/api/types";
+import { SCATTERED_OBJECTS } from "./hero/ScatteredObjects";
+import { PhoneMockup } from "./hero/DeviceMockups";
+import { Scene4Background } from "./hero/Scene4Background";
+import { Scene4LaptopSVG, Scene4PhoneSVG } from "./hero/Scene4Devices";
+import {
+  ISLAND_AREAS,
+  KOTA_NIGHT_POSTER_SRC,
+  KOTA_NIGHT_VIDEO_SRC,
+  KOTA_POSTER_SRC,
+  KOTA_VIDEO_SRC,
+} from "./hero/KotaOrganisasiScene";
 
-/**
- * 3 Keunggulan Utama di Bagian Bawah Kolom Kiri
- * Masing-masing dilengkapi palet warna yang saling mendukung & selaras dengan brand
- */
-const BOTTOM_FEATURES = [
-  {
-    title: "Mudah Digunakan",
-    desc: "Cukup dengan klik dan atur, website langsung bisa kamu miliki.",
-    tag: "Praktis",
-    tagStyle: "bg-orange-50 text-orange-700 border-orange-200/80",
-    iconContainerStyle: "bg-gradient-to-br from-orange-500/15 via-amber-500/10 to-orange-500/20 border-orange-200/80 text-orange-600 shadow-sm shadow-orange-500/15 group-hover:border-orange-300 group-hover:shadow-orange-500/30 group-hover:scale-105",
-    cardBorderHover: "hover:border-orange-200 hover:shadow-orange-500/5",
-    icon: (
-      <svg className="h-5 w-5 sm:h-5.5 sm:w-5.5 text-orange-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M15 15l5 5m-5-5l-3.5-3.5a2 2 0 0 0-2.8 0l-5 5a2 2 0 0 0 0 2.8l3.5 3.5" />
-        <path d="M9 3v4" />
-        <path d="M3 9h4" />
-        <path d="M14 6l-2 2" />
-        <circle cx="12" cy="12" r="3" fill="#FF7700" fillOpacity="0.25" />
-      </svg>
-    ),
-  },
-  {
-    title: "Bisa di Semua Perangkat",
-    desc: "Kelola website kapan saja dan di mana saja, lewat HP atau laptop.",
-    tag: "Responsif",
-    tagStyle: "bg-blue-50 text-[#0070E0] border-blue-200/80",
-    iconContainerStyle: "bg-gradient-to-br from-blue-500/15 via-sky-500/10 to-blue-500/20 border-blue-200/80 text-[#0084FF] shadow-sm shadow-blue-500/15 group-hover:border-blue-300 group-hover:shadow-blue-500/30 group-hover:scale-105",
-    cardBorderHover: "hover:border-blue-200 hover:shadow-blue-500/5",
-    icon: (
-      <svg className="h-5 w-5 sm:h-5.5 sm:w-5.5 text-[#0084FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="4" y="2" width="16" height="20" rx="3" />
-        <circle cx="12" cy="18" r="1.2" fill="#0084FF" />
-        <line x1="9" y1="5" x2="15" y2="5" />
-      </svg>
-    ),
-  },
-  {
-    title: "Aman & Terpercaya",
-    desc: "Dilengkapi dengan sistem keamanan untuk melindungi website kamu.",
-    tag: "Proteksi SSL",
-    tagStyle: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
-    iconContainerStyle: "bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-emerald-500/20 border-emerald-200/80 text-emerald-600 shadow-sm shadow-emerald-500/15 group-hover:border-emerald-300 group-hover:shadow-emerald-500/30 group-hover:scale-105",
-    cardBorderHover: "hover:border-emerald-200 hover:shadow-emerald-500/5",
-    icon: (
-      <svg className="h-5 w-5 sm:h-5.5 sm:w-5.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <polyline points="9 12 11 14 15 10" stroke="#059669" strokeWidth="2.4" />
-      </svg>
-    ),
-  },
-];
-
-/**
- * Tipe Tahap Layar di Dalam HP:
- * 1. "splash-ring": Logo pembuka awal (Gambar Pertama: Cincin O biru + orbit kuning emas)
- * 2. "splash-orgspace": Gambar Kedua (Kartu OrgSpace + "Ruang Kerja & Website Organisasi" + "Menyiapkan ruang kerjamu...")
- * 3. "login": Form login interaktif dengan simulasi pengetikan email & kata sandi otomatis
- * 4. "video": Setelah login, LANGSUNG masuk ke menu-menu aplikasi (tanpa logo lagi) & memutar segmen penting tanpa ketikan keyboard
- */
-type ScreenStep = "splash-ring" | "splash-orgspace" | "login" | "video";
-
-/**
- * Segmen-Segmen Penting Terkurasi dari Video:
- * BAGIAN MENGHAPUS TEKS (detik 28s - 38s) & MENGETIK KEYBOARD (detik 39s - 89s) TELAH DIHILANGKAN TOTAL!
- * 1. Dashboard (8s - 20s): Antarmuka menu utama "My Organisasi", status web aktif & navigasi
- * 2. Template (20s - 26s): Menu pemilihan template website (Creative Crew, Sinergi, dll)
- * 3. Preview Desain (90s - 96s): Tampilan live preview website yang sudah rapi & selesai (bebas hapus/ketik)
- * 4. Website Live (120s - 140s): Tampilan website publik yang sudah live di hosting & drawer menu terbuka
- */
-const HIGHLIGHT_SEGMENTS = [
-  { id: "dashboard", label: "Dashboard", start: 8, end: 20 },
-  { id: "templates", label: "Template", start: 20, end: 26 },
-  { id: "preview", label: "Preview Desain", start: 90, end: 96 },
-  { id: "live", label: "Website Live", start: 120, end: 140 },
-];
-
-export function SectionThreeShowcase() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const rightColRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Tahap pergerakan fisik HP: "idle" | "center" | "right"
-  const [stage, setStage] = useState<"idle" | "center" | "right">("idle");
-  const [centerOffset, setCenterOffset] = useState<number>(0);
-  const [isTextVisible, setIsTextVisible] = useState(false);
-
-  // Tahap tampilan layar di dalam smartphone (dimulai dari Gambar Pertama: Cincin O)
-  const [screenStep, setScreenStep] = useState<ScreenStep>("splash-ring");
-
-  // State simulasi form login
-  const [loginEmail, setLoginEmail] = useState("");
-  const [loginPassword, setLoginPassword] = useState("");
-  const [activeField, setActiveField] = useState<"none" | "email" | "password">("none");
-  const [loginStatus, setLoginStatus] = useState<"idle" | "typing-email" | "typing-password" | "submitting" | "success">("idle");
-  const [loadingProgress, setLoadingProgress] = useState(20);
-
-  // State segmen video terkurasi
-  const [activeSegmentIndex, setActiveSegmentIndex] = useState(0);
-
-  // Array untuk menyimpan referensi timer agar pembersihan memori aman
-  const timersRef = useRef<NodeJS.Timeout[]>([]);
-
-  const clearAllTimers = useCallback(() => {
-    timersRef.current.forEach((t) => clearTimeout(t));
-    timersRef.current = [];
-  }, []);
-
-  // Hitung offset horizontal presisi agar HP berada persis di tengah section saat fase intro
-  useEffect(() => {
-    function calculateCenterOffset() {
-      if (containerRef.current && rightColRef.current) {
-        const containerRect = containerRef.current.getBoundingClientRect();
-        const rightColRect = rightColRef.current.getBoundingClientRect();
-        const cCenter = containerRect.left + containerRect.width / 2;
-        const rCenter = rightColRect.left + rightColRect.width / 2;
-        setCenterOffset(Math.round(cCenter - rCenter));
-      }
-    }
-
-    calculateCenterOffset();
-    window.addEventListener("resize", calculateCenterOffset);
-    return () => window.removeEventListener("resize", calculateCenterOffset);
-  }, []);
-
-  /**
-   * Menjalankan seluruh koreografi pembuka secara berurutan:
-   * 1. Gambar Pertama (Cincin O Biru + Orbit Kuning)
-   * 2. Gambar Kedua (Kartu OrgSpace + "Menyiapkan ruang kerjamu...")
-   * 3. Form Login Otomatis Mengisi
-   * 4. Setelah Login: HP Meluncur ke Kanan & LANGSUNG Masuk ke Menu Aplikasi pada Detik ke-8
-   */
-  const playInteractiveSequence = useCallback(() => {
-    clearAllTimers();
-
-    // 1. Awal: HP muncul di tengah, menampilkan Gambar Pertama (Cincin O Biru)
-    setStage("center");
-    setScreenStep("splash-ring");
-    setLoginEmail("");
-    setLoginPassword("");
-    setActiveField("none");
-    setLoginStatus("idle");
-    setLoadingProgress(20);
-    setIsTextVisible(false);
-    setActiveSegmentIndex(0);
-
-    // 2. T = 2200ms: Jeda selesai, lalu muncul Gambar Kedua (Kartu OrgSpace + Loading bar)
-    const tSecond = setTimeout(() => {
-      setScreenStep("splash-orgspace");
-    }, 2200);
-    timersRef.current.push(tSecond);
-
-    // Animasi progress bar pada Gambar Kedua
-    const p1 = setTimeout(() => setLoadingProgress(65), 2600);
-    const p2 = setTimeout(() => setLoadingProgress(100), 3400);
-    timersRef.current.push(p1, p2);
-
-    // 3. T = 4200ms: Muncul Form Login OrgSpace
-    const tLogin = setTimeout(() => {
-      setScreenStep("login");
-      setActiveField("email");
-      setLoginStatus("typing-email");
-    }, 4200);
-    timersRef.current.push(tLogin);
-
-    // 4. T = 4600ms: Ketik email secara otomatis
-    const emailTarget = "admin@orgspace.com";
-    for (let i = 1; i <= emailTarget.length; i++) {
-      const tChar = setTimeout(() => {
-        setLoginEmail(emailTarget.slice(0, i));
-      }, 4600 + i * 50);
-      timersRef.current.push(tChar);
-    }
-
-    // 5. T = 5700ms: Pindah ke field Kata Sandi
-    const tSwitchPass = setTimeout(() => {
-      setActiveField("password");
-      setLoginStatus("typing-password");
-    }, 5700);
-    timersRef.current.push(tSwitchPass);
-
-    const passTarget = "••••••••••••";
-    for (let i = 1; i <= passTarget.length; i++) {
-      const tPass = setTimeout(() => {
-        setLoginPassword(passTarget.slice(0, i));
-      }, 5900 + i * 60);
-      timersRef.current.push(tPass);
-    }
-
-    // 6. T = 6900ms: Tombol Masuk tertekan (Submitting / memverifikasi)
-    const tSubmit = setTimeout(() => {
-      setActiveField("none");
-      setLoginStatus("submitting");
-    }, 6900);
-    timersRef.current.push(tSubmit);
-
-    // 7. T = 7500ms: Login Sukses (Berhasil Masuk ✓)
-    const tSuccess = setTimeout(() => {
-      setLoginStatus("success");
-    }, 7500);
-    timersRef.current.push(tSuccess);
-
-    // 8. T = 8100ms: HP berpindah posisi meluncur mulus ke sebelah kanan
-    const tMoveRight = setTimeout(() => {
-      setStage("right");
-    }, 8100);
-    timersRef.current.push(tMoveRight);
-
-    // 9. T = 8500ms: Teks di sebelah kiri mulai bermunculan satu per satu
-    const tText = setTimeout(() => {
-      setIsTextVisible(true);
-    }, 8500);
-    timersRef.current.push(tText);
-
-    // 10. T = 8800ms: LANGSUNG MASUK KE MENU-MENU PADA DETIK KE-8 (TANPA LOGO & TANPA MENGETIK)
-    const tVideo = setTimeout(() => {
-      setScreenStep("video");
-      setActiveSegmentIndex(0);
-      if (videoRef.current) {
-        // Langsung lompat ke detik ke-8 (Dashboard Menu "My Organisasi")
-        videoRef.current.currentTime = HIGHLIGHT_SEGMENTS[0].start;
-        videoRef.current.play().catch(() => {});
-      }
-    }, 8800);
-    timersRef.current.push(tVideo);
-  }, [clearAllTimers]);
-
-  // Melompat ke segmen video tertentu saat tab diklik
-  const jumpToSegment = (index: number) => {
-    setActiveSegmentIndex(index);
-    if (videoRef.current) {
-      videoRef.current.currentTime = HIGHLIGHT_SEGMENTS[index].start;
-      videoRef.current.play().catch(() => {});
-    }
+function subscribeHeroTheme(callback: () => void) {
+  window.addEventListener("orgspace_theme_change", callback);
+  window.addEventListener("storage", callback);
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
+  return () => {
+    window.removeEventListener("orgspace_theme_change", callback);
+    window.removeEventListener("storage", callback);
+    observer.disconnect();
   };
+}
 
-  /**
-   * Filter Pemutaran Video:
-   * HANYA memutar segmen penting. Menghilangkan bagian mengetik keyboard secara total!
-   * Begitu mencapai detik 38s (sebelum keyboard muncul), langsung lompat ke detik 126s (hasil jadi website).
-   */
-  const handleTimeUpdate = () => {
-    if (!videoRef.current || screenStep !== "video") return;
-    const cur = videoRef.current.currentTime;
-    const currentSegment = HIGHLIGHT_SEGMENTS[activeSegmentIndex];
+function getHeroIsDarkSnapshot(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.documentElement.classList.contains("dark");
+}
 
-    // Jika video berada di luar batas segmen aktif (atau sebelum detik 8):
-    if (cur < currentSegment.start || cur >= currentSegment.end) {
-      // Jika telah mencapai batas akhir segmen saat ini, otomatis lanjut ke segmen berikutnya
-      if (cur >= currentSegment.end) {
-        const nextIndex = (activeSegmentIndex + 1) % HIGHLIGHT_SEGMENTS.length;
-        setActiveSegmentIndex(nextIndex);
-        videoRef.current.currentTime = HIGHLIGHT_SEGMENTS[nextIndex].start;
+function getHeroIsDarkServerSnapshot(): boolean {
+  return false;
+}
+
+interface SectionThreeShowcaseProps {
+  templates?: GalleryTemplate[];
+}
+
+const KOTA_START_S = 5.6;
+const KOTA_DURATION_S = 6.0; // 0.85s Opening + 2.7s Pop-up 4 area + 1.7s Reveal + 0.75s End
+const TOTAL_DURATION_S = 8.0 + KOTA_DURATION_S; // 14.0s
+
+function clamp(value: number, min = 0, max = 1): number {
+  return Math.min(max, Math.max(min, value));
+}
+
+function easeInOutCubic(t: number): number {
+  const x = clamp(t);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+
+function segment(timeS: number, startS: number, endS: number): number {
+  return easeInOutCubic(clamp((timeS - startS) / (endS - startS)));
+}
+
+function easeOutBack(t: number): number {
+  const x = clamp(t);
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
+// Urutan sedotan satu per satu (staggered) untuk 14 objek di Scene 2 (1.95s – 3.48s)
+const PULL_WINDOWS = SCATTERED_OBJECTS.map((_, idx) => {
+  const start = 1.95 + idx * 0.075;
+  return { start, end: Math.min(3.48, start + 0.55) };
+});
+
+const UNDERLINE_PATH = "M4 13C46 5.5 112 3.5 174 7.5C186 8.2 195 9.2 204 10.5";
+const UNDERLINE_PATH_LEN = 208;
+
+/** Ikon-ikon vektor kecil khusus Scene 4 agar tidak menambah dependency npm */
+function SparkleIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path d="M10 1.5l1.9 5.3a1 1 0 00.6.6L17.8 9.3l-5.3 1.9a1 1 0 00-.6.6L10 17.1l-1.9-5.3a1 1 0 00-.6-.6L2.2 9.3l5.3-1.9a1 1 0 00.6-.6L10 1.5z" />
+    </svg>
+  );
+}
+
+function RocketIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M11.7 3.2c2.2-.5 4.2-.2 5.1.7.9.9 1.2 2.9.7 5.1-.5 2.1-1.9 4.2-3.9 5.8l-1.6-3.2-3.2-1.6c1.6-2 3.7-3.4 2.9-6.8z"
+        fill="currentColor"
+        fillOpacity="0.22"
+      />
+      <path
+        d="M11.8 3.2c2.1-.5 4-.2 4.8.6.8.8 1.1 2.7.6 4.8-.6 2.3-2.1 4.4-4.2 6l-1.3-2.6-2.6-1.3c1.6-2.1 3.7-3.6 2.7-7.5zM8.5 11.4 5 11l2.2-2.2 2 .1M10.8 13.7l.4 3.5 2.2-2.2-.1-2M6.8 13.8c-.9.3-2.1 1.4-2.5 2.5 1.1-.4 2.2-1.6 2.5-2.5z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="13.2" cy="7.4" r="1.1" fill="currentColor" />
+    </svg>
+  );
+}
+
+function PlayCircleIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="10" cy="10" r="7.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M8.5 7.2 13 10l-4.5 2.8V7.2z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function ArrowRightIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function OrgSpaceUnderline({
+  pathRef,
+  drawn = false,
+}: {
+  pathRef?: React.RefObject<SVGPathElement | null>;
+  drawn?: boolean;
+}) {
+  return (
+    <svg
+      viewBox="0 0 208 20"
+      fill="none"
+      aria-hidden="true"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute -bottom-[7px] sm:-bottom-[9px] left-0 w-full h-[14px] sm:h-[18px]"
+    >
+      <defs>
+        <linearGradient id="s4-underline-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#EA580C" />
+          <stop offset="55%" stopColor="#FF6A00" />
+          <stop offset="100%" stopColor="#FF9E44" />
+        </linearGradient>
+      </defs>
+      <path
+        ref={pathRef}
+        d={UNDERLINE_PATH}
+        stroke="url(#s4-underline-grad)"
+        strokeWidth="4.2"
+        strokeLinecap="round"
+        strokeDasharray={UNDERLINE_PATH_LEN}
+        strokeDashoffset={drawn ? 0 : UNDERLINE_PATH_LEN}
+      />
+    </svg>
+  );
+}
+
+/**
+ * Hero "From Scattered to One Space" + scene "KOTA ORGANISASI" (10.0s).
+ * - Scene 1, 2, 3, Final Scene, trigger one-scroll, tombol Lewati & Putar ulang.
+ * - Pulau 3D melayang dilihat dari atas miring dengan 4 distrik yang menyala satu
+ *   per satu & tetap menyala setelah dikunjungi.
+ */
+export function SectionThreeShowcase({ templates: _templates }: SectionThreeShowcaseProps) {
+  void _templates;
+
+  const isDark = useSyncExternalStore(subscribeHeroTheme, getHeroIsDarkSnapshot, getHeroIsDarkServerSnapshot);
+  const kotaVideoSrc = isDark ? KOTA_NIGHT_VIDEO_SRC : KOTA_VIDEO_SRC;
+  const kotaPosterSrc = isDark ? KOTA_NIGHT_POSTER_SRC : KOTA_POSTER_SRC;
+  const kotaThemeKey = isDark ? "dark" : "light";
+
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
+
+  const wrapperRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const phaseRef = useRef<"idle" | "playing" | "done">("idle");
+  const rafRef = useRef(0);
+  const startTimeRef = useRef(0);
+  const touchStartYRef = useRef<number | null>(null);
+  const currentSurfaceRef = useRef<string>("");
+
+  // Scene 1 & 2 refs
+  const objectRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const scene1HeadlineRef = useRef<HTMLDivElement>(null);
+  const scrollHintRef = useRef<HTMLDivElement>(null);
+  const logoWrapRef = useRef<HTMLDivElement>(null);
+  const logoCoreRef = useRef<HTMLDivElement>(null);
+  const logoGlowRef = useRef<HTMLDivElement>(null);
+  const orbitRingRef = useRef<HTMLDivElement>(null);
+  const scene2HeadlineRef = useRef<HTMLDivElement>(null);
+
+  // Scene 3 refs
+  const lightSurfaceRef = useRef<HTMLDivElement>(null);
+  const burstGlowRef = useRef<HTMLDivElement>(null);
+  const burstRingRef = useRef<HTMLDivElement>(null);
+  const scene3HeadlineRef = useRef<HTMLDivElement>(null);
+  const phoneWrapRef = useRef<HTMLDivElement>(null);
+  const phoneBrandRef = useRef<HTMLDivElement>(null);
+  const phonePhotoRef = useRef<HTMLDivElement>(null);
+  const phoneAgendaRef = useRef<HTMLDivElement>(null);
+  const phoneMembersRef = useRef<HTMLDivElement>(null);
+
+  // Scene "KOTA ORGANISASI" (10.0s video 16:9 tanpa zoom/pan & tanpa dim kotak hitam: 5.6s – 15.6s)
+  const kotaLayerRef = useRef<HTMLDivElement>(null);
+  const kotaVideoWrapRef = useRef<HTMLDivElement>(null);
+  const kotaVideoRef = useRef<HTMLVideoElement>(null);
+  const kotaGlowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const kotaOpeningTextRef = useRef<HTMLDivElement>(null);
+  const kotaRevealTextRef = useRef<HTMLDivElement>(null);
+  const kotaLabelDesktopRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const kotaLabelMobileRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const kotaCoreGlowRef = useRef<HTMLDivElement>(null);
+  const videoPlayingRef = useRef(false);
+
+  // Scene 4 refs
+  const scene4BgRef = useRef<HTMLDivElement>(null);
+  const scene4PhoneScreenRef = useRef<HTMLDivElement>(null);
+  const laptopWrapRef = useRef<HTMLDivElement>(null);
+  const s4PhoneWrapRef = useRef<HTMLDivElement>(null);
+  const ctaBoxRef = useRef<HTMLDivElement>(null);
+  const ctaCanvasRef = useRef<HTMLDivElement>(null);
+  const reducedCanvasRef = useRef<HTMLDivElement>(null);
+  const ctaBadgeRef = useRef<HTMLDivElement>(null);
+  const ctaLine1Ref = useRef<HTMLSpanElement>(null);
+  const ctaLine2Ref = useRef<HTMLSpanElement>(null);
+  const ctaUnderlinePathRef = useRef<SVGPathElement>(null);
+  const ctaDescRef = useRef<HTMLParagraphElement>(null);
+  const ctaButtonsRef = useRef<HTMLDivElement>(null);
+
+  // Utility UI refs
+  const skipBtnRef = useRef<HTMLButtonElement>(null);
+  const replayBtnRef = useRef<HTMLButtonElement>(null);
+
+  const setNavbarSurface = useCallback((surface: "dark" | "light" | null) => {
+    const key = surface ?? "";
+    if (currentSurfaceRef.current === key) return;
+    currentSurfaceRef.current = key;
+    if (surface) {
+      document.documentElement.dataset.heroSurface = surface;
+    } else {
+      delete document.documentElement.dataset.heroSurface;
+    }
+  }, []);
+
+  const unlockScroll = useCallback(() => {
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+  }, []);
+
+  const lockScroll = useCallback(() => {
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+  }, []);
+
+  const applyTime = useCallback(
+    (s: number) => {
+      const stageEl = stageRef.current;
+      if (!stageEl) return;
+
+      const width = stageEl.clientWidth;
+      const height = stageEl.clientHeight;
+      const isMobile = width < 768;
+      const isDesktop = width >= 1024;
+      const spreadW = Math.min(width, 1480);
+      const spreadH = Math.min(height, 920);
+
+      // Adaptasi warna navbar (gelap di Scene 1–2 & video Kota Organisasi agar kontras jelas, terang di Scene 3–4 mode terang)
+      const wrapperEl = wrapperRef.current;
+      if (phaseRef.current === "done" && wrapperEl && wrapperEl.getBoundingClientRect().bottom <= 80) {
+        setNavbarSurface(null);
+      } else if (s >= KOTA_START_S && s < KOTA_START_S + KOTA_DURATION_S - 0.25) {
+        setNavbarSurface("dark");
       } else {
-        videoRef.current.currentTime = currentSegment.start;
+        setNavbarSurface(s >= 3.85 ? "light" : "dark");
       }
-    }
-  };
 
-  // IntersectionObserver untuk memicu rangkaian animasi saat pengguna menggulir ke Section 3
-  useEffect(() => {
-    if (!("IntersectionObserver" in window)) {
-      requestAnimationFrame(() => {
-        setStage("right");
-        setIsTextVisible(true);
-        setScreenStep("video");
+      // ==================== SCENE 1 → 2: GATHERING (0.0 – 3.5s) ====================
+      const s1Out = segment(s, 0.05, 0.95);
+      if (scene1HeadlineRef.current) {
+        scene1HeadlineRef.current.style.opacity = (1 - s1Out).toFixed(3);
+        scene1HeadlineRef.current.style.transform = `translate3d(0, ${(-34 * s1Out).toFixed(1)}px, 0) scale(${(1 - 0.06 * s1Out).toFixed(3)})`;
+      }
+
+      const hintOut = segment(s, 0.0, 0.55);
+      if (scrollHintRef.current) {
+        const hintFade = 1 - hintOut;
+        scrollHintRef.current.style.opacity = hintFade.toFixed(3);
+        scrollHintRef.current.style.transform = `translate3d(0, ${(hintOut * 14).toFixed(1)}px, 0)`;
+      }
+
+      const orbitLinear = clamp(s / 3.45);
+      const orbitCurved = Math.pow(orbitLinear, 1.42);
+
+      SCATTERED_OBJECTS.forEach((obj, idx) => {
+        const el = objectRefs.current[idx];
+        if (!el) return;
+
+        const xPct = isMobile
+          ? (obj.mobileX ?? obj.desktopX)
+          : !isDesktop
+            ? (obj.tabletX ?? obj.desktopX)
+            : obj.desktopX;
+        const yPct = isMobile
+          ? (obj.mobileY ?? obj.desktopY)
+          : !isDesktop
+            ? (obj.tabletY ?? obj.desktopY)
+            : obj.desktopY;
+
+        const baseX = (xPct / 100) * spreadW;
+        const baseY = (yPct / 100) * spreadH;
+
+        const win = PULL_WINDOWS[idx];
+        const pullT = segment(s, win.start, win.end);
+
+        const totalOrbitDeg = 1080 + (idx % 4) * 40;
+        const startAngle = Math.atan2(baseY, baseX);
+        const startRadius = Math.hypot(baseX, baseY);
+        const currentAngle = startAngle + ((totalOrbitDeg * Math.PI) / 180) * orbitCurved;
+
+        const radiusFactor = 1 - pullT;
+        const orbitEllipseY = 1 - 0.16 * orbitCurved;
+        const x = Math.cos(currentAngle) * startRadius * radiusFactor;
+        const y = Math.sin(currentAngle) * startRadius * radiusFactor * orbitEllipseY;
+        const z = obj.depthZ * (1 - pullT) + Math.sin(currentAngle) * 58 * orbitCurved * (1 - pullT);
+
+        const rotX = obj.rotX * (1 - pullT) + pullT * 24;
+        const rotY = obj.rotY * (1 - pullT) + orbitCurved * (idx % 2 === 0 ? 360 : -360);
+        const rotZ = obj.rotZ * (1 - pullT) + pullT * (idx % 2 === 0 ? 64 : -64);
+
+        const baseScale = obj.baseScale ?? 1;
+        const scale = baseScale * (1 - 0.88 * pullT);
+        const baseOpacity = obj.baseOpacity ?? 1;
+        const fadeT = segment(s, win.start + (win.end - win.start) * 0.45, win.end);
+
+        el.style.transform = `translate3d(-50%, -50%, 0) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+        el.style.opacity = (baseOpacity * (1 - fadeT)).toFixed(3);
       });
-      return;
+
+      const logoEnter = segment(s, 0.2, 1.15);
+      const logoSpin = segment(s, 0.2, 3.55);
+      const logoMorph = segment(s, 3.3, 4.05);
+
+      if (logoWrapRef.current) {
+        logoWrapRef.current.style.opacity = (logoEnter * (1 - segment(s, 3.55, 4.05))).toFixed(3);
+        logoWrapRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${(lerp(0.4, 1.0, logoEnter) * lerp(1.0, 2.25, logoMorph)).toFixed(3)})`;
+      }
+
+      if (logoCoreRef.current) {
+        const rotY = -140 + 720 * logoSpin;
+        const rotX = 18 * Math.sin(logoSpin * Math.PI * 2);
+        const rotZ = -8 + 8 * logoSpin;
+        logoCoreRef.current.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg)`;
+      }
+
+      if (logoGlowRef.current) {
+        const glowIn = segment(s, 0.3, 2.1);
+        const glowOut = segment(s, 3.55, 4.55);
+        logoGlowRef.current.style.opacity = (glowIn * (1 - glowOut) * 0.92).toFixed(3);
+        logoGlowRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${(0.72 + 0.55 * logoSpin + logoMorph * 0.7).toFixed(3)})`;
+      }
+
+      if (orbitRingRef.current) {
+        orbitRingRef.current.style.opacity = (segment(s, 0.45, 1.35) * (1 - segment(s, 3.05, 3.65))).toFixed(3);
+        orbitRingRef.current.style.transform = `translate3d(-50%, -50%, 0) rotateX(68deg) scale(${(0.6 + 0.55 * (1 - orbitLinear * 0.6)).toFixed(3)})`;
+      }
+
+      if (scene2HeadlineRef.current) {
+        const s2In = segment(s, 0.9, 1.65);
+        const s2Out = segment(s, 2.95, 3.65);
+        scene2HeadlineRef.current.style.opacity = (s2In * (1 - s2Out)).toFixed(3);
+        scene2HeadlineRef.current.style.transform = `translate3d(0, ${(24 * (1 - s2In) - 22 * s2Out).toFixed(1)}px, 0)`;
+      }
+
+      // ==================== SCENE 3: BUILDING (3.3 – 5.8s) ====================
+      const burstIn = segment(s, 3.3, 3.9);
+      const burstOut = segment(s, 3.95, 4.85);
+      if (burstGlowRef.current) {
+        burstGlowRef.current.style.opacity = (burstIn * (1 - burstOut) * 0.95).toFixed(3);
+        burstGlowRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${lerp(0.15, 2.35, segment(s, 3.3, 4.85)).toFixed(3)})`;
+      }
+
+      if (burstRingRef.current) {
+        const ringT = clamp((s - 3.32) / 1.45);
+        burstRingRef.current.style.opacity = (Math.sin(ringT * Math.PI) * 0.72).toFixed(3);
+        burstRingRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${lerp(0.25, 2.5, easeInOutCubic(ringT)).toFixed(3)})`;
+      }
+
+      if (lightSurfaceRef.current) {
+        lightSurfaceRef.current.style.opacity = segment(s, 3.35, 4.25).toFixed(3);
+      }
+
+      if (scene3HeadlineRef.current) {
+        const s3In = segment(s, 3.7, 4.35);
+        const s3Out = segment(s, 5.25, 5.75);
+        scene3HeadlineRef.current.style.opacity = (s3In * (1 - s3Out)).toFixed(3);
+        scene3HeadlineRef.current.style.transform = `translate3d(0, ${(22 * (1 - s3In) - 24 * s3Out).toFixed(1)}px, 0)`;
+      }
+
+      // ==================== SCENE "KOTA ORGANISASI" (6.0s VIDEO 16:9 TANPA ZOOM/PAN) ====================
+      const kt = s - KOTA_START_S; // 0.0 – 6.0
+      const sFinal = s - KOTA_DURATION_S; // Geser final scene tepat +6.0s
+
+      const kIn = segment(kt, 0.0, 0.4);
+      const kOut = segment(kt, 5.4, 6.05);
+      const kVisible = kIn * (1 - kOut);
+
+      if (kotaLayerRef.current) {
+        kotaLayerRef.current.style.opacity = kVisible.toFixed(3);
+        kotaLayerRef.current.style.visibility = kVisible > 0.005 ? "visible" : "hidden";
+      }
+
+      // Mulai video tepat sebelum scene masuk & jeda segera ketika di luar scene/layar
+      const shouldPlayVideo =
+        phaseRef.current === "playing" && s >= KOTA_START_S - 0.5 && s < KOTA_START_S + KOTA_DURATION_S + 0.15;
+      const vid = kotaVideoRef.current;
+      if (vid) {
+        if (shouldPlayVideo && !videoPlayingRef.current) {
+          videoPlayingRef.current = true;
+          vid.play().catch(() => {});
+        } else if (!shouldPlayVideo && (videoPlayingRef.current || !vid.paused)) {
+          videoPlayingRef.current = false;
+          vid.pause();
+        }
+      }
+
+      // Tanpa zoom/pan pada video — tetap tajam 1:1 di dalam kotak 16:9.
+      // Hanya menyusut lembut pada END (5.25–6.0s).
+      const shrinkToPhone = segment(kt, 5.25, 5.95);
+      if (kotaVideoWrapRef.current) {
+        kotaVideoWrapRef.current.style.opacity = (1 - shrinkToPhone * 0.92).toFixed(3);
+        kotaVideoWrapRef.current.style.transform =
+          shrinkToPhone > 0.001 ? `scale(${lerp(1, 0.24, shrinkToPhone).toFixed(3)})` : "none";
+      }
+
+      // 0.0 – 0.85s OPENING: "Setiap organisasi punya cerita."
+      if (kotaOpeningTextRef.current) {
+        const oIn = segment(kt, 0.06, 0.32);
+        const oOut = segment(kt, 0.68, 0.92);
+        kotaOpeningTextRef.current.style.opacity = (oIn * (1 - oOut)).toFixed(3);
+        kotaOpeningTextRef.current.style.transform = `translate3d(0, ${(14 * (1 - oIn) - 12 * oOut).toFixed(1)}px, 0)`;
+      }
+
+      // 0.85 – 3.55s: 4 pop-up lucu muncul berurutan & tetap tampil bersama,
+      // lalu memudar hilang di 3.55 – 3.88s sebelum teks atas Reveal muncul!
+      const popExit = segment(kt, 3.55, 3.88);
+      ISLAND_AREAS.forEach((area, idx) => {
+        const popStart = 0.85 + idx * 0.43;
+        const popRaw = clamp((kt - popStart) / 0.4);
+        const popScale = popRaw > 0 ? Math.max(0, easeOutBack(popRaw)) : 0;
+        const popOp = clamp(popRaw * 2.4) * (1 - popExit);
+
+        // Soft glow ikut menyala lalu memudar bersama bubble
+        const glowEl = kotaGlowRefs.current[idx];
+        if (glowEl) {
+          glowEl.style.opacity = (clamp(popRaw * 1.6) * (1 - popExit)).toFixed(3);
+        }
+
+        const tiltDeg = idx % 2 === 0 ? -2.2 : 2.2;
+        const tilt = lerp(tiltDeg * 2.2, 0, clamp(popRaw));
+
+        const deskEl = kotaLabelDesktopRefs.current[idx];
+        if (deskEl) {
+          deskEl.style.opacity = popOp.toFixed(3);
+          deskEl.style.transform = `translate(-50%, -100%) scale(${popScale.toFixed(3)}) rotate(${tilt.toFixed(1)}deg)`;
+        }
+
+        const mobEl = kotaLabelMobileRefs.current[idx];
+        if (mobEl) {
+          mobEl.style.opacity = popOp.toFixed(3);
+          const originY = area.mobilePlacement === "below" ? "0%" : "-100%";
+          mobEl.style.transform = `translate(-50%, ${originY}) scale(${popScale.toFixed(3)}) rotate(${(tilt * 0.6).toFixed(1)}deg)`;
+        }
+      });
+
+      // 3.78 – 5.38s REVEAL di ATAS (setelah nama-nama organisasi hilang agar tidak bertumpuk)
+      if (kotaRevealTextRef.current) {
+        const rIn = segment(kt, 3.78, 4.12);
+        const rOut = segment(kt, 5.15, 5.45);
+        kotaRevealTextRef.current.style.opacity = (rIn * (1 - rOut)).toFixed(3);
+        kotaRevealTextRef.current.style.transform = `translate3d(0, ${(14 * (1 - rIn) - 10 * rOut).toFixed(1)}px, 0)`;
+      }
+
+      // 5.25 – 6.0s END: cahaya berkumpul di tengah saat pulau menyusut jadi HP
+      if (kotaCoreGlowRef.current) {
+        const coreT = segment(kt, 5.25, 5.95);
+        kotaCoreGlowRef.current.style.opacity = (Math.sin(coreT * Math.PI) * 0.96).toFixed(3);
+        kotaCoreGlowRef.current.style.transform = `translate(-50%, -50%) scale(${lerp(0.3, 2.4, coreT).toFixed(3)})`;
+      }
+
+      // ==================== PERANGKAT: SCENE 3 → LARUT KE PULAU → KEMBALI JADI HP → FINAL SCENE ====================
+      const phoneIn = segment(s, 3.55, 4.35);
+      const phoneDissolve = segment(kt, 0.0, 0.4);
+      const phoneReturn = segment(kt, 5.45, 6.0);
+      const s4Bg = segment(sFinal, 5.55, 6.45);
+      const s4Laptop = segment(sFinal, 5.75, 6.80);
+      const s4Phone = segment(sFinal, 5.95, 7.00);
+      const s4PhoneSwap = segment(sFinal, 5.85, 6.45);
+
+      if (scene4BgRef.current) {
+        scene4BgRef.current.style.opacity = s4Bg.toFixed(3);
+      }
+      if (scene4PhoneScreenRef.current) {
+        scene4PhoneScreenRef.current.style.opacity = s4PhoneSwap.toFixed(3);
+      }
+
+      // Kanvas seragam 1344×756 untuk Scene 4 desktop agar proporsi identik di 1366×768 & 1920×890 tanpa terpotong
+      const canvasScale = Math.min(width / 1344, height / 756);
+      if (ctaCanvasRef.current) {
+        if (isDesktop) {
+          ctaCanvasRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${canvasScale.toFixed(4)})`;
+        } else {
+          ctaCanvasRef.current.style.transform = "";
+        }
+      }
+
+      const laptopTargetScale = (500 / 540) * canvasScale;
+      const laptopTargetX = (0.635 - 0.5) * 1344 * canvasScale;
+      const laptopTargetY = (0.53 - 0.5) * 756 * canvasScale;
+
+      if (phoneWrapRef.current) {
+        // Hitung posisi & skala HP Scene 3 dari tinggi headline aktual (tanpa transform) agar selalu punya jarak lega
+        const headlineEl = scene3HeadlineRef.current;
+        const headlineParent = headlineEl?.parentElement;
+        const headlineBottom =
+          headlineEl && headlineParent
+            ? headlineParent.offsetTop + headlineEl.offsetHeight
+            : isMobile
+              ? 152
+              : 168;
+        const gapFromHeadline = isMobile ? 28 : 40;
+        const bottomSafe = isMobile ? 72 : 42;
+        const phoneTopMin = headlineBottom + gapFromHeadline;
+        const availableCenterH = Math.max(200, height - phoneTopMin - bottomSafe);
+        const phoneBaseH = phoneWrapRef.current.offsetHeight || (isMobile ? 435 : 460);
+        const maxCenterScale = isMobile ? 0.80 : isDesktop ? 0.90 : 0.86;
+        const phoneCenterScale = clamp(availableCenterH / phoneBaseH, 0.50, maxCenterScale);
+        const startY = (phoneTopMin + (height - bottomSafe)) / 2 - height / 2;
+
+        const isShortLandscape = !isDesktop && width >= 600 && height < 520;
+
+        // Di desktop, HP Scene 3 bergeser ke kanan lalu memudar keluar digantikan oleh Scene4PhoneSVG (matrix3d)
+        const phoneTargetX = isDesktop
+          ? (0.87 - 0.5) * 1344 * canvasScale
+          : isShortLandscape
+            ? width * 0.29
+            : 0;
+
+        // Di mobile/tablet, ukur tinggi aktual blok teks CTA agar HP selalu pas di bawahnya & tidak terpotong
+        const ctaEl = ctaBoxRef.current;
+        const ctaBottom =
+          !isDesktop && ctaEl
+            ? ctaEl.getBoundingClientRect().top - stageEl.getBoundingClientRect().top + ctaEl.offsetHeight
+            : isMobile
+              ? 365
+              : 380;
+        const s4BottomSafe = isMobile ? 48 : 56;
+        const s4TopMin = Math.min(height - 130, ctaBottom + (isMobile ? 12 : 20));
+        const availableForPhone = Math.max(88, height - s4TopMin - s4BottomSafe);
+        const phoneTargetY = isDesktop
+          ? (0.62 - 0.5) * 756 * canvasScale
+          : isShortLandscape
+            ? 34
+            : (s4TopMin + (height - s4BottomSafe)) / 2 - height / 2;
+
+        const phoneFinalScale = isDesktop
+          ? (190 / 218) * canvasScale
+          : isShortLandscape
+            ? clamp((height - 140) / phoneBaseH, 0.34, 0.52)
+            : clamp(availableForPhone / phoneBaseH, 0.28, isMobile ? 0.66 : 0.76);
+
+        const x = lerp(0, phoneTargetX, s4Phone);
+        const y = lerp(startY, phoneTargetY, s4Phone);
+        const scale =
+          lerp(0.58, phoneCenterScale, phoneIn) *
+          lerp(1, 0.62, phoneDissolve * (1 - phoneReturn)) *
+          lerp(1, phoneFinalScale / phoneCenterScale, s4Phone);
+        const rotY = lerp(16, 0, phoneIn);
+        const rotX = lerp(8, 0, phoneIn);
+
+        const desktopHandoff = isDesktop ? 1 - segment(sFinal, 5.85, 6.30) : 1;
+        const pOpacity = phoneIn * (1 - phoneDissolve * (1 - phoneReturn)) * desktopHandoff;
+        phoneWrapRef.current.style.opacity = pOpacity.toFixed(3);
+        phoneWrapRef.current.style.transform = `translate3d(-50%, -50%, 0) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) perspective(950px) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+      }
+
+      const animatePiece = (el: HTMLDivElement | null, startS: number, endS: number) => {
+        if (!el) return;
+        const t = segment(s, startS, endS);
+        el.style.opacity = t.toFixed(3);
+        el.style.transform = `translate3d(0, ${((1 - t) * 18).toFixed(1)}px, 0) scale(${(0.95 + 0.05 * t).toFixed(3)})`;
+      };
+
+      animatePiece(phoneBrandRef.current, 4.05, 4.5);
+      animatePiece(phonePhotoRef.current, 4.35, 4.82);
+      animatePiece(phoneAgendaRef.current, 4.7, 5.18);
+      animatePiece(phoneMembersRef.current, 5.05, 5.55);
+
+      if (laptopWrapRef.current) {
+        laptopWrapRef.current.style.opacity = s4Laptop.toFixed(3);
+        laptopWrapRef.current.style.transform = `translate3d(${lerp(56, 0, s4Laptop).toFixed(1)}px, ${lerp(18, 0, s4Laptop).toFixed(1)}px, 0)`;
+      }
+      if (s4PhoneWrapRef.current) {
+        s4PhoneWrapRef.current.style.opacity = s4Phone.toFixed(3);
+        s4PhoneWrapRef.current.style.transform = `translate3d(${lerp(42, 0, s4Phone).toFixed(1)}px, ${lerp(24, 0, s4Phone).toFixed(1)}px, 0)`;
+      }
+
+      void laptopTargetScale;
+      void laptopTargetX;
+      void laptopTargetY;
+
+      const animateCta = (el: HTMLElement | null, startS: number, endS: number, dist = 20) => {
+        if (!el) return;
+        const t = segment(sFinal, startS, endS);
+        el.style.opacity = t.toFixed(3);
+        el.style.transform = `translate3d(0, ${((1 - t) * dist).toFixed(1)}px, 0)`;
+      };
+
+      // Urutan masuk Scene 4: laptop → phone → teks baris per baris → underline menggambar diri → tombol terakhir
+      animateCta(ctaBadgeRef.current, 6.30, 6.75, 14);
+      animateCta(ctaLine1Ref.current, 6.50, 6.95, 22);
+      animateCta(ctaLine2Ref.current, 6.68, 7.15, 22);
+      if (ctaUnderlinePathRef.current) {
+        const drawT = segment(sFinal, 6.95, 7.45);
+        ctaUnderlinePathRef.current.style.strokeDashoffset = (UNDERLINE_PATH_LEN * (1 - drawT)).toFixed(2);
+      }
+      animateCta(ctaDescRef.current, 7.05, 7.50, 18);
+      animateCta(ctaButtonsRef.current, 7.35, 7.85, 16);
+
+      if (ctaButtonsRef.current) {
+        ctaButtonsRef.current.style.pointerEvents = sFinal >= 7.35 ? "auto" : "none";
+      }
+
+      if (skipBtnRef.current) {
+        const skipOpacity = 1 - segment(sFinal, 6.8, 7.45);
+        skipBtnRef.current.style.opacity = skipOpacity.toFixed(3);
+        skipBtnRef.current.style.pointerEvents = skipOpacity > 0.15 ? "auto" : "none";
+        skipBtnRef.current.dataset.tone =
+          s >= KOTA_START_S && s < KOTA_START_S + KOTA_DURATION_S - 0.25
+            ? "dark"
+            : s >= 3.85
+              ? "light"
+              : "dark";
+      }
+
+      if (replayBtnRef.current) {
+        const showReplay = s >= TOTAL_DURATION_S - 0.1 && phaseRef.current === "done";
+        replayBtnRef.current.style.opacity = showReplay ? "1" : "0";
+        replayBtnRef.current.style.pointerEvents = showReplay ? "auto" : "none";
+      }
+    },
+    [setNavbarSurface]
+  );
+
+  const finishTimeline = useCallback(() => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
+    if (kotaVideoRef.current) {
+      kotaVideoRef.current.pause();
+    }
+    videoPlayingRef.current = false;
+    phaseRef.current = "done";
+    unlockScroll();
+    applyTime(TOTAL_DURATION_S);
+  }, [applyTime, unlockScroll]);
+
+  const startTimeline = useCallback(() => {
+    if (phaseRef.current !== "idle") return;
+    phaseRef.current = "playing";
+    lockScroll();
+    startTimeRef.current = performance.now();
+
+    const step = (now: number) => {
+      const elapsedS = (now - startTimeRef.current) / 1000;
+      const clampedS = Math.min(TOTAL_DURATION_S, Math.max(0, elapsedS));
+      applyTime(clampedS);
+
+      if (clampedS < TOTAL_DURATION_S) {
+        rafRef.current = requestAnimationFrame(step);
+      } else {
+        finishTimeline();
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(step);
+  }, [applyTime, finishTimeline, lockScroll]);
+
+  const handleReplay = useCallback(() => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
+    if (kotaVideoRef.current) {
+      kotaVideoRef.current.pause();
+      kotaVideoRef.current.currentTime = 0;
+    }
+    videoPlayingRef.current = false;
+    window.scrollTo({ top: 0, behavior: "auto" });
+    phaseRef.current = "idle";
+    applyTime(0);
+    startTimeline();
+  }, [applyTime, startTimeline]);
+
+  // Reset status error saat tema berganti agar video siang/malam dicoba ulang tanpa mengulang timeline hero
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => {
+      setVideoFailed(false);
+      setPosterFailed(false);
+    });
+    if (videoPlayingRef.current && kotaVideoRef.current) {
+      kotaVideoRef.current.play().catch(() => {});
+    }
+    return () => window.cancelAnimationFrame(id);
+  }, [isDark]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const wrapperEl = wrapperRef.current;
+    if (!wrapperEl) return;
+
+    if (reducedMotion) {
+      phaseRef.current = "done";
+      const updateReducedSurface = () => {
+        const rect = wrapperEl.getBoundingClientRect();
+        if (rect.bottom <= 80) {
+          setNavbarSurface(null);
+        } else {
+          setNavbarSurface("light");
+        }
+      };
+      const syncReducedCanvas = () => {
+        const canvasEl = reducedCanvasRef.current;
+        if (!canvasEl) return;
+        const w = wrapperEl.clientWidth;
+        const h = wrapperEl.clientHeight;
+        if (w >= 1024) {
+          const scale = Math.min(w / 1344, h / 756);
+          canvasEl.style.transform = `translate3d(-50%, -50%, 0) scale(${scale.toFixed(4)})`;
+        } else {
+          canvasEl.style.transform = "";
+        }
+      };
+      updateReducedSurface();
+      syncReducedCanvas();
+      window.addEventListener("scroll", updateReducedSurface, { passive: true });
+      window.addEventListener("resize", syncReducedCanvas, { passive: true });
+      return () => {
+        window.removeEventListener("scroll", updateReducedSurface);
+        window.removeEventListener("resize", syncReducedCanvas);
+        setNavbarSurface(null);
+      };
     }
 
-    const currentEl = sectionRef.current;
-    if (!currentEl) return;
+    if (window.scrollY > 40) {
+      finishTimeline();
+    } else {
+      applyTime(0);
+    }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          observer.disconnect();
-          playInteractiveSequence();
-        }
-      },
-      {
-        threshold: 0.15,
-        rootMargin: "0px 0px -40px 0px",
+    const onWheel = (e: WheelEvent) => {
+      if (phaseRef.current === "done") return;
+      if (phaseRef.current === "playing") {
+        e.preventDefault();
+        return;
       }
-    );
+      if (e.deltaY > 0) {
+        e.preventDefault();
+        startTimeline();
+      }
+    };
 
-    observer.observe(currentEl);
+    const onTouchStart = (e: TouchEvent) => {
+      if (phaseRef.current === "done") return;
+      touchStartYRef.current = e.touches[0]?.clientY ?? null;
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (phaseRef.current === "done") return;
+      if (phaseRef.current === "playing") {
+        e.preventDefault();
+        return;
+      }
+      const startY = touchStartYRef.current;
+      const currentY = e.touches[0]?.clientY;
+      if (startY != null && currentY != null && startY - currentY > 18) {
+        touchStartYRef.current = null;
+        e.preventDefault();
+        startTimeline();
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (phaseRef.current === "done") return;
+      if (e.key === "Escape") {
+        finishTimeline();
+        return;
+      }
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON" || tag === "A") return;
+      if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        if (phaseRef.current === "idle") {
+          startTimeline();
+        }
+      }
+    };
+
+    const onHeroSkip = () => {
+      if (phaseRef.current !== "done") {
+        finishTimeline();
+      }
+    };
+
+    const onScrollSyncNavbar = () => {
+      if (phaseRef.current !== "done") return;
+      const rect = wrapperEl.getBoundingClientRect();
+      if (rect.bottom <= 80) {
+        setNavbarSurface(null);
+      } else {
+        setNavbarSurface("light");
+      }
+    };
+
+    const onResize = () => {
+      if (phaseRef.current === "idle") applyTime(0);
+      if (phaseRef.current === "done") applyTime(TOTAL_DURATION_S);
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("orgspace:hero-skip", onHeroSkip);
+    window.addEventListener("scroll", onScrollSyncNavbar, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
-      observer.disconnect();
-      clearAllTimers();
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("orgspace:hero-skip", onHeroSkip);
+      window.removeEventListener("scroll", onScrollSyncNavbar);
+      window.removeEventListener("resize", onResize);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      unlockScroll();
+      setNavbarSurface(null);
     };
-  }, [clearAllTimers, playInteractiveSequence]);
+  }, [applyTime, finishTimeline, reducedMotion, setNavbarSurface, startTimeline, unlockScroll]);
+
+  const handleStageClick = (e: React.MouseEvent<HTMLElement>) => {
+    if (phaseRef.current === "done") return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("a, button")) return;
+    finishTimeline();
+  };
+
+  if (reducedMotion) {
+    return (
+      <section
+        ref={wrapperRef}
+        id="fitur-showcase"
+        aria-label="Hero OrgSpace"
+        className="relative w-full min-h-[100svh] lg:h-[100svh] overflow-hidden text-[#0B1B3A] dark:text-[#F2F6FF] pt-24 pb-12 lg:p-0"
+      >
+        <Scene4Background />
+
+        {/* Versi desktop: kanvas 1344×756 terpusat & diskalakan seragam */}
+        <div
+          ref={reducedCanvasRef}
+          className="hidden lg:block relative lg:absolute lg:left-1/2 lg:top-1/2 z-10 w-[1344px] h-[756px] origin-center"
+        >
+          <span className="absolute z-30 left-[6%] top-[21%] inline-flex items-center gap-1.5 rounded-full border border-[#1677FF]/35 dark:border-[#38E1FF]/40 bg-white/95 dark:bg-[rgba(16,28,51,0.72)] px-4 py-1.5 text-[13px] font-bold tracking-wide text-[#0B5ED7] dark:text-[#38E1FF] shadow-xs dark:shadow-[0_0_20px_-8px_rgba(56,225,255,0.45)] backdrop-blur-md">
+            <SparkleIcon className="h-3.5 w-3.5 text-[#1677FF] dark:text-[#38E1FF]" />
+            Saatnya Mulai Berkreasi
+          </span>
+
+          <h1 className="absolute z-30 left-[6%] top-[28%] w-[41%] font-sans text-[49px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0B1B3A] dark:text-[#F2F6FF]">
+            <span className="block">
+              Ide Website-mu
+              <br />
+              Layak Jadi Nyata.
+            </span>
+            <span className="block mt-1 hero-s4-headline-gradient">
+              Yuk, Wujudkan
+              <br />
+              Bersama{" "}
+              <span className="relative inline-block">
+                OrgSpace!
+                <OrgSpaceUnderline drawn />
+              </span>
+            </span>
+          </h1>
+
+          <p className="absolute z-30 left-[6%] top-[64%] w-[36%] text-[15.5px] leading-[1.52] text-[#52607A] dark:text-[#A9B8D4]">
+            Dengan OrgSpace, kamu bisa membuat website profesional tanpa perlu coding. Pilih desain, atur konten, dan bangun kehadiran online-mu dengan lebih mudah dan cepat.
+          </p>
+
+          <div className="absolute z-30 left-[6%] top-[77%] flex items-center gap-3.5">
+            <a
+              href="/downloads/orgspace.apk"
+              download="orgspace.apk"
+              className="night-btn-glow night-btn-orange inline-flex h-[50px] items-center justify-center gap-2 rounded-full bg-[#FF6A00] px-7 text-[15px] font-extrabold text-[#0B1B3A] shadow-[0_14px_28px_-10px_rgba(255,106,0,0.55)] hover:bg-[#FF7A1A] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1677FF] whitespace-nowrap"
+            >
+              <RocketIcon className="h-4 w-4 shrink-0" />
+              <span>Mulai Gratis</span>
+              <ArrowRightIcon className="h-4 w-4 shrink-0" />
+            </a>
+            <Link
+              href="/docs"
+              className="night-btn-glow night-btn-cyan inline-flex h-[50px] items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0B1B3A]/85 dark:border-[#38E1FF]/45 bg-white dark:bg-[rgba(16,28,51,0.72)] px-7 text-[15px] font-bold text-[#0B1B3A] dark:text-[#F2F6FF] shadow-xs hover:border-[#1677FF] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1677FF] backdrop-blur-md whitespace-nowrap"
+            >
+              <PlayCircleIcon className="h-4 w-4 text-[#0B1B3A] dark:text-[#38E1FF] shrink-0" />
+              <span>Lihat Demo</span>
+            </Link>
+          </div>
+
+          <div className="pointer-events-none absolute inset-0 z-10">
+            <Scene4LaptopSVG />
+          </div>
+
+          <div className="pointer-events-none absolute inset-0 z-20">
+            <Scene4PhoneSVG />
+          </div>
+        </div>
+
+        {/* Versi mobile & tablet: teks di atas, hanya HP di bawah, scrollable */}
+        <div className="lg:hidden relative z-10 mx-auto flex max-w-[520px] flex-col items-center px-5 sm:px-8 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1677FF]/35 dark:border-[#38E1FF]/40 bg-white/95 dark:bg-[rgba(16,28,51,0.72)] px-3.5 py-1.5 text-xs font-bold tracking-wide text-[#0B5ED7] dark:text-[#38E1FF] shadow-xs dark:shadow-[0_0_20px_-8px_rgba(56,225,255,0.45)] backdrop-blur-md">
+            <SparkleIcon className="h-3.5 w-3.5 text-[#1677FF] dark:text-[#38E1FF]" />
+            Saatnya Mulai Berkreasi
+          </span>
+          <h1 className="mt-4 font-sans text-[30px] sm:text-[38px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0B1B3A] dark:text-[#F2F6FF]">
+            <span className="block">Ide Website-mu Layak Jadi Nyata.</span>
+            <span className="block mt-1.5 hero-s4-headline-gradient">
+              Yuk, Wujudkan Bersama{" "}
+              <span className="relative inline-block">
+                OrgSpace!
+                <OrgSpaceUnderline drawn />
+              </span>
+            </span>
+          </h1>
+          <p className="mt-5 text-sm sm:text-base leading-[1.58] text-[#52607A] dark:text-[#A9B8D4]">
+            Dengan OrgSpace, kamu bisa membuat website profesional tanpa perlu coding. Pilih desain, atur konten, dan bangun kehadiran online-mu dengan lebih mudah dan cepat.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/downloads/orgspace.apk"
+              download="orgspace.apk"
+              className="night-btn-glow night-btn-orange inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#FF6A00] px-6 text-sm font-extrabold text-[#0B1B3A] shadow-[0_12px_24px_-10px_rgba(255,106,0,0.55)] hover:bg-[#FF7A1A] transition-colors whitespace-nowrap"
+            >
+              <RocketIcon className="h-4 w-4 shrink-0" />
+              <span>Mulai Gratis</span>
+              <ArrowRightIcon className="h-4 w-4 shrink-0" />
+            </a>
+            <Link
+              href="/docs"
+              className="night-btn-glow night-btn-cyan inline-flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0B1B3A]/85 dark:border-[#38E1FF]/45 bg-white dark:bg-[rgba(16,28,51,0.72)] px-6 text-sm font-bold text-[#0B1B3A] dark:text-[#F2F6FF] shadow-xs hover:border-[#1677FF] transition-colors backdrop-blur-md whitespace-nowrap"
+            >
+              <PlayCircleIcon className="h-4 w-4 text-[#0B1B3A] dark:text-[#38E1FF] shrink-0" />
+              <span>Lihat Demo</span>
+            </Link>
+          </div>
+          <div className="mt-8 w-[190px] sm:w-[216px] aspect-[9/19]">
+            <PhoneMockup variant="final" />
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
-      ref={sectionRef}
+      ref={wrapperRef}
       id="fitur-showcase"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-white via-[#FAFBFD] to-[#F3F7FD] dark:from-[#07152B] dark:via-[#091D3A] dark:to-[#07152B] pt-20 sm:pt-28 lg:pt-32 pb-20 sm:pb-24 lg:pb-32 transition-colors duration-500"
+      aria-label="Cerita utama OrgSpace"
+      onClick={handleStageClick}
+      className="relative w-full h-[100svh] bg-[#07101F] dark:bg-[#050F1D]"
     >
-      {/* Background Glow Halus */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-32 right-1/4 h-96 w-96 rounded-full bg-blue-100/40 dark:bg-blue-600/10 blur-3xl" />
-        <div className="absolute top-1/2 -left-20 h-96 w-96 rounded-full bg-sky-100/30 dark:bg-cyan-600/10 blur-3xl" />
-      </div>
+      <div
+        ref={stageRef}
+        className="relative h-[100svh] w-full overflow-hidden bg-[#07101F] dark:bg-[#050F1D] text-white"
+        style={{ perspective: "1200px" }}
+      >
+        {/* LATAR SCENE 1 & 2 */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(58% 52% at 50% 48%, rgba(22, 119, 255, 0.25) 0%, rgba(7, 16, 31, 0) 70%), radial-gradient(40% 35% at 14% 18%, rgba(140, 194, 255, 0.14) 0%, transparent 72%), radial-gradient(36% 32% at 86% 80%, rgba(255, 106, 0, 0.10) 0%, transparent 72%)",
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 88% 82% at 50% 50%, transparent 45%, rgba(3, 8, 18, 0.70) 100%)",
+            }}
+          />
+        </div>
 
-      <div ref={containerRef} className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
-          
-          {/* =====================================================================
-              KOLOM KIRI: TEKS PENJELASAN, KEUNGGULAN & CTA
-              (Muncul SATU PERSATU dengan jeda teratur & perlahan)
-             ===================================================================== */}
-          <div className="lg:col-span-6 xl:col-span-7 text-left">
-            {/* 1. Pill Badge */}
-            <div
-              style={{
-                transitionDelay: isTextVisible ? "100ms" : "0ms",
-              }}
-              className={`inline-flex items-center gap-2 rounded-full border border-[#0084FF]/25 dark:border-cyan/30 bg-[#EBF5FF] dark:bg-cyan/15 px-4 py-1.5 text-xs sm:text-sm font-bold text-[#0070E0] dark:text-cyan shadow-xs transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isTextVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10 pointer-events-none"
-              }`}
-            >
-              <svg className="h-4 w-4 text-[#0084FF] dark:text-cyan" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-              </svg>
-              <span>SAATNYA MULAI BERKREASI</span>
-            </div>
+        {/* LATAR SCENE 3 & 4 */}
+        <div
+          ref={lightSurfaceRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-0 will-change-transform bg-gradient-to-br from-[#F7FAFF] via-[#F0F6FF] to-[#EAF2FF] dark:from-[#050F1D] dark:via-[#07152B] dark:to-[#050F1D]"
+        >
+          <div
+            className="absolute inset-0 dark:opacity-80"
+            style={{
+              background:
+                "radial-gradient(54% 48% at 74% 48%, rgba(56, 225, 255, 0.22) 0%, transparent 72%), radial-gradient(40% 38% at 16% 24%, rgba(124, 108, 255, 0.16) 0%, transparent 72%)",
+            }}
+          />
+        </div>
 
-            {/* 2. Headline Utama (Jeda 600ms) */}
-            <h2
-              style={{
-                transitionDelay: isTextVisible ? "600ms" : "0ms",
-              }}
-              className={`mt-4 sm:mt-5 text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-black tracking-tight text-[#0B1E36] dark:text-white leading-[1.14] transition-all duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isTextVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-12 pointer-events-none"
-              }`}
-            >
-              Ide Website-mu Layak Jadi Nyata.<br />
-              <span className="text-[#0084FF] dark:text-cyan">Yuk, Wujudkan Bersama OrgSpace!</span>
-            </h2>
+        {/* LATAR KHUSUS SCENE 4 (MEMUDAR MASUK SAAT FINAL STATE) */}
+        <div
+          ref={scene4BgRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-0 will-change-opacity"
+        >
+          <Scene4Background />
+        </div>
 
-            {/* 3. Deskripsi Pendukung (Jeda 1100ms) */}
-            <p
-              style={{
-                transitionDelay: isTextVisible ? "1100ms" : "0ms",
-              }}
-              className={`mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-[#475569] dark:text-slate-300 leading-relaxed max-w-xl transition-all duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isTextVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-12 pointer-events-none"
-              }`}
-            >
-              Dengan OrgSpace, kamu bisa membuat website profesional tanpa perlu coding. Pilih desain, atur konten, dan bangun kehadiran online-mu dengan lebih mudah dan cepat.
-            </p>
-
-            {/* 4. Tombol Call to Action (Jeda 1600ms) */}
-            <div
-              style={{
-                transitionDelay: isTextVisible ? "1600ms" : "0ms",
-              }}
-              className={`mt-7 sm:mt-8 flex flex-wrap items-center gap-4 transition-all duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isTextVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10 pointer-events-none"
-              }`}
-            >
-              <a
-                href="/downloads/orgspace.apk"
-                download="orgspace.apk"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF5A00] to-[#FF7700] px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base font-bold text-white shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 hover:from-[#FF6A15] hover:to-[#FF8515] transition-all duration-200"
+        {/* 14 OBJEK CLAY (SCENE 1 & 2) */}
+        <div className="pointer-events-none absolute inset-0" style={{ transformStyle: "preserve-3d" }} aria-hidden="true">
+          {SCATTERED_OBJECTS.map((obj, idx) => {
+            const visClass =
+              obj.visibility === "all"
+                ? "block"
+                : obj.visibility === "tablet+"
+                  ? "hidden md:block"
+                  : "hidden lg:block";
+            return (
+              <div
+                key={obj.id}
+                ref={(el) => {
+                  objectRefs.current[idx] = el;
+                }}
+                className={`absolute left-1/2 top-1/2 will-change-transform backface-hidden ${visClass}`}
+                style={{
+                  transformStyle: "preserve-3d",
+                  transform: "translate3d(-50%, -50%, 0)",
+                  zIndex: 10 + Math.round((obj.depthZ + 40) / 10),
+                }}
               >
-                <span>Mulai Gratis</span>
-                <span className="text-lg">→</span>
-              </a>
-
-              <Link
-                href="/docs"
-                className="inline-flex items-center justify-center rounded-xl border-2 border-[#0B1E36] dark:border-slate-600 bg-white dark:bg-slate-800 px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base font-bold text-[#0B1E36] dark:text-white hover:bg-[#F8FAFC] dark:hover:bg-slate-700 hover:border-[#0084FF] dark:hover:border-cyan hover:text-[#0084FF] dark:hover:text-cyan transition-all duration-200"
-              >
-                Lihat Demo
-              </Link>
-            </div>
-
-            {/* 5. Tiga Poin Keunggulan Utama (Muncul satu persatu dengan palet warna selaras) */}
-            <div className="mt-10 pt-7 border-t border-slate-200/80 dark:border-[#1E3E6B] grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
-              {BOTTOM_FEATURES.map((item, index) => (
-                <div
-                  key={item.title}
-                  style={{
-                    transitionDelay: isTextVisible ? `${2100 + index * 450}ms` : "0ms",
-                  }}
-                  className={`group flex flex-col p-3.5 sm:p-4 rounded-2xl bg-white/70 dark:bg-[#0C2E5B]/80 hover:bg-white dark:hover:bg-[#0C2E5B] border border-slate-200/70 dark:border-[#1E3E6B] ${item.cardBorderHover} shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 ${
-                    isTextVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8 pointer-events-none"
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <div className={`flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border transition-all duration-300 ${item.iconContainerStyle}`}>
-                      {item.icon}
-                    </div>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${item.tagStyle}`}>
-                      {item.tag}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-xs sm:text-sm font-bold text-[#0B1E36] dark:text-white group-hover:text-[#0084FF] dark:group-hover:text-cyan transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-[11px] sm:text-xs text-[#475569] dark:text-slate-300 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
+                <div className="hero-obj-drop" style={{ animationDelay: `${obj.dropDelayMs}ms` }}>
+                  <div className={obj.floatClass}>{obj.render()}</div>
                 </div>
-              ))}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* HALO & CINCIN ORBIT (SCENE 2) */}
+        <div
+          ref={logoGlowRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[320px] sm:h-[440px] sm:w-[440px] rounded-full opacity-0 will-change-transform"
+          style={{
+            transform: "translate3d(-50%, -50%, 0) scale(0.72)",
+            background:
+              "radial-gradient(circle, rgba(140, 194, 255, 0.48) 0%, rgba(22, 119, 255, 0.30) 38%, rgba(22, 119, 255, 0) 72%)",
+          }}
+        >
+          <div className="hero-orbit-glow h-full w-full rounded-full" />
+        </div>
+
+        <div
+          ref={orbitRingRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[280px] w-[280px] sm:h-[420px] sm:w-[420px] lg:h-[520px] lg:w-[520px] rounded-full border border-[#8CC2FF]/35 opacity-0 will-change-transform"
+          style={{
+            transform: "translate3d(-50%, -50%, 0) rotateX(68deg) scale(1)",
+            boxShadow: "0 0 36px rgba(22, 119, 255, 0.22), inset 0 0 24px rgba(140, 194, 255, 0.14)",
+          }}
+        />
+
+        {/* BLUE LIGHT BURST (SCENE 3) */}
+        <div
+          ref={burstGlowRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-15 h-[420px] w-[420px] sm:h-[540px] sm:w-[540px] rounded-full opacity-0 will-change-transform"
+          style={{
+            transform: "translate3d(-50%, -50%, 0) scale(0.15)",
+            background:
+              "radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(140, 194, 255, 0.78) 26%, rgba(22, 119, 255, 0.45) 50%, rgba(22, 119, 255, 0) 74%)",
+          }}
+        />
+        <div
+          ref={burstRingRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-15 h-[280px] w-[280px] sm:h-[380px] sm:w-[380px] rounded-full border-2 border-[#8CC2FF]/80 opacity-0 will-change-transform"
+          style={{ transform: "translate3d(-50%, -50%, 0) scale(0.25)" }}
+        />
+
+        {/* LOGO ORGSPACE 3D (SCENE 2 → MORPH SCENE 3) */}
+        <div
+          ref={logoWrapRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-30 opacity-0 will-change-transform"
+          style={{ perspective: "900px", transform: "translate3d(-50%, -50%, 0) scale(0.4)" }}
+        >
+          <div
+            ref={logoCoreRef}
+            className="relative flex h-28 w-28 sm:h-36 sm:w-36 lg:h-40 lg:w-40 items-center justify-center rounded-[32px] border border-[#8CC2FF]/45 bg-gradient-to-br from-[#1B3A6B]/95 via-[#0E2244]/95 to-[#07101F]/95 shadow-[0_28px_60px_-14px_rgba(22,119,255,0.55),inset_2px_3px_10px_rgba(255,255,255,0.28)]"
+            style={{ transformStyle: "preserve-3d" }}
+          >
+            <Image
+              src="/images/orgspace-emblem.png"
+              alt=""
+              width={90}
+              height={96}
+              className="h-16 w-auto sm:h-20 lg:h-24 object-contain select-none drop-shadow-[0_12px_24px_rgba(22,119,255,0.45)]"
+              priority
+            />
+          </div>
+        </div>
+
+        {/* HEADLINES SCENE 1, 2, 3 */}
+        <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 sm:px-10">
+          <div ref={scene1HeadlineRef} className="max-w-[780px] text-center will-change-transform">
+            <h1 className="font-sans text-[34px] sm:text-[40px] lg:text-[56px] xl:text-[64px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white drop-shadow-[0_10px_30px_rgba(3,8,18,0.65)]">
+              Info organisasimu masih tercecer di mana-mana?
+            </h1>
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 top-[20%] sm:top-[18%] lg:top-[16%] z-20 flex justify-center px-6">
+          <div ref={scene2HeadlineRef} className="max-w-[680px] text-center opacity-0 will-change-transform">
+            <p className="font-sans text-[34px] sm:text-[40px] lg:text-[56px] xl:text-[64px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
+              Satukan semuanya.
+            </p>
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 top-[92px] sm:top-[104px] lg:top-[108px] z-20 flex justify-center px-6">
+          <div ref={scene3HeadlineRef} className="max-w-[980px] text-center opacity-0 will-change-transform">
+            <p className="font-sans text-[26px] sm:text-[34px] lg:text-[42px] xl:text-[48px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0B1B3A] dark:text-[#F2F6FF]">
+              Satu website untuk semua ceritanya.
+            </p>
+          </div>
+        </div>
+
+        {/* ==================== SCENE "KOTA ORGANISASI" (10.0s VIDEO 16:9 TAJAM, TANPA ZOOM/PAN) ==================== */}
+        <div
+          ref={kotaLayerRef}
+          aria-hidden="true"
+          className="hero-kota-bg pointer-events-none absolute inset-0 z-22 flex flex-col items-center justify-center overflow-hidden opacity-0 p-0 md:pt-[152px] md:pb-[56px] md:px-6"
+          style={{ visibility: "hidden" }}
+        >
+          {/* Teks Opening (0.0 – 1.2s) di atas kotak 16:9, aman dari navbar */}
+          <div className="pointer-events-none absolute inset-x-0 top-[76px] sm:top-[88px] md:top-[92px] z-30 flex justify-center px-5">
+            <div ref={kotaOpeningTextRef} className="max-w-[760px] text-center opacity-0 will-change-transform">
+              <p className="font-sans text-[22px] sm:text-[30px] lg:text-[36px] font-extrabold leading-[1.1] tracking-[-0.03em] text-white drop-shadow-[0_4px_18px_rgba(3,12,32,0.75)]">
+                Setiap organisasi punya cerita.
+              </p>
             </div>
           </div>
 
-          {/* =====================================================================
-              KOLOM KANAN: MOCKUP SMARTPHONE BERISI RANGKAIAN ALUR INTERAKTIF
-              (Layar Bersih Bebas Tumpang Tindih + Filter Video Tanpa Keyboard Mengetik)
-             ===================================================================== */}
-          <div ref={rightColRef} className="lg:col-span-6 xl:col-span-5 flex flex-col items-center relative perspective-[1400px]">
-            
-            {/* Bayangan Lantai Halus di Bawah HP */}
-            <div
-              style={{
-                transform:
-                  stage === "center"
-                    ? `translateX(${centerOffset}px) scale(0.95)`
-                    : stage === "right"
-                    ? "translateX(0px) scale(1)"
-                    : `translateX(${centerOffset}px) scale(0.4)`,
-                transition:
-                  stage === "center"
-                    ? "transform 3.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.5s ease"
-                    : stage === "right"
-                    ? "transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s ease"
-                    : "none",
-              }}
-              className={`absolute -bottom-6 w-52 sm:w-68 h-7 bg-black/25 blur-xl rounded-full ${
-                stage !== "idle" ? "opacity-100" : "opacity-0"
-              }`}
-            />
+          {/* Teks Reveal tetap di ATAS (muncul setelah 4 bubble nama menghilang, sehingga tidak pernah menimpa!) */}
+          <div className="pointer-events-none absolute inset-x-0 top-[76px] sm:top-[88px] md:top-[92px] z-30 flex justify-center px-5">
+            <div ref={kotaRevealTextRef} className="max-w-[780px] text-center opacity-0 will-change-transform">
+              <p className="font-sans text-[20px] sm:text-[28px] lg:text-[34px] font-extrabold leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_4px_18px_rgba(3,12,32,0.75)]">
+                Apa pun organisasimu, ada ruangnya di sini.
+              </p>
+            </div>
+          </div>
 
-            {/* Badan Mockup Smartphone 3D (Rasio Presisi 9:20 sesuai Video Layar Android) */}
-            <div
-              style={{
-                transform:
-                  stage === "idle"
-                    ? `translateX(${centerOffset}px) translateY(220px) perspective(1400px) rotateY(-360deg) scale(0.8)`
-                    : stage === "center"
-                    ? `translateX(${centerOffset}px) translateY(0px) perspective(1400px) rotateY(0deg) scale(1.02)`
-                    : "translateX(0px) translateY(0px) perspective(1400px) rotateY(0deg) scale(1)",
-                transition:
-                  stage === "center"
-                    ? "transform 3.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.4s ease-out"
-                    : stage === "right"
-                    ? "transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s ease"
-                    : "none",
-              }}
-              className={`relative w-[255px] sm:w-[275px] md:w-[290px] aspect-[9/20] rounded-[42px] border-[8px] sm:border-[9px] border-[#1E293B] bg-[#07111F] shadow-2xl shadow-blue-950/40 ring-1 ring-slate-700/60 overflow-hidden select-none ${
-                stage !== "idle" ? "opacity-100 filter-none" : "opacity-0 blur-xs"
-              } ${stage === "right" ? "hover:-translate-y-1 transition-transform" : ""}`}
-            >
-              {/* Tombol Fisik Smartphone di Samping Luar */}
-              <div className="absolute -left-[11px] top-20 w-[3px] h-8 bg-slate-700 rounded-l-sm" />
-              <div className="absolute -left-[11px] top-30 w-[3px] h-8 bg-slate-700 rounded-l-sm" />
-              <div className="absolute -right-[11px] top-24 w-[3px] h-12 bg-slate-700 rounded-r-sm" />
+          {/* Kotak 16:9 terpusat: mobile 110vw (tanpa crop), desktop/tablet tetap seperti semula */}
+          <div
+            ref={kotaVideoWrapRef}
+            className="relative w-[110vw] md:w-full max-md:max-w-none max-md:max-h-none md:max-w-[min(1600px,calc((100svh-210px)*16/9),100%)] md:max-h-[min(900px,calc(100svh-210px))] shrink-0 aspect-[16/9] will-change-transform"
+          >
+            {/* Feathered mask identik di light & dark mode — tidak ada gaya khusus dark mode pada pulau */}
+            <div className="night-island-frame relative h-full w-full overflow-hidden">
+              {!videoFailed ? (
+                <video
+                  key={`kota-vid-${kotaThemeKey}`}
+                  ref={kotaVideoRef}
+                  poster={kotaPosterSrc}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  onError={() => setVideoFailed(true)}
+                  className="h-full w-full object-contain"
+                >
+                  <source src={kotaVideoSrc} type="video/mp4" onError={() => setVideoFailed(true)} />
+                </video>
+              ) : !posterFailed ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={`kota-poster-${kotaThemeKey}`}
+                  src={kotaPosterSrc}
+                  alt="Ilustrasi Kota Organisasi OrgSpace"
+                  onError={() => setPosterFailed(true)}
+                  className="h-full w-full object-contain"
+                />
+              ) : (
+                <div className="h-full w-full bg-[#0A2552]/40" />
+              )}
 
-              {/* Earpiece Ramping di Bezel Atas (Tidak Menutupi Konten/Tab Layar) */}
-              <div className="absolute top-1 left-1/2 -translate-x-1/2 z-50 w-10 h-1 bg-slate-700/80 rounded-full pointer-events-none" />
+              {/* Soft glow per area (tanpa lapisan dim hitam) */}
+              {ISLAND_AREAS.map((area, idx) => (
+                <div
+                  key={`glow-${area.id}`}
+                  ref={(el) => {
+                    kotaGlowRefs.current[idx] = el;
+                  }}
+                  className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
+                  style={{
+                    left: `${area.glowX}%`,
+                    top: `${area.glowY}%`,
+                    width: `${area.glowRadius * 2}%`,
+                    height: `${area.glowRadius * 2.6}%`,
+                    background: `radial-gradient(ellipse at center, ${area.glowColor} 0%, transparent 72%)`,
+                  }}
+                />
+              ))}
+            </div>
 
-              {/* Lapisan Refleksi Kaca Layar (Glossy Specular Sheen) */}
-              <div className="pointer-events-none absolute inset-0 z-40 bg-gradient-to-tr from-transparent via-white/5 to-white/10 rounded-[34px]" />
-
-              {/* ===============================================================
-                  1. LAYAR GAMBAR PERTAMA (CINCIN O BIRU BESAR DENGAN ORBIT KUNING)
-                  Tampil terpusat secara bersih tanpa tumpang tindih
-                 =============================================================== */}
+            {/* Pop-up lucu Desktop/Tablet (>= 768px): TIDAK DIUBAH */}
+            {ISLAND_AREAS.map((area, idx) => (
               <div
-                className={`absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#07111F] p-6 text-center text-white transition-opacity duration-700 ${
-                  screenStep === "splash-ring" ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-                }`}
+                key={`desk-lbl-${area.id}`}
+                ref={(el) => {
+                  kotaLabelDesktopRefs.current[idx] = el;
+                }}
+                className="pointer-events-none hidden md:flex absolute z-30 flex-col items-center gap-1 rounded-[16px] border-2 border-white/95 dark:border-[#38E1FF]/40 bg-white/94 dark:bg-[rgba(16,28,51,0.85)] dark:backdrop-blur-md px-3 py-2 text-center shadow-[0_12px_26px_-8px_rgba(11,27,58,0.26)] dark:shadow-[0_0_24px_-8px_rgba(56,225,255,0.42)] origin-bottom opacity-0 will-change-transform"
+                style={{
+                  left: `${area.labelX}%`,
+                  top: `${area.labelY}%`,
+                  transform: "translate(-50%, -100%) scale(0)",
+                }}
               >
-                {/* Glow Radial Biru di Belakang Cincin */}
-                <div className="absolute h-56 w-56 rounded-full bg-[#3B82F6]/25 blur-3xl animate-pulse" />
-
-                {/* Cincin Biru Besar dengan Titik Kuning Mengorbit */}
-                <div className="relative flex items-center justify-center">
-                  <div className="h-28 w-28 sm:h-32 sm:w-32 rounded-full border-[10px] sm:border-[12px] border-[#3B82F6] shadow-[0_0_40px_rgba(59,130,246,0.5)] flex items-center justify-center relative">
-                    <div className="absolute -top-1.5 -right-1.5 h-6 w-6 sm:h-7 sm:w-7 rounded-full bg-[#FFC531] border-2 border-white/60 shadow-lg shadow-yellow-500/50 animate-pulse" />
-                  </div>
-                </div>
-              </div>
-
-              {/* ===============================================================
-                  2. LAYAR GAMBAR KEDUA (SPLASH ORGSPACE DENGAN LOGO KARTU BIRU)
-                  Posisinya proporsional dan tidak menimpa atas maupun bawah
-                 =============================================================== */}
-              <div
-                className={`absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#07111F] px-6 text-center text-white transition-opacity duration-700 ${
-                  screenStep === "splash-orgspace" ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-                }`}
-              >
-                {/* Aura Cahaya Berpendar Lembut di Belakang Logo */}
-                <div className="absolute h-48 w-48 rounded-full bg-[#0B63F6]/30 blur-3xl animate-pulse" />
-
-                {/* Kartu Logo Utama OrgSpace */}
-                <div className="relative mb-4 flex h-20 w-20 sm:h-22 sm:w-22 items-center justify-center rounded-[24px] bg-[#0B63F6] shadow-2xl shadow-blue-500/40 border border-white/25">
-                  <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-full border-[5px] border-white flex items-center justify-center relative">
-                    <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-[#FFC531] border-2 border-white shadow-xs" />
-                  </div>
-                </div>
-
-                {/* Teks Judul Brand */}
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow-md">
-                  OrgSpace
-                </h2>
-
-                {/* Tagline Aplikasi */}
-                <p className="mt-1 text-xs sm:text-[13px] text-[#9AB0CC] font-normal tracking-wide">
-                  Ruang Kerja &amp; Website Organisasi
+                <p className="inline-flex items-center gap-1.5 font-sans text-[13px] lg:text-[15px] font-extrabold leading-tight tracking-[-0.02em] text-[#0B1B3A] dark:text-[#F2F6FF] whitespace-nowrap">
+                  <span
+                    className="h-2.5 w-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: area.accent }}
+                  />
+                  {area.name}
                 </p>
-
-                {/* Bar Loading Ramping Bersih */}
-                <div className="mt-8 flex flex-col items-center">
-                  <div className="w-24 h-1 bg-[#15243B] rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-[#4C9AFF] transition-all duration-700 ease-out rounded-full"
-                      style={{ width: `${loadingProgress}%` }}
-                    />
-                  </div>
-                  <span className="mt-2.5 text-[11px] text-[#9AB0CC] font-normal tracking-tight">
-                    Menyiapkan ruang kerjamu...
-                  </span>
+                <div className="flex flex-col items-center gap-0.5">
+                  {area.templates.map((tpl) => (
+                    <span
+                      key={tpl}
+                      className="rounded-full bg-[#EDF4FF] dark:bg-[#1677FF]/22 px-2 py-0.5 text-[9px] lg:text-[10px] font-bold text-[#1E3A68] dark:text-[#DCEBFF] whitespace-nowrap"
+                    >
+                      {tpl}
+                    </span>
+                  ))}
                 </div>
+                {/* Ekor kecil pop-up bubble */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-[6px] left-1/2 -translate-x-1/2 h-3 w-3 rotate-45 rounded-[2px] bg-white/94 dark:bg-[rgba(16,28,51,0.92)] border-r-2 border-b-2 border-white/95 dark:border-[#38E1FF]/40"
+                />
               </div>
+            ))}
 
-              {/* ===============================================================
-                  3. LAYAR FORM LOGIN (SIMULASI PENGETIKAN OTOMATIS)
-                  Memiliki jarak aman atas & bawah agar tidak tertutup punch hole
-                 =============================================================== */}
-              <div
-                className={`absolute inset-0 z-20 flex flex-col justify-center bg-[#07111F] pt-10 pb-6 px-6 text-white transition-opacity duration-700 overflow-hidden ${
-                  screenStep === "login" ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-                }`}
-              >
-                {/* Header Atas Bersih */}
-                <div className="flex items-center gap-2 mb-3 text-slate-300">
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="15 18 9 12 15 6" />
-                  </svg>
-                  <span className="text-xs font-bold text-slate-200">Masuk ke OrgSpace</span>
-                </div>
+            {/* Pop-up ringkas Mobile (< 768px): langsung di atas pulau dengan garis penunjuk bertingkat */}
+            {ISLAND_AREAS.map((area, idx) => {
+              const isBelow = area.mobilePlacement === "below";
+              return (
+                <div
+                  key={`mob-lbl-${area.id}`}
+                  ref={(el) => {
+                    kotaLabelMobileRefs.current[idx] = el;
+                  }}
+                  className={`pointer-events-none flex md:hidden absolute z-30 flex-col items-center opacity-0 will-change-transform ${
+                    isBelow ? "origin-top" : "origin-bottom"
+                  }`}
+                  style={{
+                    left: `${area.mobileX}%`,
+                    top: `${area.mobileY}%`,
+                    transform: isBelow ? "translate(-50%, 0%) scale(0)" : "translate(-50%, -100%) scale(0)",
+                  }}
+                >
+                  {isBelow && (
+                    <div className="flex flex-col items-center" aria-hidden="true">
+                      <span
+                        className="h-2 w-2 rounded-full border border-white dark:border-[#050F1D] shadow-xs"
+                        style={{ backgroundColor: area.accent }}
+                      />
+                      <span
+                        className="w-[1.5px] rounded-full opacity-90"
+                        style={{ height: `${area.mobileStemPx}px`, backgroundColor: area.accent }}
+                      />
+                    </div>
+                  )}
 
-                {/* Judul & Subjudul Form */}
-                <div className="text-left mb-2.5">
-                  <h3 className="text-base sm:text-lg font-black tracking-tight text-white">
-                    Masuk
-                  </h3>
-                  <p className="text-[10px] text-[#9AB0CC] mt-0.5 leading-snug">
-                    Masuk untuk mengelola ruang kerja &amp; websitemu.
-                  </p>
-                </div>
-
-                {/* Tombol Masuk dengan Google */}
-                <div className="w-full py-1.5 px-3 rounded-xl bg-[#0E1B2E] border border-[#22344F] flex items-center justify-center gap-2 shadow-xs cursor-pointer">
-                  <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
-                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-                  </svg>
-                  <span className="text-[11px] font-semibold text-slate-200">
-                    Lanjutkan dengan Google
-                  </span>
-                </div>
-
-                {/* Garis Pembatas */}
-                <div className="flex items-center gap-2 my-2 text-[9px] text-[#9AB0CC]">
-                  <div className="h-px flex-1 bg-[#22344F]" />
-                  <span className="uppercase tracking-wider">atau</span>
-                  <div className="h-px flex-1 bg-[#22344F]" />
-                </div>
-
-                {/* Field Email */}
-                <div className="text-left mb-2">
-                  <label className="text-[10px] font-semibold text-[#9AB0CC] mb-0.5 block">
-                    Email
-                  </label>
-                  <div
-                    className={`w-full h-8 px-3 rounded-xl bg-[#0E1B2E] border flex items-center text-xs text-white transition-colors ${
-                      activeField === "email"
-                        ? "border-[#4C9AFF] ring-1 ring-[#4C9AFF]/40"
-                        : "border-[#22344F]"
-                    }`}
-                  >
-                    {loginEmail ? (
-                      <span className="font-mono text-[11px] text-white">
-                        {loginEmail}
-                      </span>
-                    ) : (
-                      <span className="text-slate-500 text-[11px]">nama@email.com</span>
-                    )}
-                    {activeField === "email" && (
-                      <span className="inline-block w-0.5 h-3.5 bg-[#4C9AFF] ml-0.5 animate-pulse" />
-                    )}
-                  </div>
-                </div>
-
-                {/* Field Kata Sandi */}
-                <div className="text-left mb-3">
-                  <label className="text-[10px] font-semibold text-[#9AB0CC] mb-0.5 block">
-                    Kata Sandi
-                  </label>
-                  <div
-                    className={`w-full h-8 px-3 rounded-xl bg-[#0E1B2E] border flex items-center justify-between text-xs text-white transition-colors ${
-                      activeField === "password"
-                        ? "border-[#4C9AFF] ring-1 ring-[#4C9AFF]/40"
-                        : "border-[#22344F]"
-                    }`}
-                  >
-                    <div className="flex items-center">
-                      {loginPassword ? (
-                        <span className="font-mono text-sm tracking-widest text-white">
-                          {loginPassword}
+                  <div className="w-max max-w-[106px] min-[360px]:max-w-[112px] flex flex-col items-center gap-0.5 rounded-[12px] border border-white/95 dark:border-[#38E1FF]/45 bg-white/94 dark:bg-[rgba(16,28,51,0.88)] dark:backdrop-blur-md px-2 py-1.5 text-center shadow-[0_8px_18px_-6px_rgba(11,27,58,0.28)] dark:shadow-[0_0_18px_-6px_rgba(56,225,255,0.44)]">
+                    <p className="inline-flex items-center justify-center gap-1 font-sans text-[12px] font-bold leading-tight text-[#0B1B3A] dark:text-[#F2F6FF] whitespace-nowrap">
+                      <span
+                        className="h-2 w-2 rounded-full shrink-0"
+                        style={{ backgroundColor: area.accent }}
+                      />
+                      {area.name}
+                    </p>
+                    <div className="flex flex-col items-center gap-0.5">
+                      {area.templates.map((tpl) => (
+                        <span
+                          key={tpl}
+                          className="text-[9.5px] min-[360px]:text-[10px] font-semibold leading-[1.12] min-[360px]:leading-[1.15] text-[#1E3A68] dark:text-[#DCEBFF]"
+                        >
+                          {tpl}
                         </span>
-                      ) : (
-                        <span className="text-slate-500 text-[11px]">••••••••</span>
-                      )}
-                      {activeField === "password" && (
-                        <span className="inline-block w-0.5 h-3.5 bg-[#4C9AFF] ml-0.5 animate-pulse" />
-                      )}
+                      ))}
                     </div>
-                    <svg className="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
                   </div>
-                </div>
 
-                {/* Tombol Aksi Masuk */}
-                <div>
-                  {loginStatus === "submitting" ? (
-                    <div className="w-full h-8.5 rounded-xl bg-[#0B63F6] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-blue-500/30 scale-98 transition-all">
-                      <svg className="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                      </svg>
-                      <span>Memverifikasi...</span>
-                    </div>
-                  ) : loginStatus === "success" ? (
-                    <div className="w-full h-8.5 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/30 transition-all">
-                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                      <span>Berhasil Masuk ✓</span>
-                    </div>
-                  ) : (
-                    <div className="w-full h-8.5 rounded-xl bg-[#0B63F6] text-white text-xs font-bold flex items-center justify-center shadow-md shadow-blue-500/20">
-                      <span>Masuk</span>
+                  {!isBelow && (
+                    <div className="flex flex-col items-center" aria-hidden="true">
+                      <span
+                        className={`w-[1.5px] rounded-full opacity-90 ${
+                          area.id === "kampus"
+                            ? "h-[78px] min-[360px]:h-[88px]"
+                            : area.id === "sekolah"
+                              ? "h-[16px] min-[360px]:h-[26px]"
+                              : "h-[10px] min-[360px]:h-[22px]"
+                        }`}
+                        style={{ backgroundColor: area.accent }}
+                      />
+                      <span
+                        className="h-2 w-2 rounded-full border border-white dark:border-[#050F1D] shadow-xs"
+                        style={{ backgroundColor: area.accent }}
+                      />
                     </div>
                   )}
                 </div>
-              </div>
+              );
+            })}
+          </div>
 
-              {/* ===============================================================
-                  4. LAYAR UTAMA: VIDEO DEMO REKAMAN APLIKASI
-                  Layar murni video 100% bersih tanpa tombol tumpang tindih di dalam
-                 =============================================================== */}
-              <div
-                className={`relative z-10 w-full h-full overflow-hidden bg-black flex items-center justify-center transition-opacity duration-700 ${
-                  screenStep === "video" ? "opacity-100" : "opacity-0 pointer-events-none"
-                }`}
-              >
-                <video
-                  ref={videoRef}
-                  src="/videos/rakit-app-demo.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                  onTimeUpdate={handleTimeUpdate}
-                  className="w-full h-full object-fill object-center"
-                />
-              </div>
+          {/* Cahaya berkumpul di tengah (END 9.0–10.0s) */}
+          <div
+            ref={kotaCoreGlowRef}
+            className="pointer-events-none absolute left-1/2 top-1/2 z-25 h-40 w-40 rounded-full opacity-0 blur-xl will-change-transform"
+            style={{
+              background:
+                "radial-gradient(circle, #FFFFFF 0%, #8CC2FF 38%, rgba(22,119,255,0.35) 62%, transparent 80%)",
+            }}
+          />
+        </div>
+
+        {/* HP CSS (SCENE 3 & MOBILE/TABLET FINAL SCENE) */}
+        <div
+          ref={phoneWrapRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-25 w-[206px] sm:w-[228px] lg:w-[208px] xl:w-[218px] aspect-[9/19] opacity-0 will-change-transform"
+          style={{ transform: "translate3d(-50%, -50%, 0) perspective(950px) scale(0.58)", transformStyle: "preserve-3d" }}
+        >
+          <PhoneMockup
+            brandRef={phoneBrandRef}
+            photoRef={phonePhotoRef}
+            agendaRef={phoneAgendaRef}
+            membersRef={phoneMembersRef}
+            finalScreenRef={scene4PhoneScreenRef}
+          />
+        </div>
+
+        {/* KONTEN CTA & PERANGKAT SVG MATRIX3D FINAL SCENE (desktop: kanvas 1344×756 diskalakan seragam) */}
+        <div
+          data-s4-cta-layer
+          className="pointer-events-none absolute inset-0 z-30 flex items-start lg:block justify-center pt-[76px] sm:pt-[96px] lg:pt-0 [@media(max-height:520px)_and_(min-width:600px)_and_(max-width:1023px)]:items-center [@media(max-height:520px)_and_(min-width:600px)_and_(max-width:1023px)]:pt-[78px] [@media(max-height:520px)_and_(min-width:600px)_and_(max-width:1023px)]:pb-[10px]"
+        >
+          <div
+            ref={ctaCanvasRef}
+            className="w-full lg:absolute lg:left-1/2 lg:top-1/2 lg:w-[1344px] lg:h-[756px] lg:origin-center"
+          >
+            {/* Laptop & HP SVG + layar matrix3d presisi (hanya desktop, di belakang teks kiri) */}
+            <div
+              ref={laptopWrapRef}
+              aria-hidden="true"
+              className="pointer-events-none hidden lg:block absolute inset-0 z-10 opacity-0 will-change-transform"
+            >
+              <Scene4LaptopSVG />
+            </div>
+            <div
+              ref={s4PhoneWrapRef}
+              aria-hidden="true"
+              className="pointer-events-none hidden lg:block absolute inset-0 z-20 opacity-0 will-change-transform"
+            >
+              <Scene4PhoneSVG />
             </div>
 
-            {/* ===================================================================
-                KONTROL DI LUAR HP: BEBAS TUMPANG TINDIH
-                (Tab Pilihan Menu Penting & Putar Ulang)
-               =================================================================== */}
-            <div className="mt-4 flex flex-col items-center gap-2.5 w-full max-w-sm px-2">
-              
-              {/* Pilihan Segmen Fitur Penting & Tombol Putar Ulang di samping Website Live */}
-              {stage === "right" && screenStep === "video" && (
-                <div className="flex flex-wrap items-center justify-center gap-1.5">
-                  {HIGHLIGHT_SEGMENTS.map((seg, idx) => (
-                    <button
-                      key={seg.id}
-                      type="button"
-                      onClick={() => jumpToSegment(idx)}
-                      className={`px-3 py-1 rounded-full text-xs font-bold transition-all shadow-xs cursor-pointer ${
-                        activeSegmentIndex === idx
-                          ? "bg-[#0084FF] text-white shadow-md shadow-blue-500/30 ring-2 ring-blue-300"
-                          : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 hover:text-[#0B1E36]"
-                      }`}
-                    >
-                      {seg.label}
-                    </button>
-                  ))}
+            <div
+              ref={ctaBoxRef}
+              className="relative z-30 mx-auto lg:mx-0 max-w-[500px] lg:max-w-none px-5 sm:px-8 lg:px-0 text-center lg:text-left lg:contents [@media(max-height:520px)_and_(min-width:600px)_and_(max-width:1023px)]:mx-0 [@media(max-height:520px)_and_(min-width:600px)_and_(max-width:1023px)]:ml-[4%] [@media(max-height:520px)_and_(min-width:600px)_and_(max-width:1023px)]:max-w-[54%] [@media(max-height:520px)_and_(min-width:600px)_and_(max-width:1023px)]:text-left"
+            >
+              <div
+                ref={ctaBadgeRef}
+                className="opacity-0 will-change-transform lg:absolute lg:z-30 lg:left-[6%] lg:top-[21%]"
+              >
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1677FF]/35 dark:border-[#38E1FF]/40 bg-white/95 dark:bg-[rgba(16,28,51,0.72)] px-3.5 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs lg:text-[13px] font-bold tracking-wide text-[#0B5ED7] dark:text-[#38E1FF] shadow-xs dark:shadow-[0_0_20px_-8px_rgba(56,225,255,0.45)] backdrop-blur-md">
+                  <SparkleIcon className="h-3.5 w-3.5 text-[#1677FF] dark:text-[#38E1FF]" />
+                  Saatnya Mulai Berkreasi
+                </span>
+              </div>
 
-                  {/* Tombol Putar Ulang Animasi di samping Website Live */}
-                  <button
-                    type="button"
-                    onClick={playInteractiveSequence}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#0B1E36] transition-all shadow-xs active:scale-95 cursor-pointer"
-                    title="Putar ulang animasi intro & interaksi login"
-                  >
-                    <svg className="w-3.5 h-3.5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                      <path d="M3 3v5h5" />
-                    </svg>
-                    <span>Putar Ulang</span>
-                  </button>
-                </div>
-              )}
+              <h2 className="mt-2.5 sm:mt-4 lg:mt-0 [@media(max-height:520px)_and_(max-width:1023px)]:mt-2 lg:absolute lg:z-30 lg:left-[6%] lg:top-[28%] lg:w-[41%] font-sans text-[24px] min-[360px]:text-[27px] sm:text-[36px] [@media(max-height:520px)_and_(max-width:1023px)]:text-[22px] lg:text-[49px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0B1B3A] dark:text-[#F2F6FF]">
+                <span ref={ctaLine1Ref} className="block opacity-0 will-change-transform">
+                  Ide Website-mu
+                  <br className="hidden lg:inline" />{" "}
+                  Layak Jadi Nyata.
+                </span>
+                <span
+                  ref={ctaLine2Ref}
+                  className="block mt-1.5 lg:mt-1 opacity-0 will-change-transform hero-s4-headline-gradient"
+                >
+                  Yuk, Wujudkan
+                  <br className="hidden lg:inline" />{" "}
+                  Bersama{" "}
+                  <span className="relative inline-block">
+                    OrgSpace!
+                    <OrgSpaceUnderline pathRef={ctaUnderlinePathRef} />
+                  </span>
+                </span>
+              </h2>
+
+              <p
+                ref={ctaDescRef}
+                className="mt-2.5 sm:mt-6 lg:mt-0 [@media(max-height:520px)_and_(max-width:1023px)]:mt-2 lg:absolute lg:z-30 lg:left-[6%] lg:top-[64%] lg:w-[36%] text-[14px] [@media(max-height:520px)_and_(max-width:1023px)]:text-[13px] sm:text-[15px] lg:text-[15.5px] leading-[1.45] sm:leading-[1.5] text-[#52607A] dark:text-[#A9B8D4] opacity-0 will-change-transform"
+              >
+                Dengan OrgSpace, kamu bisa membuat website profesional tanpa perlu coding. Pilih desain, atur konten, dan bangun kehadiran online-mu dengan lebih mudah dan cepat.
+              </p>
+
+              <div
+                ref={ctaButtonsRef}
+                className="mt-3 sm:mt-7 lg:mt-0 [@media(max-height:520px)_and_(max-width:1023px)]:mt-3 lg:absolute lg:z-30 lg:left-[6%] lg:top-[77%] flex flex-nowrap sm:flex-wrap items-center justify-center lg:justify-start [@media(max-height:520px)_and_(min-width:600px)_and_(max-width:1023px)]:justify-start gap-2 sm:gap-3.5 opacity-0 will-change-transform pointer-events-none"
+              >
+                <a
+                  href="/downloads/orgspace.apk"
+                  download="orgspace.apk"
+                  className="night-btn-glow night-btn-orange inline-flex h-11 sm:h-12 lg:h-[50px] items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#FF6A00] px-4 sm:px-6 lg:px-7 text-[13px] sm:text-[15px] font-extrabold text-[#0B1B3A] shadow-[0_14px_28px_-10px_rgba(255,106,0,0.55)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#FF7A1A] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1677FF] whitespace-nowrap"
+                >
+                  <RocketIcon className="h-4 w-4 shrink-0" />
+                  <span>Mulai Gratis</span>
+                  <ArrowRightIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                </a>
+
+                <Link
+                  href="/docs"
+                  className="night-btn-glow night-btn-cyan inline-flex h-11 sm:h-12 lg:h-[50px] items-center justify-center gap-1.5 sm:gap-2 rounded-full border-[1.5px] border-[#0B1B3A]/85 dark:border-[#38E1FF]/45 bg-white dark:bg-[rgba(16,28,51,0.72)] px-4 sm:px-6 lg:px-7 text-[13px] sm:text-[15px] font-bold text-[#0B1B3A] dark:text-[#F2F6FF] shadow-[0_8px_20px_-10px_rgba(11,27,58,0.16)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#1677FF] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1677FF] backdrop-blur-md whitespace-nowrap"
+                >
+                  <PlayCircleIcon className="h-4 w-4 text-[#0B1B3A] dark:text-[#38E1FF] shrink-0" />
+                  <span>Lihat Demo</span>
+                </Link>
+              </div>
             </div>
           </div>
+        </div>
+
+        {/* BOTTOM BAR: HINT SCENE 1 + LEWATI + PUTAR ULANG */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:bottom-8 z-40 flex items-center justify-between sm:justify-center px-4 sm:px-8">
+          <div ref={scrollHintRef} className="will-change-transform">
+            <p className="hero-scroll-cue inline-flex items-center gap-2 rounded-full border border-[#8CC2FF]/25 bg-[#0B1B3A]/60 px-3.5 sm:px-4 py-2 text-[12px] sm:text-sm font-semibold text-[#DCEBFF] backdrop-blur-md whitespace-nowrap">
+              Scroll untuk merapikan ↓
+            </p>
+          </div>
+
+          <button
+            ref={replayBtnRef}
+            type="button"
+            onClick={handleReplay}
+            className="absolute left-4 sm:left-8 inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-full border border-[#1677FF]/25 dark:border-[#8CC2FF]/35 bg-white/82 dark:bg-[#0B1B3A]/82 px-3.5 py-2 text-xs font-bold text-[#0B1B3A] dark:text-white backdrop-blur-md transition-opacity hover:border-[#1677FF] cursor-pointer whitespace-nowrap opacity-0 pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1677FF]"
+          >
+            ↻ Putar ulang
+          </button>
+
+          <button
+            ref={skipBtnRef}
+            type="button"
+            data-tone="dark"
+            onClick={finishTimeline}
+            className="pointer-events-auto absolute right-4 sm:right-8 inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold backdrop-blur-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1677FF] cursor-pointer whitespace-nowrap data-[tone=dark]:border-[#8CC2FF]/35 data-[tone=dark]:bg-[#0B1B3A]/72 data-[tone=dark]:text-white data-[tone=dark]:hover:bg-[#1677FF]/40 data-[tone=light]:border-[#1677FF]/28 data-[tone=light]:bg-white/80 data-[tone=light]:text-[#0B1B3A] data-[tone=light]:hover:bg-white dark:data-[tone=light]:border-[#8CC2FF]/35 dark:data-[tone=light]:bg-[#0B1B3A]/80 dark:data-[tone=light]:text-white"
+          >
+            Lewati
+          </button>
         </div>
       </div>
     </section>

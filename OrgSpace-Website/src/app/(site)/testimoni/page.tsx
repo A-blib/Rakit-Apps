@@ -32,6 +32,16 @@ export default function TestimoniPage() {
   const [hoverRating, setHoverRating] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
+  // Tutup modal lewat tombol Escape agar ramah keyboard
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsModalOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isModalOpen]);
+
   // Load testimonials from localStorage safely on client
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -118,13 +128,13 @@ export default function TestimoniPage() {
   });
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-[#F8FAFC] via-[#FFFFFF] to-[#F8FAFC] dark:from-[#07152B] dark:via-[#091D3A] dark:to-[#07152B] text-[#0B1E36] dark:text-white py-16 sm:py-24 transition-colors duration-300">
+    <div className="relative min-h-screen overflow-x-clip bg-gradient-to-b from-[#F8FAFC] via-[#FFFFFF] to-[#F8FAFC] dark:from-[#07152B] dark:via-[#091D3A] dark:to-[#07152B] text-[#0B1E36] dark:text-white pt-24 pb-16 sm:pt-28 sm:pb-24 transition-colors duration-300">
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Back Link to Landing */}
         <div className="mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#64748B] dark:text-slate-400 hover:text-[#0099FF] dark:hover:text-[#00C9F2] transition-colors"
+            className="inline-flex min-h-[44px] md:min-h-0 items-center gap-2 text-sm md:text-sm font-bold text-[#64748B] dark:text-slate-400 hover:text-[#0099FF] dark:hover:text-[#00C9F2] transition-colors"
           >
             <svg className="size-4" viewBox="0 0 20 20" fill="currentColor">
               <path
@@ -159,7 +169,7 @@ export default function TestimoniPage() {
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#0099FF] px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-blue-500/25 hover:bg-[#0084FF] hover:shadow-lg hover:shadow-blue-500/35 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-[#0099FF] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-500/25 hover:bg-[#0084FF] hover:shadow-lg hover:shadow-blue-500/35 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
             >
               <svg className="size-4 shrink-0" viewBox="0 0 20 20" fill="currentColor">
                 <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
@@ -180,7 +190,7 @@ export default function TestimoniPage() {
                   key={tab.key}
                   type="button"
                   onClick={() => setSelectedCategory(tab.key)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-150 cursor-pointer ${
+                  className={`min-h-[44px] md:min-h-0 rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-150 cursor-pointer ${
                     isActive
                       ? "bg-[#0B1E36] dark:bg-[#0099FF] text-white shadow-xs"
                       : "bg-white dark:bg-[#0C2E5B] border border-slate-200/90 dark:border-[#1E3E6B] text-[#64748B] dark:text-slate-300 hover:text-[#0B1E36] dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#102C52]"
@@ -199,9 +209,9 @@ export default function TestimoniPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama, organisasi, atau kata kunci..."
-              className="w-full rounded-xl border border-slate-200/90 dark:border-[#1E3E6B] bg-white dark:bg-[#0C2E5B] pl-9 pr-3.5 py-2 text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all shadow-2xs"
+              className="w-full min-h-[44px] md:min-h-0 rounded-xl border border-slate-200/90 dark:border-[#1E3E6B] bg-white dark:bg-[#0C2E5B] pl-9 pr-3.5 py-2 text-sm md:text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all shadow-2xs"
             />
-            <svg className="absolute left-3 top-2.5 size-4 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
+            <svg className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
               <path
                 fillRule="evenodd"
                 d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"
@@ -327,13 +337,13 @@ export default function TestimoniPage() {
             <a
               href="/downloads/orgspace.apk"
               download="orgspace.apk"
-              className="inline-flex items-center justify-center rounded-2xl bg-[#0099FF] px-7 py-3 text-sm font-bold text-white shadow-md hover:bg-[#0084FF] hover:scale-105 active:scale-95 transition-all"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-2xl bg-[#0099FF] px-7 py-3 text-sm font-bold text-white shadow-md hover:bg-[#0084FF] hover:scale-105 active:scale-95 transition-all"
             >
               Mulai Buat Website Gratis (Unduh APK)
             </a>
             <Link
               href="/"
-              className="inline-flex items-center justify-center rounded-2xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:bg-white/10 transition-all"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-2xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:bg-white/10 transition-all"
             >
               Kembali ke Beranda
             </Link>
@@ -343,17 +353,21 @@ export default function TestimoniPage() {
 
       {/* Modal Popup: Form Tulis Testimoni */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
+          onClick={() => setIsModalOpen(false)}
+        >
           <div
-            className="relative w-full max-w-lg rounded-3xl bg-white dark:bg-[#0C2E5B] p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-[#1E3E6B]"
+            className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-3xl bg-white dark:bg-[#0C2E5B] p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-[#1E3E6B]"
             role="dialog"
             aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
           >
             {/* Tombol Tutup */}
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
+              className="absolute top-3.5 right-3.5 flex size-10 md:size-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
               aria-label="Tutup form"
             >
               <svg className="size-5" viewBox="0 0 20 20" fill="currentColor">
@@ -409,7 +423,7 @@ export default function TestimoniPage() {
                           onMouseEnter={() => setHoverRating(star)}
                           onMouseLeave={() => setHoverRating(null)}
                           onClick={() => setRating(star)}
-                          className="p-1 focus:outline-none transition-transform hover:scale-125 cursor-pointer"
+                          className="p-2 sm:p-1 focus:outline-none transition-transform hover:scale-125 cursor-pointer"
                         >
                           <svg
                             className={`size-6 ${
@@ -439,7 +453,7 @@ export default function TestimoniPage() {
                       id="user-cat"
                       value={categoryKey}
                       onChange={(e) => setCategoryKey(e.target.value as TestimonialItem["categoryKey"])}
-                      className="w-full rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] px-3.5 py-2 text-xs text-[#0B1E36] dark:text-white focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
+                      className="w-full min-h-[44px] md:min-h-0 rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] px-3.5 py-2 text-sm md:text-xs text-[#0B1E36] dark:text-white focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
                     >
                       <option value="bem">BEM / DEMA / Senat Mahasiswa</option>
                       <option value="osis">OSIS / MPK Sekolah</option>
@@ -463,7 +477,7 @@ export default function TestimoniPage() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Contoh: Rian Pratama"
-                        className="w-full rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] px-3.5 py-2 text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
+                        className="w-full min-h-[44px] md:min-h-0 rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] px-3.5 py-2 text-sm md:text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
                       />
                     </div>
                     <div>
@@ -477,7 +491,7 @@ export default function TestimoniPage() {
                         value={org}
                         onChange={(e) => setOrg(e.target.value)}
                         placeholder="Contoh: BEM FT / OSIS SMA 1"
-                        className="w-full rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] px-3.5 py-2 text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
+                        className="w-full min-h-[44px] md:min-h-0 rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] px-3.5 py-2 text-sm md:text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
                       />
                     </div>
                   </div>
@@ -493,7 +507,7 @@ export default function TestimoniPage() {
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
                       placeholder="Contoh: Ketua / Divisi Humas / Anggota"
-                      className="w-full rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] px-3.5 py-2 text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
+                      className="w-full min-h-[44px] md:min-h-0 rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] px-3.5 py-2 text-sm md:text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
                     />
                   </div>
 
@@ -509,7 +523,7 @@ export default function TestimoniPage() {
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
                       placeholder="Ceritakan bagaimana OrgSpace membantu pembuatan atau pengelolaan website organisasimu..."
-                      className="w-full rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] p-3 text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all resize-none"
+                      className="w-full rounded-xl border border-slate-200 dark:border-[#1E3E6B] bg-[#F8FAFC] dark:bg-[#07152B] p-3 text-sm md:text-xs text-[#0B1E36] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#081B36] focus:border-[#0099FF] focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all resize-none"
                     />
                   </div>
 
@@ -518,13 +532,13 @@ export default function TestimoniPage() {
                     <button
                       type="button"
                       onClick={() => setIsModalOpen(false)}
-                      className="rounded-xl px-4 py-2.5 text-xs font-semibold text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                      className="min-h-[44px] md:min-h-0 rounded-xl px-4 py-2.5 text-xs font-semibold text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                     >
                       Batal
                     </button>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#0099FF] px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#0084FF] hover:shadow-md transition-all cursor-pointer"
+                      className="inline-flex min-h-[44px] md:min-h-0 items-center gap-1.5 rounded-xl bg-[#0099FF] px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#0084FF] hover:shadow-md transition-all cursor-pointer"
                     >
                       <span>Kirim Testimoni</span>
                       <svg className="size-3.5" viewBox="0 0 20 20" fill="currentColor">
